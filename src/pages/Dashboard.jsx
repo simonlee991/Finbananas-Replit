@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import StatCard from "@/components/dashboard/StatCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
+import AssetLiabilityChart from "@/components/dashboard/AssetLiabilityChart";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
 import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
@@ -249,11 +250,13 @@ export default function Dashboard() {
                             </motion.div>
                         )}
 
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                            <div className="lg:col-span-2">
-                                <NetWorthChart data={projectionData} />
-                            </div>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                             <ExpenseBreakdown data={expenseBreakdownData} />
+                            <AssetLiabilityChart 
+                                totalAssets={totalAssets} 
+                                totalLiabilities={totalLiabilities}
+                                formatCurrency={(value) => formatCurrency(value, baseCurrency)}
+                            />
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
@@ -302,6 +305,10 @@ export default function Dashboard() {
                                     )}
                                 </div>
                             </motion.div>
+                        </div>
+
+                        <div className="mt-6">
+                            <NetWorthChart data={projectionData} />
                         </div>
                     </>
                 )}

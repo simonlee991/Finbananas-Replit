@@ -1,9 +1,26 @@
-import React, { useMemo } from "react";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import html2canvas from "html2canvas";
 
 const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
+    const chartRef = useRef(null);
+
+    const handleDownload = async () => {
+        if (!chartRef.current) return;
+
+        const canvas = await html2canvas(chartRef.current, {
+            backgroundColor: "#ffffff",
+            scale: 2
+        });
+
+        const link = document.createElement("a");
+        link.download = `net-worth-projection-${new Date().toISOString().split('T')[0]}.png`;
+        link.href = canvas.toDataURL();
+        link.click();
+    };
     const formatCurrency = (value) => {
         if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`;
         if (value >= 1000) return `$${(value / 1000).toFixed(0)}K`;
