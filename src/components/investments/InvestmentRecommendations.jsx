@@ -182,6 +182,7 @@ Return ONLY valid JSON array. No markdown, no explanations.`;
             risk_level: p.risk_level,
             description: p.description || `Curated ${p.category} investment option`,
             key_benefits: [`Expected ${p.expected_return}% annual return`, `${p.risk_level} risk profile`],
+            logo_url: p.logo_url,
             source: 'admin'
         })),
         ...recommendations
@@ -293,7 +294,15 @@ Return ONLY valid JSON array. No markdown, no explanations.`;
                                     className="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-all"
                                 >
                                     <div className="flex items-start gap-3 mb-3">
-                                        <span className="text-3xl">{investmentTypeIcons[rec.type] || "💰"}</span>
+                                        {rec.logo_url ? (
+                                            <img 
+                                                src={rec.logo_url} 
+                                                alt={rec.name}
+                                                className="w-12 h-12 object-contain"
+                                            />
+                                        ) : (
+                                            <span className="text-3xl">{investmentTypeIcons[rec.type] || "💰"}</span>
+                                        )}
                                         <div className="flex-1">
                                             <div className="flex items-center gap-2">
                                                 <h4 className="font-semibold text-slate-900">{rec.name}</h4>

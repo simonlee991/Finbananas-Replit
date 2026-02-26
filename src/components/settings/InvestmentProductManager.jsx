@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Plus, Edit, Trash2, TrendingUp } from "lucide-react";
+import { Plus, Edit, Trash2, TrendingUp, Upload, X } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function InvestmentProductManager() {
@@ -24,8 +24,10 @@ export default function InvestmentProductManager() {
         risk_level: "medium",
         min_investment: "",
         currency: "SGD",
+        logo_url: "",
         is_active: true
     });
+    const [uploading, setUploading] = useState(false);
 
     const { data: products = [] } = useQuery({
         queryKey: ['investmentProducts'],
@@ -65,10 +67,26 @@ export default function InvestmentProductManager() {
             risk_level: "medium",
             min_investment: "",
             currency: "SGD",
+            logo_url: "",
             is_active: true
         });
         setEditingProduct(null);
         setShowForm(false);
+    };
+
+    const handleLogoUpload = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        setUploading(true);
+        try {
+            const { file_url } = await base44.integrations.Core.UploadFile({ file });
+            setFormData({ ...formData, logo_url: file_url });
+        } catch (error) {
+            console.error("Failed to upload logo:", error);
+        } finally {
+            setUploading(false);
+        }
     };
 
     const handleSubmit = (e) => {
@@ -149,6 +167,44 @@ export default function InvestmentProductManager() {
                                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                                 rows={3}
                             />
+                        </div>
+
+                        <div>
+                            <Label>Brand Logo</Label>
+                            <div className="mt-2">
+                                {formData.logo_url ? (
+                                    <div className="relative inline-block">
+                                        <img 
+                                            src={formData.logo_url} 
+                                            alt="Logo" 
+                                            className="h-20 w-20 object-contain border border-slate-200 rounded-lg"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => setFormData({ ...formData, logo_url: "" })}
+                                            className="absolute -top-2 -right-2 p-1 bg-rose-500 text-white rounded-full hover:bg-rose-600"
+                                        >
+                                            <X className="h-3 w-3" />
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <label className="flex items-center justify-center w-full h-20 border-2 border-dashed border-slate-300 rounded-lg cursor-pointer hover:border-slate-400 transition-colors">
+                                        <div className="flex flex-col items-center gap-1">
+                                            <Upload className="h-5 w-5 text-slate-400" />
+                                            <span className="text-xs text-slate-500">
+                                                {uploading ? "Uploading..." : "Upload logo"}
+                                            </span>
+                                        </div>
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={handleLogoUpload}
+                                            disabled={uploading}
+                                            className="hidden"
+                                        />
+                                    </label>
+                                )}
+                            </div>
                         </div>
 
                         <div className="grid grid-cols-3 gap-4">
@@ -241,13 +297,21 @@ export default function InvestmentProductManager() {
                         className="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between"
                     >
                         <div className="flex items-center gap-4">
-                            <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                                product.is_active ? 'bg-emerald-100' : 'bg-slate-100'
-                            }`}>
-                                <TrendingUp className={`h-5 w-5 ${
-                                    product.is_active ? 'text-emerald-600' : 'text-slate-400'
-                                }`} />
-                            </div>
+                            {product.logo_url ? (
+                                <img 
+                                    src={product.logo_url} 
+                                    alt={product.name}
+                                    className="w-10 h-10 rounded-lg object-contain border border-slate-200"
+                                />
+                            ) : (
+                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                                    product.is_active ? 'bg-emerald-100' : 'bg-slate-100'
+                                }`}>
+                                    <TrendingUp className={`h-5 w-5 ${
+                                        product.is_active ? 'text-emerald-600' : 'text-slate-400'
+                                    }`} />
+                                </div>
+                            )}
                             <div>
                                 <div className="flex items-center gap-2">
                                     <h4 className="font-semibold text-slate-900">{product.name}</h4>
