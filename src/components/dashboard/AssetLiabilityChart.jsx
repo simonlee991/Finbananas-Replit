@@ -95,10 +95,13 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                     contentStyle={{ 
                                         borderRadius: '12px', 
                                         border: 'none', 
-                                        boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+                                        boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
+                                        backgroundColor: '#1e293b',
+                                        color: '#ffffff'
                                     }}
+                                    labelStyle={{ color: '#ffffff' }}
+                                    itemStyle={{ color: '#ffffff' }}
                                 />
-                                <Legend />
                             </PieChart>
                         </ResponsiveContainer>
                     </div>
