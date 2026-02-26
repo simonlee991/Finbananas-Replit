@@ -195,7 +195,7 @@ export default function Dashboard() {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                             <StatCard
                                 title="Net Worth"
-                                value={formatCurrency(netWorth, baseCurrency)}
+                                value={formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}
                                 icon={Wallet}
                                 trend={netWorth > 0 ? "On track" : ""}
                                 trendUp={netWorth > 0}
@@ -203,13 +203,13 @@ export default function Dashboard() {
                             />
                             <StatCard
                                 title="Monthly Income"
-                                value={formatCurrency(monthlyIncome, baseCurrency)}
+                                value={formatCurrency(Math.round(monthlyIncome), baseCurrency).replace(/\.\d+/, '')}
                                 icon={TrendingUp}
                                 delay={0.1}
                             />
                             <StatCard
                                 title="Monthly Expenses"
-                                value={formatCurrency(monthlyExpenses, baseCurrency)}
+                                value={formatCurrency(Math.round(monthlyExpenses), baseCurrency).replace(/\.\d+/, '')}
                                 icon={TrendingDown}
                                 trend={expenseChange !== 0 ? `${Math.abs(expenseChange)}% vs last month` : ""}
                                 trendUp={Number(expenseChange) < 0}
@@ -218,7 +218,7 @@ export default function Dashboard() {
                             <StatCard
                                 title="Savings Rate"
                                 value={`${savingsRate.toFixed(1)}%`}
-                                subtitle={formatCurrency(monthlyIncome - monthlyExpenses, baseCurrency) + "/mo"}
+                                subtitle={formatCurrency(Math.round(monthlyIncome - monthlyExpenses), baseCurrency).replace(/\.\d+/, '') + "/mo"}
                                 icon={PiggyBank}
                                 trend={savingsRate >= 20 ? "Excellent" : savingsRate >= 10 ? "Good" : "Needs improvement"}
                                 trendUp={savingsRate >= 10}
@@ -256,7 +256,7 @@ export default function Dashboard() {
                             >
                                 <h3 className="font-semibold text-slate-900 mb-4">Total Assets</h3>
                                 <p className="text-3xl font-bold text-emerald-600 mb-4">
-                                    {formatCurrency(totalAssets, baseCurrency)}
+                                    {formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
                                 <div className="space-y-2">
                                     {assets.slice(0, 3).map(asset => (
@@ -279,7 +279,7 @@ export default function Dashboard() {
                             >
                                 <h3 className="font-semibold text-slate-900 mb-4">Total Liabilities</h3>
                                 <p className="text-3xl font-bold text-amber-600 mb-4">
-                                    {formatCurrency(totalLiabilities, baseCurrency)}
+                                    {formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
                                 <div className="space-y-2">
                                     {liabilities.slice(0, 3).map(liability => (
