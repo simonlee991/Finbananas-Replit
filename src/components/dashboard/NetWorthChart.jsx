@@ -1,0 +1,72 @@
+import { motion } from "framer-motion";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { TrendingUp } from "lucide-react";
+
+export default function NetWorthChart({ data, title = "Net Worth Projection" }) {
+    const formatCurrency = (value) => {
+        if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`;
+        if (value >= 1000) return `$${(value / 1000).toFixed(0)}K`;
+        return `$${value}`;
+    };
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="rounded-2xl bg-white p-6 shadow-sm border border-slate-100"
+        >
+            <div className="flex items-center justify-between mb-6">
+                <div>
+                    <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+                    <p className="text-sm text-slate-500 mt-1">10-year projection based on current trajectory</p>
+                </div>
+                <div className="p-2 rounded-lg bg-emerald-50">
+                    <TrendingUp className="h-5 w-5 text-emerald-600" />
+                </div>
+            </div>
+            
+            <div className="h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                        <defs>
+                            <linearGradient id="netWorthGradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="5%" stopColor="#10b981" stopOpacity={0.2} />
+                                <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                            </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                        <XAxis 
+                            dataKey="year" 
+                            axisLine={false} 
+                            tickLine={false}
+                            tick={{ fill: '#64748b', fontSize: 12 }}
+                        />
+                        <YAxis 
+                            axisLine={false} 
+                            tickLine={false}
+                            tick={{ fill: '#64748b', fontSize: 12 }}
+                            tickFormatter={formatCurrency}
+                        />
+                        <Tooltip 
+                            formatter={(value) => [formatCurrency(value), "Net Worth"]}
+                            contentStyle={{ 
+                                borderRadius: '12px', 
+                                border: 'none', 
+                                boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
+                                padding: '12px 16px'
+                            }}
+                        />
+                        <Area
+                            type="monotone"
+                            dataKey="value"
+                            stroke="#10b981"
+                            strokeWidth={2}
+                            fill="url(#netWorthGradient)"
+                        />
+                    </AreaChart>
+                </ResponsiveContainer>
+            </div>
+        </motion.div>
+    );
+}

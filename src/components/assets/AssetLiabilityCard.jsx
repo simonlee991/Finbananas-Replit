@@ -1,0 +1,119 @@
+import { motion } from "framer-motion";
+import { MoreHorizontal, Pencil, Trash2, TrendingUp, TrendingDown, Percent } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const assetTypeIcons = {
+    cash: "💵",
+    savings: "🏦",
+    investments: "📈",
+    retirement: "🎯",
+    real_estate: "🏠",
+    vehicle: "🚗",
+    crypto: "₿",
+    other: "📦"
+};
+
+const liabilityTypeIcons = {
+    mortgage: "🏠",
+    car_loan: "🚗",
+    student_loan: "🎓",
+    credit_card: "💳",
+    personal_loan: "💰",
+    other: "📋"
+};
+
+export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, index = 0 }) {
+    const formatCurrency = (value) => {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            minimumFractionDigits: 0
+        }).format(value);
+    };
+
+    const icons = isAsset ? assetTypeIcons : liabilityTypeIcons;
+    const value = isAsset ? item.value : item.balance;
+    const rate = isAsset ? item.expected_growth_rate : item.interest_rate;
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.05 }}
+            className="group relative bg-white rounded-xl border border-slate-100 p-5 hover:shadow-lg hover:border-slate-200 transition-all"
+        >
+            <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                    <span className="text-2xl">{icons[item.type] || "📦"}</span>
+                    <div>
+                        <h4 className="font-semibold text-slate-900">{item.name}</h4>
+                        <p className="text-sm text-slate-500 capitalize">
+                            {item.type.replace(/_/g, " ")}
+                        </p>
+                    </div>
+                </div>
+                
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                        <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                            <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => onEdit(item)}>
+                            <Pencil className="h-4 w-4 mr-2" />
+                            Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem 
+                            onClick={() => onDelete(item.id)}
+                            className="text-rose-600"
+                        >
+                            <Trash2 className="h-4 w-4 mr-2" />
+                            Delete
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </div>
+
+            <div className="mt-4 flex items-end justify-between">
+                <div>
+                    <p className={`text-2xl font-bold ${isAsset ? "text-emerald-600" : "text-amber-600"}`}>
+                        {formatCurrency(value)}
+                    </p>
+                    {!isAsset && item.minimum_payment && (
+                        <p className="text-sm text-slate-500 mt-1">
+                            Min. payment: {formatCurrency(item.minimum_payment)}/mo
+                        </p>
+                    )}
+                </div>
+                
+                {rate && (
+                    <div className={`flex items-center gap-1 px-2 py-1 rounded-lg ${
+                        isAsset ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"
+                    }`}>
+                        {isAsset ? (
+                            <TrendingUp className="h-3.5 w-3.5" />
+                        ) : (
+                            <Percent className="h-3.5 w-3.5" />
+                        )}
+                        <span className="text-sm font-medium">{rate}%</span>
+                    </div>
+                )}
+            </div>
+
+            {item.notes && (
+                <p className="mt-3 text-sm text-slate-500 line-clamp-2">{item.notes}</p>
+            )}
+        </motion.div>
+    );
+}
