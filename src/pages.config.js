@@ -51,6 +51,7 @@ import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
 import NetWorth from './pages/NetWorth';
 import Advisor from './pages/Advisor';
+import Settings from './pages/Settings';
 import __Layout from './Layout.jsx';
 
 
@@ -59,6 +60,7 @@ export const PAGES = {
     "Transactions": Transactions,
     "NetWorth": NetWorth,
     "Advisor": Advisor,
+    "Settings": Settings,
 }
 
 export const pagesConfig = {

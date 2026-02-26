@@ -8,9 +8,11 @@ import StatCard from "@/components/dashboard/StatCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
-import { convertToSGD, formatSGD } from "@/components/utils/CurrencyConverter";
+import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
+import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 
 export default function Dashboard() {
+    const { baseCurrency, isLoading: currencyLoading } = useBaseCurrency();
     const [convertedData, setConvertedData] = useState({
         monthlyIncome: 0,
         monthlyExpenses: 0,
@@ -36,12 +38,12 @@ export default function Dashboard() {
         queryFn: () => base44.entities.Liability.list()
     });
 
-    const isLoading = loadingTx || loadingAssets || loadingLiab;
+    const isLoading = loadingTx || loadingAssets || loadingLiab || currencyLoading;
 
-    // Convert all amounts to SGD
+    // Convert all amounts to base currency
     useEffect(() => {
-        async function convertAllToSGD() {
-            if (isLoading) return;
+        async function convertAllToBaseCurrency() {
+            if (isLoading || !baseCurrency) return;
             setIsConverting(true);
 
             try {
@@ -49,14 +51,14 @@ export default function Dashboard() {
                 const currentMonthTxConverted = await Promise.all(
                     currentMonthTx.map(async (tx) => ({
                         ...tx,
-                        amountSGD: await convertToSGD(tx.amount, tx.currency || "SGD")
+                        amountBase: await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency)
                     }))
                 );
 
                 const lastMonthTxConverted = await Promise.all(
                     lastMonthTx.map(async (tx) => ({
                         ...tx,
-                        amountSGD: await convertToSGD(tx.amount, tx.currency || "SGD")
+                        amountBase: await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency)
                     }))
                 );
 
@@ -64,7 +66,7 @@ export default function Dashboard() {
                 const assetsConverted = await Promise.all(
                     assets.map(async (asset) => ({
                         ...asset,
-                        valueSGD: await convertToSGD(asset.value, asset.currency || "SGD")
+                        valueBase: await convertCurrency(asset.value, asset.currency || baseCurrency, baseCurrency)
                     }))
                 );
 
@@ -72,31 +74,31 @@ export default function Dashboard() {
                 const liabilitiesConverted = await Promise.all(
                     liabilities.map(async (liability) => ({
                         ...liability,
-                        balanceSGD: await convertToSGD(liability.balance, liability.currency || "SGD")
+                        balanceBase: await convertCurrency(liability.balance, liability.currency || baseCurrency, baseCurrency)
                     }))
                 );
 
-                // Calculate metrics in SGD
+                // Calculate metrics in base currency
                 const monthlyIncome = currentMonthTxConverted
                     .filter(tx => tx.type === "income")
-                    .reduce((sum, tx) => sum + tx.amountSGD, 0);
+                    .reduce((sum, tx) => sum + tx.amountBase, 0);
 
                 const monthlyExpenses = currentMonthTxConverted
                     .filter(tx => tx.type === "expense")
-                    .reduce((sum, tx) => sum + tx.amountSGD, 0);
+                    .reduce((sum, tx) => sum + tx.amountBase, 0);
 
                 const lastMonthExpenses = lastMonthTxConverted
                     .filter(tx => tx.type === "expense")
-                    .reduce((sum, tx) => sum + tx.amountSGD, 0);
+                    .reduce((sum, tx) => sum + tx.amountBase, 0);
 
-                const totalAssets = assetsConverted.reduce((sum, a) => sum + (a.valueSGD || 0), 0);
-                const totalLiabilities = liabilitiesConverted.reduce((sum, l) => sum + (l.balanceSGD || 0), 0);
+                const totalAssets = assetsConverted.reduce((sum, a) => sum + (a.valueBase || 0), 0);
+                const totalLiabilities = liabilitiesConverted.reduce((sum, l) => sum + (l.balanceBase || 0), 0);
 
-                // Expense breakdown in SGD
+                // Expense breakdown in base currency
                 const expenseByCategory = currentMonthTxConverted
                     .filter(tx => tx.type === "expense")
                     .reduce((acc, tx) => {
-                        acc[tx.category] = (acc[tx.category] || 0) + tx.amountSGD;
+                        acc[tx.category] = (acc[tx.category] || 0) + tx.amountBase;
                         return acc;
                     }, {});
 
@@ -115,8 +117,8 @@ export default function Dashboard() {
             }
         }
 
-        convertAllToSGD();
-    }, [transactions, assets, liabilities, isLoading]);
+        convertAllToBaseCurrency();
+    }, [transactions, assets, liabilities, isLoading, baseCurrency]);
 
     // Calculate metrics
     const now = new Date();
@@ -193,7 +195,7 @@ export default function Dashboard() {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                             <StatCard
                                 title="Net Worth"
-                                value={formatSGD(netWorth)}
+                                value={formatCurrency(netWorth, baseCurrency)}
                                 icon={Wallet}
                                 trend={netWorth > 0 ? "On track" : ""}
                                 trendUp={netWorth > 0}
@@ -201,13 +203,13 @@ export default function Dashboard() {
                             />
                             <StatCard
                                 title="Monthly Income"
-                                value={formatSGD(monthlyIncome)}
+                                value={formatCurrency(monthlyIncome, baseCurrency)}
                                 icon={TrendingUp}
                                 delay={0.1}
                             />
                             <StatCard
                                 title="Monthly Expenses"
-                                value={formatSGD(monthlyExpenses)}
+                                value={formatCurrency(monthlyExpenses, baseCurrency)}
                                 icon={TrendingDown}
                                 trend={expenseChange !== 0 ? `${Math.abs(expenseChange)}% vs last month` : ""}
                                 trendUp={Number(expenseChange) < 0}
@@ -216,7 +218,7 @@ export default function Dashboard() {
                             <StatCard
                                 title="Savings Rate"
                                 value={`${savingsRate.toFixed(1)}%`}
-                                subtitle={formatSGD(monthlyIncome - monthlyExpenses) + "/mo"}
+                                subtitle={formatCurrency(monthlyIncome - monthlyExpenses, baseCurrency) + "/mo"}
                                 icon={PiggyBank}
                                 trend={savingsRate >= 20 ? "Excellent" : savingsRate >= 10 ? "Good" : "Needs improvement"}
                                 trendUp={savingsRate >= 10}
@@ -254,7 +256,7 @@ export default function Dashboard() {
                             >
                                 <h3 className="font-semibold text-slate-900 mb-4">Total Assets</h3>
                                 <p className="text-3xl font-bold text-emerald-600 mb-4">
-                                    {formatSGD(totalAssets)}
+                                    {formatCurrency(totalAssets, baseCurrency)}
                                 </p>
                                 <div className="space-y-2">
                                     {assets.slice(0, 3).map(asset => (
@@ -277,7 +279,7 @@ export default function Dashboard() {
                             >
                                 <h3 className="font-semibold text-slate-900 mb-4">Total Liabilities</h3>
                                 <p className="text-3xl font-bold text-amber-600 mb-4">
-                                    {formatSGD(totalLiabilities)}
+                                    {formatCurrency(totalLiabilities, baseCurrency)}
                                 </p>
                                 <div className="space-y-2">
                                     {liabilities.slice(0, 3).map(liability => (

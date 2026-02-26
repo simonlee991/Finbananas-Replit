@@ -5,6 +5,7 @@ let ratesCache = null;
 let cacheTimestamp = null;
 const CACHE_DURATION = 60 * 60 * 1000; // 1 hour
 
+// Get exchange rates in USD base (universal converter)
 export async function getExchangeRates() {
     const now = Date.now();
     
@@ -14,14 +15,17 @@ export async function getExchangeRates() {
     }
 
     try {
-        const prompt = `Provide current exchange rates to SGD (Singapore Dollar) for the following currencies. Return ONLY a JSON object with currency codes as keys and exchange rates as values. No explanations, just the JSON.
+        const prompt = `Provide current exchange rates with USD as base currency (1 USD = X currency). Return ONLY a JSON object with currency codes as keys and exchange rates as values. No explanations, just the JSON.
 
-Currencies needed: USD, EUR, GBP, JPY, AUD, CAD, CHF, CNY, HKD, MYR, THB, IDR, PHP, VND, KRW, INR
+For example, if 1 USD = 1.35 SGD, then SGD: 1.35
+
+Currencies needed: SGD, EUR, GBP, JPY, AUD, CAD, CHF, CNY, HKD, MYR, THB, IDR, PHP, VND, KRW, INR
 
 Format:
 {
-  "USD": 1.35,
-  "EUR": 1.45,
+  "USD": 1,
+  "SGD": 1.35,
+  "EUR": 0.92,
   ...
 }`;
 
@@ -32,6 +36,7 @@ Format:
                 type: "object",
                 properties: {
                     USD: { type: "number" },
+                    SGD: { type: "number" },
                     EUR: { type: "number" },
                     GBP: { type: "number" },
                     JPY: { type: "number" },
@@ -51,59 +56,90 @@ Format:
             }
         });
 
-        ratesCache = { ...response, SGD: 1 }; // SGD to SGD is always 1
+        ratesCache = { ...response, USD: 1 }; // Ensure USD is 1
         cacheTimestamp = now;
         return ratesCache;
     } catch (error) {
         console.error("Failed to fetch exchange rates:", error);
-        // Fallback to approximate rates if API fails
+        // Fallback to approximate rates (USD base)
         return {
-            SGD: 1,
-            USD: 1.35,
-            EUR: 1.45,
-            GBP: 1.70,
-            JPY: 0.0092,
-            AUD: 0.88,
-            CAD: 0.98,
-            CHF: 1.52,
-            CNY: 0.19,
-            HKD: 0.17,
-            MYR: 0.30,
-            THB: 0.038,
-            IDR: 0.000086,
-            PHP: 0.024,
-            VND: 0.000054,
-            KRW: 0.0010,
-            INR: 0.016
+            USD: 1,
+            SGD: 1.35,
+            EUR: 0.92,
+            GBP: 0.79,
+            JPY: 149.50,
+            AUD: 1.53,
+            CAD: 1.36,
+            CHF: 0.88,
+            CNY: 7.24,
+            HKD: 7.82,
+            MYR: 4.47,
+            THB: 34.50,
+            IDR: 15750,
+            PHP: 56.20,
+            VND: 24450,
+            KRW: 1320,
+            INR: 83.20
         };
     }
 }
 
-export async function convertToSGD(amount, fromCurrency) {
-    if (!amount || !fromCurrency) return 0;
-    if (fromCurrency === "SGD") return amount;
+// Convert from one currency to another using USD as intermediate
+export async function convertCurrency(amount, fromCurrency, toCurrency) {
+    if (!amount || !fromCurrency || !toCurrency) return 0;
+    if (fromCurrency === toCurrency) return amount;
     
     const rates = await getExchangeRates();
-    const rate = rates[fromCurrency] || 1;
-    return amount * rate;
+    
+    // Convert to USD first, then to target currency
+    const amountInUSD = amount / (rates[fromCurrency] || 1);
+    const amountInTarget = amountInUSD * (rates[toCurrency] || 1);
+    
+    return amountInTarget;
+}
+
+// Legacy function for backward compatibility
+export async function convertToSGD(amount, fromCurrency) {
+    return convertCurrency(amount, fromCurrency, 'SGD');
 }
 
 export function formatSGD(value) {
-    return new Intl.NumberFormat('en-SG', {
-        style: 'currency',
-        currency: 'SGD',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    }).format(value);
+    return formatCurrency(value, 'SGD');
 }
 
 export function formatCurrency(value, currency = 'SGD') {
-    if (currency === 'SGD') return formatSGD(value);
+    // Handle special formatting for currencies
+    const fractionDigits = ['JPY', 'KRW', 'VND', 'IDR'].includes(currency) ? 0 : 2;
     
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: currency,
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    }).format(value);
+    try {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: currency,
+            minimumFractionDigits: fractionDigits,
+            maximumFractionDigits: fractionDigits
+        }).format(value);
+    } catch (error) {
+        // Fallback if currency code is not recognized
+        return `${currency} ${value.toFixed(fractionDigits)}`;
+    }
 }
+
+export const SUPPORTED_CURRENCIES = [
+    { code: "SGD", name: "Singapore Dollar", symbol: "S$" },
+    { code: "USD", name: "US Dollar", symbol: "$" },
+    { code: "EUR", name: "Euro", symbol: "€" },
+    { code: "GBP", name: "British Pound", symbol: "£" },
+    { code: "JPY", name: "Japanese Yen", symbol: "¥" },
+    { code: "AUD", name: "Australian Dollar", symbol: "A$" },
+    { code: "CAD", name: "Canadian Dollar", symbol: "C$" },
+    { code: "CHF", name: "Swiss Franc", symbol: "CHF" },
+    { code: "CNY", name: "Chinese Yuan", symbol: "¥" },
+    { code: "HKD", name: "Hong Kong Dollar", symbol: "HK$" },
+    { code: "MYR", name: "Malaysian Ringgit", symbol: "RM" },
+    { code: "THB", name: "Thai Baht", symbol: "฿" },
+    { code: "IDR", name: "Indonesian Rupiah", symbol: "Rp" },
+    { code: "PHP", name: "Philippine Peso", symbol: "₱" },
+    { code: "VND", name: "Vietnamese Dong", symbol: "₫" },
+    { code: "KRW", name: "South Korean Won", symbol: "₩" },
+    { code: "INR", name: "Indian Rupee", symbol: "₹" }
+];

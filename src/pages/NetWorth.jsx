@@ -10,14 +10,16 @@ import AssetLiabilityForm from "@/components/assets/AssetLiabilityForm";
 import AssetLiabilityCard from "@/components/assets/AssetLiabilityCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import { format } from "date-fns";
-import { convertToSGD, formatSGD } from "@/components/utils/CurrencyConverter";
+import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
+import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 
 export default function NetWorth() {
+    const { baseCurrency } = useBaseCurrency();
     const [activeTab, setActiveTab] = useState("assets");
     const [showForm, setShowForm] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
-    const [sgdEquivalents, setSgdEquivalents] = useState({});
-    const [totalsSGD, setTotalsSGD] = useState({ assets: 0, liabilities: 0 });
+    const [baseEquivalents, setBaseEquivalents] = useState({});
+    const [totalsBase, setTotalsBase] = useState({ assets: 0, liabilities: 0 });
 
     const queryClient = useQueryClient();
 
@@ -38,33 +40,33 @@ export default function NetWorth() {
 
     const isLoading = loadingAssets || loadingLiab;
 
-    // Convert to SGD
+    // Convert to base currency
     useEffect(() => {
-        async function convertToSGDAll() {
-            if (isLoading) return;
+        async function convertToBaseCurrencyAll() {
+            if (isLoading || !baseCurrency) return;
 
             const equivalents = {};
-            let assetsSGD = 0;
-            let liabilitiesSGD = 0;
+            let assetsBase = 0;
+            let liabilitiesBase = 0;
 
             for (const asset of assets) {
-                const sgdValue = await convertToSGD(asset.value, asset.currency || "SGD");
-                equivalents[`asset_${asset.id}`] = sgdValue;
-                assetsSGD += sgdValue;
+                const baseValue = await convertCurrency(asset.value, asset.currency || baseCurrency, baseCurrency);
+                equivalents[`asset_${asset.id}`] = baseValue;
+                assetsBase += baseValue;
             }
 
             for (const liability of liabilities) {
-                const sgdValue = await convertToSGD(liability.balance, liability.currency || "SGD");
-                equivalents[`liability_${liability.id}`] = sgdValue;
-                liabilitiesSGD += sgdValue;
+                const baseValue = await convertCurrency(liability.balance, liability.currency || baseCurrency, baseCurrency);
+                equivalents[`liability_${liability.id}`] = baseValue;
+                liabilitiesBase += baseValue;
             }
 
-            setSgdEquivalents(equivalents);
-            setTotalsSGD({ assets: assetsSGD, liabilities: liabilitiesSGD });
+            setBaseEquivalents(equivalents);
+            setTotalsBase({ assets: assetsBase, liabilities: liabilitiesBase });
         }
 
-        convertToSGDAll();
-    }, [assets, liabilities, isLoading]);
+        convertToBaseCurrencyAll();
+    }, [assets, liabilities, isLoading, baseCurrency]);
 
     // Asset mutations
     const createAsset = useMutation({
@@ -141,9 +143,9 @@ export default function NetWorth() {
         }
     };
 
-    // Calculations in SGD
-    const totalAssets = totalsSGD.assets;
-    const totalLiabilities = totalsSGD.liabilities;
+    // Calculations in base currency
+    const totalAssets = totalsBase.assets;
+    const totalLiabilities = totalsBase.liabilities;
     const netWorth = totalAssets - totalLiabilities;
 
     // Calculate monthly savings for projection
@@ -198,23 +200,23 @@ export default function NetWorth() {
                     <div className="bg-emerald-500 rounded-2xl p-6 text-white">
                         <div className="flex items-center gap-2 mb-2">
                             <TrendingUp className="h-5 w-5 opacity-80" />
-                            <span className="text-emerald-100 font-medium">Total Assets (SGD)</span>
+                            <span className="text-emerald-100 font-medium">Total Assets ({baseCurrency})</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatSGD(totalAssets)}</p>
+                        <p className="text-3xl font-bold">{formatCurrency(totalAssets, baseCurrency)}</p>
                     </div>
                     <div className="bg-amber-500 rounded-2xl p-6 text-white">
                         <div className="flex items-center gap-2 mb-2">
                             <ArrowRight className="h-5 w-5 opacity-80" />
-                            <span className="text-amber-100 font-medium">Total Liabilities (SGD)</span>
+                            <span className="text-amber-100 font-medium">Total Liabilities ({baseCurrency})</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatSGD(totalLiabilities)}</p>
+                        <p className="text-3xl font-bold">{formatCurrency(totalLiabilities, baseCurrency)}</p>
                     </div>
                     <div className={`${netWorth >= 0 ? "bg-slate-900" : "bg-rose-500"} rounded-2xl p-6 text-white`}>
                         <div className="flex items-center gap-2 mb-2">
                             <Scale className="h-5 w-5 opacity-80" />
-                            <span className="opacity-80 font-medium">Net Worth (SGD)</span>
+                            <span className="opacity-80 font-medium">Net Worth ({baseCurrency})</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatSGD(netWorth)}</p>
+                        <p className="text-3xl font-bold">{formatCurrency(netWorth, baseCurrency)}</p>
                     </div>
                 </motion.div>
 
@@ -290,7 +292,8 @@ export default function NetWorth() {
                                 onEdit={handleEdit}
                                 onDelete={handleDelete}
                                 index={index}
-                                sgdEquivalent={sgdEquivalents[`${activeTab === "assets" ? "asset" : "liability"}_${item.id}`]}
+                                sgdEquivalent={baseEquivalents[`${activeTab === "assets" ? "asset" : "liability"}_${item.id}`]}
+                                baseCurrency={baseCurrency}
                             />
                         ))}
                     </div>

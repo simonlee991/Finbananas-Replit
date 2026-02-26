@@ -30,7 +30,7 @@ const categoryLabels = {
     other_expense: "Other"
 };
 
-export default function TransactionList({ transactions, onEdit, onDelete, sgdEquivalents = {} }) {
+export default function TransactionList({ transactions, onEdit, onDelete, sgdEquivalents = {}, baseCurrency = "SGD" }) {
 
     return (
         <div className="space-y-3">
@@ -79,11 +79,11 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                         : "text-slate-900"
                                 }`}>
                                     {transaction.type === "income" ? "+" : "-"}
-                                    {formatCurrency(transaction.amount, transaction.currency || "SGD")}
+                                    {formatCurrency(transaction.amount, transaction.currency || baseCurrency)}
                                 </p>
-                                {transaction.currency && transaction.currency !== "SGD" && sgdEquivalents[transaction.id] && (
+                                {transaction.currency && transaction.currency !== baseCurrency && sgdEquivalents[transaction.id] && (
                                     <p className="text-xs text-slate-500">
-                                        ≈ {formatCurrency(sgdEquivalents[transaction.id], "SGD")}
+                                        ≈ {formatCurrency(sgdEquivalents[transaction.id], baseCurrency)}
                                     </p>
                                 )}
                                 <p className="text-xs text-slate-400">

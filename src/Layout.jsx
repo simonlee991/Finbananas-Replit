@@ -7,6 +7,7 @@ import {
     ArrowLeftRight, 
     Scale, 
     Sparkles,
+    Settings as SettingsIcon,
     Menu,
     X,
     LogOut
@@ -18,7 +19,8 @@ const navigation = [
     { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard },
     { name: "Transactions", page: "Transactions", icon: ArrowLeftRight },
     { name: "Net Worth", page: "NetWorth", icon: Scale },
-    { name: "Advisor", page: "Advisor", icon: Sparkles }
+    { name: "Advisor", page: "Advisor", icon: Sparkles },
+    { name: "Settings", page: "Settings", icon: SettingsIcon }
 ];
 
 export default function Layout({ children, currentPageName }) {
