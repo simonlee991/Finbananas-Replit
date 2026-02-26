@@ -202,21 +202,21 @@ export default function NetWorth() {
                             <TrendingUp className="h-5 w-5 opacity-80" />
                             <span className="text-emerald-100 font-medium">Total Assets ({baseCurrency})</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatCurrency(totalAssets, baseCurrency)}</p>
+                        <p className="text-3xl font-bold">{formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                     <div className="bg-amber-500 rounded-2xl p-6 text-white">
                         <div className="flex items-center gap-2 mb-2">
                             <ArrowRight className="h-5 w-5 opacity-80" />
                             <span className="text-amber-100 font-medium">Total Liabilities ({baseCurrency})</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatCurrency(totalLiabilities, baseCurrency)}</p>
+                        <p className="text-3xl font-bold">{formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                     <div className={`${netWorth >= 0 ? "bg-slate-900" : "bg-rose-500"} rounded-2xl p-6 text-white`}>
                         <div className="flex items-center gap-2 mb-2">
                             <Scale className="h-5 w-5 opacity-80" />
                             <span className="opacity-80 font-medium">Net Worth ({baseCurrency})</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatCurrency(netWorth, baseCurrency)}</p>
+                        <p className="text-3xl font-bold">{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                 </motion.div>
 
