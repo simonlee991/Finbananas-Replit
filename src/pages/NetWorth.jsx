@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import AssetLiabilityForm from "@/components/assets/AssetLiabilityForm";
 import AssetLiabilityCard from "@/components/assets/AssetLiabilityCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
+import AssetLiabilityChart from "@/components/dashboard/AssetLiabilityChart";
 import { format } from "date-fns";
 import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
@@ -220,12 +221,14 @@ export default function NetWorth() {
                     </div>
                 </motion.div>
 
-                {/* Net Worth Projection */}
-                {projectionData.length > 0 && netWorth !== 0 && (
-                    <div className="mb-8">
-                        <NetWorthChart data={projectionData} />
-                    </div>
-                )}
+                {/* Asset Liability Composition */}
+                <div className="mb-8">
+                    <AssetLiabilityChart 
+                        totalAssets={totalAssets} 
+                        totalLiabilities={totalLiabilities}
+                        formatCurrency={(value) => formatCurrency(value, baseCurrency)}
+                    />
+                </div>
 
                 {/* Tabs and Add Button */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -296,6 +299,13 @@ export default function NetWorth() {
                                 baseCurrency={baseCurrency}
                             />
                         ))}
+                    </div>
+                )}
+
+                {/* Net Worth Projection */}
+                {projectionData.length > 0 && netWorth !== 0 && (
+                    <div className="mt-8">
+                        <NetWorthChart data={projectionData} />
                     </div>
                 )}
             </div>

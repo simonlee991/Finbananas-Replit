@@ -5,9 +5,7 @@ import { motion } from "framer-motion";
 import { Wallet, TrendingUp, TrendingDown, PiggyBank, Target, AlertTriangle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import StatCard from "@/components/dashboard/StatCard";
-import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
-import AssetLiabilityChart from "@/components/dashboard/AssetLiabilityChart";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
 import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
@@ -250,16 +248,11 @@ export default function Dashboard() {
                             </motion.div>
                         )}
 
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="mb-6">
                             <ExpenseBreakdown data={expenseBreakdownData} />
-                            <AssetLiabilityChart 
-                                totalAssets={totalAssets} 
-                                totalLiabilities={totalLiabilities}
-                                formatCurrency={(value) => formatCurrency(value, baseCurrency)}
-                            />
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -305,10 +298,6 @@ export default function Dashboard() {
                                     )}
                                 </div>
                             </motion.div>
-                        </div>
-
-                        <div className="mt-6">
-                            <NetWorthChart data={projectionData} />
                         </div>
                     </>
                 )}
