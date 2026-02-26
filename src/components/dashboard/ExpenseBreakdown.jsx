@@ -18,7 +18,7 @@ const categoryLabels = {
     other_expense: "Other"
 };
 
-export default function ExpenseBreakdown({ data }) {
+const ExpenseBreakdown = React.memo(({ data }) => {
     const total = data.reduce((sum, item) => sum + item.value, 0);
 
     const formatCurrency = (value) => {
@@ -91,4 +91,8 @@ export default function ExpenseBreakdown({ data }) {
             </div>
         </motion.div>
     );
-}
+});
+
+ExpenseBreakdown.displayName = "ExpenseBreakdown";
+
+export default ExpenseBreakdown;

@@ -40,4 +40,8 @@ export default function StatCard({ title, value, subtitle, icon: Icon, trend, tr
             </div>
         </motion.div>
     );
-}
+});
+
+StatCard.displayName = "StatCard";
+
+export default StatCard;

@@ -43,34 +43,36 @@ export default function InvestmentRecommendations({ financialData, onAddInvestme
     });
 
     useEffect(() => {
+        const loadAdminProducts = async () => {
+            if (!baseCurrency || !products.length) return;
+
+            const activeProducts = products.filter(p => p.is_active);
+            
+            const productsWithConversion = await Promise.all(
+                activeProducts.map(async (product) => {
+                    const minInBaseCurrency = await convertCurrency(
+                        product.min_investment,
+                        product.currency,
+                        baseCurrency
+                    );
+                    
+                    return {
+                        ...product,
+                        min_investment_base: minInBaseCurrency,
+                        is_affordable: financialData.monthlySavings >= minInBaseCurrency
+                    };
+                })
+            );
+
+            const affordableProducts = productsWithConversion
+                .filter(p => p.is_affordable)
+                .sort((a, b) => a.min_investment_base - b.min_investment_base);
+
+            setAdminProducts(affordableProducts);
+        };
+
         loadAdminProducts();
     }, [products, financialData.monthlySavings, baseCurrency]);
-
-    const loadAdminProducts = async () => {
-        const activeProducts = products.filter(p => p.is_active);
-        
-        const productsWithConversion = await Promise.all(
-            activeProducts.map(async (product) => {
-                const minInBaseCurrency = await convertCurrency(
-                    product.min_investment,
-                    product.currency,
-                    baseCurrency
-                );
-                
-                return {
-                    ...product,
-                    min_investment_base: minInBaseCurrency,
-                    is_affordable: financialData.monthlySavings >= minInBaseCurrency
-                };
-            })
-        );
-
-        const affordableProducts = productsWithConversion
-            .filter(p => p.is_affordable)
-            .sort((a, b) => a.min_investment_base - b.min_investment_base);
-
-        setAdminProducts(affordableProducts);
-    };
 
     const getRecommendations = async () => {
         setIsLoading(true);

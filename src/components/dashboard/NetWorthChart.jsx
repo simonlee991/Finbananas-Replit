@@ -1,8 +1,9 @@
+import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { TrendingUp } from "lucide-react";
 
-export default function NetWorthChart({ data, title = "Net Worth Projection" }) {
+const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
     const formatCurrency = (value) => {
         if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`;
         if (value >= 1000) return `$${(value / 1000).toFixed(0)}K`;
@@ -69,4 +70,8 @@ export default function NetWorthChart({ data, title = "Net Worth Projection" }) 
             </div>
         </motion.div>
     );
-}
+});
+
+NetWorthChart.displayName = "NetWorthChart";
+
+export default NetWorthChart;

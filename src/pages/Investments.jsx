@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
@@ -144,15 +144,19 @@ export default function Investments() {
         setActiveTab("portfolio");
     };
 
-    // Calculate totals
-    const totalInvested = Object.values(baseEquivalents).reduce((sum, val) => sum + val, 0);
-    const totalCost = investments.reduce((sum, inv) => {
-        const baseAmount = baseEquivalents[inv.id] || 0;
-        const costRatio = inv.amount_invested / inv.current_value;
-        return sum + (baseAmount * costRatio);
-    }, 0);
-    const totalGainLoss = totalInvested - totalCost;
-    const totalGainLossPercent = totalCost > 0 ? ((totalGainLoss / totalCost) * 100).toFixed(2) : 0;
+    // Calculate totals - memoized
+    const { totalInvested, totalCost, totalGainLoss, totalGainLossPercent } = useMemo(() => {
+        const totalInvested = Object.values(baseEquivalents).reduce((sum, val) => sum + val, 0);
+        const totalCost = investments.reduce((sum, inv) => {
+            const baseAmount = baseEquivalents[inv.id] || 0;
+            const costRatio = inv.current_value > 0 ? inv.amount_invested / inv.current_value : 0;
+            return sum + (baseAmount * costRatio);
+        }, 0);
+        const totalGainLoss = totalInvested - totalCost;
+        const totalGainLossPercent = totalCost > 0 ? ((totalGainLoss / totalCost) * 100).toFixed(2) : 0;
+
+        return { totalInvested, totalCost, totalGainLoss, totalGainLossPercent };
+    }, [baseEquivalents, investments]);
 
     return (
         <div className="min-h-screen bg-slate-50 p-6 lg:p-8">

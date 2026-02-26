@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -40,6 +40,27 @@ export default function Dashboard() {
 
     const isLoading = loadingTx || loadingAssets || loadingLiab || currencyLoading;
 
+    // Calculate metrics - memoized
+    const { now, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, currentMonthTx, lastMonthTx } = useMemo(() => {
+        const now = new Date();
+        const currentMonthStart = startOfMonth(now);
+        const currentMonthEnd = endOfMonth(now);
+        const lastMonthStart = startOfMonth(subMonths(now, 1));
+        const lastMonthEnd = endOfMonth(subMonths(now, 1));
+
+        const currentMonthTx = transactions.filter(tx => {
+            const date = new Date(tx.date);
+            return date >= currentMonthStart && date <= currentMonthEnd;
+        });
+
+        const lastMonthTx = transactions.filter(tx => {
+            const date = new Date(tx.date);
+            return date >= lastMonthStart && date <= lastMonthEnd;
+        });
+
+        return { now, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, currentMonthTx, lastMonthTx };
+    }, [transactions]);
+
     // Convert all amounts to base currency
     useEffect(() => {
         async function convertAllToBaseCurrency() {
@@ -47,7 +68,7 @@ export default function Dashboard() {
             setIsConverting(true);
 
             try {
-                // Convert transactions
+                // Convert transactions in parallel
                 const currentMonthTxConverted = await Promise.all(
                     currentMonthTx.map(async (tx) => ({
                         ...tx,
@@ -62,7 +83,7 @@ export default function Dashboard() {
                     }))
                 );
 
-                // Convert assets
+                // Convert assets in parallel
                 const assetsConverted = await Promise.all(
                     assets.map(async (asset) => ({
                         ...asset,
@@ -70,7 +91,7 @@ export default function Dashboard() {
                     }))
                 );
 
-                // Convert liabilities
+                // Convert liabilities in parallel
                 const liabilitiesConverted = await Promise.all(
                     liabilities.map(async (liability) => ({
                         ...liability,
@@ -118,55 +139,43 @@ export default function Dashboard() {
         }
 
         convertAllToBaseCurrency();
-    }, [transactions, assets, liabilities, isLoading, baseCurrency]);
-
-    // Calculate metrics
-    const now = new Date();
-    const currentMonthStart = startOfMonth(now);
-    const currentMonthEnd = endOfMonth(now);
-    const lastMonthStart = startOfMonth(subMonths(now, 1));
-    const lastMonthEnd = endOfMonth(subMonths(now, 1));
-
-    const currentMonthTx = transactions.filter(tx => {
-        const date = new Date(tx.date);
-        return date >= currentMonthStart && date <= currentMonthEnd;
-    });
-
-    const lastMonthTx = transactions.filter(tx => {
-        const date = new Date(tx.date);
-        return date >= lastMonthStart && date <= lastMonthEnd;
-    });
+    }, [currentMonthTx, lastMonthTx, assets, liabilities, isLoading, baseCurrency]);
 
     const { monthlyIncome, monthlyExpenses, lastMonthExpenses, totalAssets, totalLiabilities, expenseByCategory } = convertedData;
 
-    const expenseChange = lastMonthExpenses > 0 
-        ? ((monthlyExpenses - lastMonthExpenses) / lastMonthExpenses * 100).toFixed(1)
-        : 0;
+    // Memoize computed values
+    const { expenseChange, netWorth, savingsRate, expenseBreakdownData, projectionData } = useMemo(() => {
+        const expenseChange = lastMonthExpenses > 0 
+            ? ((monthlyExpenses - lastMonthExpenses) / lastMonthExpenses * 100).toFixed(1)
+            : 0;
 
-    const netWorth = totalAssets - totalLiabilities;
+        const netWorth = totalAssets - totalLiabilities;
 
-    const savingsRate = monthlyIncome > 0 
-        ? ((monthlyIncome - monthlyExpenses) / monthlyIncome * 100)
-        : 0;
+        const savingsRate = monthlyIncome > 0 
+            ? ((monthlyIncome - monthlyExpenses) / monthlyIncome * 100)
+            : 0;
 
-    // Expense breakdown
-    const expenseBreakdownData = Object.entries(expenseByCategory)
-        .map(([name, value]) => ({ name, value }))
-        .sort((a, b) => b.value - a.value);
+        // Expense breakdown
+        const expenseBreakdownData = Object.entries(expenseByCategory)
+            .map(([name, value]) => ({ name, value }))
+            .sort((a, b) => b.value - a.value);
 
-    // Net worth projection (10 years)
-    const avgGrowthRate = 0.07; // 7% average growth
-    const monthlySavings = monthlyIncome - monthlyExpenses;
-    const projectionData = [];
-    let projectedNetWorth = netWorth;
-    
-    for (let year = 0; year <= 10; year++) {
-        projectionData.push({
-            year: format(new Date(now.getFullYear() + year, 0, 1), "yyyy"),
-            value: Math.round(projectedNetWorth)
-        });
-        projectedNetWorth = projectedNetWorth * (1 + avgGrowthRate) + (monthlySavings * 12);
-    }
+        // Net worth projection (10 years)
+        const avgGrowthRate = 0.07;
+        const monthlySavings = monthlyIncome - monthlyExpenses;
+        const projectionData = [];
+        let projectedNetWorth = netWorth;
+        
+        for (let year = 0; year <= 10; year++) {
+            projectionData.push({
+                year: format(new Date(now.getFullYear() + year, 0, 1), "yyyy"),
+                value: Math.round(projectedNetWorth)
+            });
+            projectedNetWorth = projectedNetWorth * (1 + avgGrowthRate) + (monthlySavings * 12);
+        }
+
+        return { expenseChange, netWorth, savingsRate, expenseBreakdownData, projectionData };
+    }, [monthlyIncome, monthlyExpenses, lastMonthExpenses, totalAssets, totalLiabilities, expenseByCategory, now]);
 
 
 
