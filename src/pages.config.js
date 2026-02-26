@@ -47,20 +47,22 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
-import Dashboard from './pages/Dashboard';
-import Transactions from './pages/Transactions';
-import NetWorth from './pages/NetWorth';
 import Advisor from './pages/Advisor';
+import Dashboard from './pages/Dashboard';
+import NetWorth from './pages/NetWorth';
 import Settings from './pages/Settings';
+import Transactions from './pages/Transactions';
+import Investments from './pages/Investments';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "Dashboard": Dashboard,
-    "Transactions": Transactions,
-    "NetWorth": NetWorth,
     "Advisor": Advisor,
+    "Dashboard": Dashboard,
+    "NetWorth": NetWorth,
     "Settings": Settings,
+    "Transactions": Transactions,
+    "Investments": Investments,
 }
 
 export const pagesConfig = {

@@ -7,6 +7,7 @@ import {
     ArrowLeftRight, 
     Scale, 
     Sparkles,
+    TrendingUp,
     Settings as SettingsIcon,
     Menu,
     X,
@@ -19,6 +20,7 @@ const navigation = [
     { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard },
     { name: "Transactions", page: "Transactions", icon: ArrowLeftRight },
     { name: "Net Worth", page: "NetWorth", icon: Scale },
+    { name: "Investments", page: "Investments", icon: TrendingUp },
     { name: "Advisor", page: "Advisor", icon: Sparkles },
     { name: "Settings", page: "Settings", icon: SettingsIcon }
 ];
