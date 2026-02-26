@@ -6,6 +6,7 @@ import { Settings as SettingsIcon, DollarSign, Check, Loader2 } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
+import InvestmentProductManager from "@/components/settings/InvestmentProductManager";
 
 export default function Settings() {
     const [selectedCurrency, setSelectedCurrency] = useState("SGD");
@@ -67,6 +68,7 @@ export default function Settings() {
     const isLoading = userLoading || settingsLoading;
     const isSaving = createSettings.isPending || updateSettings.isPending;
     const hasChanges = settings.length === 0 || selectedCurrency !== settings[0]?.base_currency;
+    const isAdmin = user?.role === 'admin';
 
     return (
         <div className="min-h-screen bg-slate-50 p-6 lg:p-8">
@@ -182,6 +184,17 @@ export default function Settings() {
                                 <li>• Items in other currencies will show their base currency equivalent</li>
                             </ul>
                         </div>
+                    </motion.div>
+                )}
+
+                {!isLoading && isAdmin && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
+                        className="bg-white rounded-2xl p-6 border border-slate-100 mt-6"
+                    >
+                        <InvestmentProductManager />
                     </motion.div>
                 )}
             </div>

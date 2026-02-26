@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Loader2, Plus, TrendingUp, Shield, Info } from "lucide-react";
-import { formatCurrency } from "@/components/utils/CurrencyConverter";
+import { formatCurrency, convertCurrency } from "@/components/utils/CurrencyConverter";
 import {
     Dialog,
     DialogContent,
@@ -34,6 +35,42 @@ export default function InvestmentRecommendations({ financialData, onAddInvestme
     const [showAddDialog, setShowAddDialog] = useState(false);
     const [selectedRec, setSelectedRec] = useState(null);
     const [investmentAmount, setInvestmentAmount] = useState("");
+    const [adminProducts, setAdminProducts] = useState([]);
+
+    const { data: products = [] } = useQuery({
+        queryKey: ['investmentProducts'],
+        queryFn: () => base44.entities.InvestmentProduct.list()
+    });
+
+    useEffect(() => {
+        loadAdminProducts();
+    }, [products, financialData.monthlySavings, baseCurrency]);
+
+    const loadAdminProducts = async () => {
+        const activeProducts = products.filter(p => p.is_active);
+        
+        const productsWithConversion = await Promise.all(
+            activeProducts.map(async (product) => {
+                const minInBaseCurrency = await convertCurrency(
+                    product.min_investment,
+                    product.currency,
+                    baseCurrency
+                );
+                
+                return {
+                    ...product,
+                    min_investment_base: minInBaseCurrency,
+                    is_affordable: financialData.monthlySavings >= minInBaseCurrency
+                };
+            })
+        );
+
+        const affordableProducts = productsWithConversion
+            .filter(p => p.is_affordable)
+            .sort((a, b) => a.min_investment_base - b.min_investment_base);
+
+        setAdminProducts(affordableProducts);
+    };
 
     const getRecommendations = async () => {
         setIsLoading(true);
@@ -135,9 +172,39 @@ Return ONLY valid JSON array. No markdown, no explanations.`;
         setInvestmentAmount("");
     };
 
+    const allRecommendations = [
+        ...adminProducts.map(p => ({
+            name: p.name,
+            type: p.category,
+            ticker_symbol: p.ticker_symbol || '',
+            min_investment: p.min_investment_base,
+            expected_return: p.expected_return,
+            risk_level: p.risk_level,
+            description: p.description || `Curated ${p.category} investment option`,
+            key_benefits: [`Expected ${p.expected_return}% annual return`, `${p.risk_level} risk profile`],
+            source: 'admin'
+        })),
+        ...recommendations
+    ];
+
     return (
         <div className="space-y-6">
-            {recommendations.length === 0 ? (
+            {adminProducts.length > 0 && (
+                <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-blue-50 border border-blue-200 rounded-xl p-4"
+                >
+                    <div className="flex items-center gap-2 text-blue-900">
+                        <Shield className="h-5 w-5" />
+                        <p className="text-sm font-medium">
+                            {adminProducts.length} curated investment{adminProducts.length > 1 ? 's' : ''} available based on your savings
+                        </p>
+                    </div>
+                </motion.div>
+            )}
+
+            {allRecommendations.length === 0 && !isLoading ? (
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -176,26 +243,48 @@ Return ONLY valid JSON array. No markdown, no explanations.`;
                 <>
                     <div className="flex items-center justify-between">
                         <div>
-                            <h3 className="text-lg font-semibold text-slate-900">Recommended Investments</h3>
-                            <p className="text-sm text-slate-500">Based on your financial profile</p>
+                            <h3 className="text-lg font-semibold text-slate-900">
+                                {adminProducts.length > 0 ? 'Available' : 'Recommended'} Investments
+                            </h3>
+                            <p className="text-sm text-slate-500">
+                                {adminProducts.length > 0 && 'Curated options + '}Based on your financial profile
+                            </p>
                         </div>
-                        <Button 
-                            onClick={getRecommendations}
-                            variant="outline"
-                            disabled={isLoading}
-                        >
-                            {isLoading ? (
-                                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                            ) : (
-                                <Sparkles className="h-4 w-4 mr-2" />
-                            )}
-                            Refresh
-                        </Button>
+                        {recommendations.length === 0 && (
+                            <Button 
+                                onClick={getRecommendations}
+                                variant="outline"
+                                disabled={isLoading}
+                                size="sm"
+                            >
+                                {isLoading ? (
+                                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                ) : (
+                                    <Sparkles className="h-4 w-4 mr-2" />
+                                )}
+                                Get AI Suggestions
+                            </Button>
+                        )}
+                        {recommendations.length > 0 && (
+                            <Button 
+                                onClick={getRecommendations}
+                                variant="outline"
+                                disabled={isLoading}
+                                size="sm"
+                            >
+                                {isLoading ? (
+                                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                ) : (
+                                    <Sparkles className="h-4 w-4 mr-2" />
+                                )}
+                                Refresh AI
+                            </Button>
+                        )}
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <AnimatePresence>
-                            {recommendations.map((rec, index) => (
+                            {allRecommendations.map((rec, index) => (
                                 <motion.div
                                     key={index}
                                     initial={{ opacity: 0, y: 20 }}
@@ -206,7 +295,14 @@ Return ONLY valid JSON array. No markdown, no explanations.`;
                                     <div className="flex items-start gap-3 mb-3">
                                         <span className="text-3xl">{investmentTypeIcons[rec.type] || "💰"}</span>
                                         <div className="flex-1">
-                                            <h4 className="font-semibold text-slate-900">{rec.name}</h4>
+                                            <div className="flex items-center gap-2">
+                                                <h4 className="font-semibold text-slate-900">{rec.name}</h4>
+                                                {rec.source === 'admin' && (
+                                                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full font-medium">
+                                                        Curated
+                                                    </span>
+                                                )}
+                                            </div>
                                             {rec.ticker_symbol && (
                                                 <p className="text-sm text-slate-500">{rec.ticker_symbol}</p>
                                             )}
