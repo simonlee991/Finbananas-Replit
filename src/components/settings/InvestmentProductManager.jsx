@@ -1,0 +1,280 @@
+import React, { useState } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Plus, Edit, Trash2, TrendingUp } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function InvestmentProductManager() {
+    const [showForm, setShowForm] = useState(false);
+    const [editingProduct, setEditingProduct] = useState(null);
+    const queryClient = useQueryClient();
+
+    const [formData, setFormData] = useState({
+        name: "",
+        category: "stocks",
+        description: "",
+        ticker_symbol: "",
+        expected_return: "",
+        risk_level: "medium",
+        min_investment: "",
+        currency: "SGD",
+        is_active: true
+    });
+
+    const { data: products = [] } = useQuery({
+        queryKey: ['investmentProducts'],
+        queryFn: () => base44.entities.InvestmentProduct.list()
+    });
+
+    const createMutation = useMutation({
+        mutationFn: (data) => base44.entities.InvestmentProduct.create(data),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['investmentProducts'] });
+            resetForm();
+        }
+    });
+
+    const updateMutation = useMutation({
+        mutationFn: ({ id, data }) => base44.entities.InvestmentProduct.update(id, data),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['investmentProducts'] });
+            resetForm();
+        }
+    });
+
+    const deleteMutation = useMutation({
+        mutationFn: (id) => base44.entities.InvestmentProduct.delete(id),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['investmentProducts'] });
+        }
+    });
+
+    const resetForm = () => {
+        setFormData({
+            name: "",
+            category: "stocks",
+            description: "",
+            ticker_symbol: "",
+            expected_return: "",
+            risk_level: "medium",
+            min_investment: "",
+            currency: "SGD",
+            is_active: true
+        });
+        setEditingProduct(null);
+        setShowForm(false);
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const data = {
+            ...formData,
+            expected_return: parseFloat(formData.expected_return),
+            min_investment: parseFloat(formData.min_investment)
+        };
+
+        if (editingProduct) {
+            updateMutation.mutate({ id: editingProduct.id, data });
+        } else {
+            createMutation.mutate(data);
+        }
+    };
+
+    const handleEdit = (product) => {
+        setFormData(product);
+        setEditingProduct(product);
+        setShowForm(true);
+    };
+
+    return (
+        <div className="space-y-6">
+            <div className="flex items-center justify-between">
+                <div>
+                    <h3 className="text-lg font-semibold text-slate-900">Investment Products</h3>
+                    <p className="text-sm text-slate-500">Manage products that appear in user recommendations</p>
+                </div>
+                <Button onClick={() => setShowForm(!showForm)} size="sm">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add Product
+                </Button>
+            </div>
+
+            {showForm && (
+                <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-white border border-slate-200 rounded-lg p-6"
+                >
+                    <h4 className="font-semibold text-slate-900 mb-4">
+                        {editingProduct ? "Edit Product" : "New Product"}
+                    </h4>
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <Label>Product Name</Label>
+                                <Input
+                                    value={formData.name}
+                                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <Label>Category</Label>
+                                <Select value={formData.category} onValueChange={(v) => setFormData({ ...formData, category: v })}>
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="stocks">Stocks</SelectItem>
+                                        <SelectItem value="etf">ETF</SelectItem>
+                                        <SelectItem value="unit_trust">Unit Trust</SelectItem>
+                                        <SelectItem value="real_estate">Real Estate/REIT</SelectItem>
+                                        <SelectItem value="commodities">Commodities</SelectItem>
+                                        <SelectItem value="bonds">Bonds</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <Label>Description</Label>
+                            <Textarea
+                                value={formData.description}
+                                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                                rows={3}
+                            />
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-4">
+                            <div>
+                                <Label>Ticker Symbol</Label>
+                                <Input
+                                    value={formData.ticker_symbol}
+                                    onChange={(e) => setFormData({ ...formData, ticker_symbol: e.target.value })}
+                                    placeholder="e.g., AAPL"
+                                />
+                            </div>
+                            <div>
+                                <Label>Expected Return (%)</Label>
+                                <Input
+                                    type="number"
+                                    step="0.1"
+                                    value={formData.expected_return}
+                                    onChange={(e) => setFormData({ ...formData, expected_return: e.target.value })}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <Label>Risk Level</Label>
+                                <Select value={formData.risk_level} onValueChange={(v) => setFormData({ ...formData, risk_level: v })}>
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="low">Low</SelectItem>
+                                        <SelectItem value="medium">Medium</SelectItem>
+                                        <SelectItem value="high">High</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-4">
+                            <div>
+                                <Label>Min Investment</Label>
+                                <Input
+                                    type="number"
+                                    value={formData.min_investment}
+                                    onChange={(e) => setFormData({ ...formData, min_investment: e.target.value })}
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <Label>Currency</Label>
+                                <Select value={formData.currency} onValueChange={(v) => setFormData({ ...formData, currency: v })}>
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="SGD">SGD</SelectItem>
+                                        <SelectItem value="USD">USD</SelectItem>
+                                        <SelectItem value="EUR">EUR</SelectItem>
+                                        <SelectItem value="GBP">GBP</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <div className="flex items-end">
+                                <div className="flex items-center space-x-2">
+                                    <Switch
+                                        checked={formData.is_active}
+                                        onCheckedChange={(v) => setFormData({ ...formData, is_active: v })}
+                                    />
+                                    <Label>Active</Label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="flex gap-2">
+                            <Button type="submit">
+                                {editingProduct ? "Update" : "Create"}
+                            </Button>
+                            <Button type="button" variant="outline" onClick={resetForm}>
+                                Cancel
+                            </Button>
+                        </div>
+                    </form>
+                </motion.div>
+            )}
+
+            <div className="grid gap-3">
+                {products.map((product) => (
+                    <motion.div
+                        key={product.id}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between"
+                    >
+                        <div className="flex items-center gap-4">
+                            <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                                product.is_active ? 'bg-emerald-100' : 'bg-slate-100'
+                            }`}>
+                                <TrendingUp className={`h-5 w-5 ${
+                                    product.is_active ? 'text-emerald-600' : 'text-slate-400'
+                                }`} />
+                            </div>
+                            <div>
+                                <div className="flex items-center gap-2">
+                                    <h4 className="font-semibold text-slate-900">{product.name}</h4>
+                                    {product.ticker_symbol && (
+                                        <span className="text-xs text-slate-500">({product.ticker_symbol})</span>
+                                    )}
+                                    {!product.is_active && (
+                                        <span className="text-xs px-2 py-0.5 bg-slate-100 text-slate-600 rounded">Inactive</span>
+                                    )}
+                                </div>
+                                <p className="text-sm text-slate-500">
+                                    {product.category} • {product.expected_return}% return • 
+                                    Min: {product.currency} {product.min_investment} • {product.risk_level} risk
+                                </p>
+                            </div>
+                        </div>
+                        <div className="flex gap-2">
+                            <Button size="sm" variant="ghost" onClick={() => handleEdit(product)}>
+                                <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button size="sm" variant="ghost" onClick={() => deleteMutation.mutate(product.id)}>
+                                <Trash2 className="h-4 w-4 text-rose-600" />
+                            </Button>
+                        </div>
+                    </motion.div>
+                ))}
+            </div>
+        </div>
+    );
+}
