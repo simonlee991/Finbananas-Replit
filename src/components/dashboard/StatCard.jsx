@@ -1,7 +1,8 @@
+import React from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-export default function StatCard({ title, value, subtitle, icon: Icon, trend, trendUp, className, delay = 0 }) {
+const StatCard = React.memo(({ title, value, subtitle, icon: Icon, trend, trendUp, className, delay = 0 }) => {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
