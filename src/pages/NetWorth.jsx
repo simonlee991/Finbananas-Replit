@@ -227,6 +227,9 @@ export default function NetWorth() {
                         totalAssets={totalAssets} 
                         totalLiabilities={totalLiabilities}
                         formatCurrency={(value) => formatCurrency(value, baseCurrency)}
+                        assets={assets}
+                        liabilities={liabilities}
+                        baseEquivalents={baseEquivalents}
                     />
                 </div>
 

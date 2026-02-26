@@ -5,15 +5,38 @@ import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import html2canvas from "html2canvas";
 
-const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatCurrency }) => {
+const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatCurrency, assets = [], liabilities = [], baseEquivalents = {} }) => {
     const chartRef = useRef(null);
 
-    const data = [
-        { name: "Assets", value: totalAssets },
-        { name: "Liabilities", value: totalLiabilities }
+    // Build detailed breakdown with individual items
+    const assetData = assets.map(asset => ({
+        name: asset.name,
+        value: baseEquivalents[`asset_${asset.id}`] || 0,
+        type: 'asset'
+    }));
+
+    const liabilityData = liabilities.map(liability => ({
+        name: liability.name,
+        value: baseEquivalents[`liability_${liability.id}`] || 0,
+        type: 'liability'
+    }));
+
+    const data = [...assetData, ...liabilityData].filter(item => item.value > 0);
+
+    // Generate colors - green shades for assets, red shades for liabilities
+    const assetColors = [
+        '#10b981', '#34d399', '#6ee7b7', '#a7f3d0', '#d1fae5',
+        '#059669', '#047857', '#065f46'
+    ];
+    const liabilityColors = [
+        '#ef4444', '#f87171', '#fca5a5', '#fecaca', '#fee2e2',
+        '#dc2626', '#b91c1c', '#991b1b'
     ];
 
-    const COLORS = ["#10b981", "#ef4444"];
+    const COLORS = [
+        ...assetColors.slice(0, assetData.length),
+        ...liabilityColors.slice(0, liabilityData.length)
+    ];
 
     const handleDownload = async () => {
         if (!chartRef.current) return;
@@ -81,35 +104,49 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                     </div>
                     
                     <div className="flex-1 space-y-4">
-                        <div className="space-y-2">
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                    <div 
-                                        className="w-4 h-4 rounded-full" 
-                                        style={{ backgroundColor: COLORS[0] }}
-                                    />
-                                    <span className="text-sm font-medium text-slate-700">
-                                        Total Assets
-                                    </span>
+                        <div className="space-y-2 max-h-64 overflow-y-auto">
+                            {assetData.length > 0 && (
+                                <div className="mb-3">
+                                    <h4 className="text-xs font-semibold text-emerald-600 mb-2">Assets</h4>
+                                    {assetData.map((item, index) => (
+                                        <div key={`asset-${index}`} className="flex items-center justify-between py-1">
+                                            <div className="flex items-center gap-2">
+                                                <div 
+                                                    className="w-3 h-3 rounded-full" 
+                                                    style={{ backgroundColor: assetColors[index % assetColors.length] }}
+                                                />
+                                                <span className="text-xs text-slate-700 truncate max-w-32">
+                                                    {item.name}
+                                                </span>
+                                            </div>
+                                            <span className="text-xs font-medium text-slate-900">
+                                                {formatCurrency(item.value)}
+                                            </span>
+                                        </div>
+                                    ))}
                                 </div>
-                                <span className="text-lg font-bold text-emerald-600">
-                                    {formatCurrency(totalAssets)}
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-2">
-                                    <div 
-                                        className="w-4 h-4 rounded-full" 
-                                        style={{ backgroundColor: COLORS[1] }}
-                                    />
-                                    <span className="text-sm font-medium text-slate-700">
-                                        Total Liabilities
-                                    </span>
+                            )}
+                            {liabilityData.length > 0 && (
+                                <div className="mb-3">
+                                    <h4 className="text-xs font-semibold text-rose-600 mb-2">Liabilities</h4>
+                                    {liabilityData.map((item, index) => (
+                                        <div key={`liability-${index}`} className="flex items-center justify-between py-1">
+                                            <div className="flex items-center gap-2">
+                                                <div 
+                                                    className="w-3 h-3 rounded-full" 
+                                                    style={{ backgroundColor: liabilityColors[index % liabilityColors.length] }}
+                                                />
+                                                <span className="text-xs text-slate-700 truncate max-w-32">
+                                                    {item.name}
+                                                </span>
+                                            </div>
+                                            <span className="text-xs font-medium text-slate-900">
+                                                {formatCurrency(item.value)}
+                                            </span>
+                                        </div>
+                                    ))}
                                 </div>
-                                <span className="text-lg font-bold text-rose-600">
-                                    {formatCurrency(totalLiabilities)}
-                                </span>
-                            </div>
+                            )}
                         </div>
                         
                         <div className="pt-4 border-t border-slate-200">
