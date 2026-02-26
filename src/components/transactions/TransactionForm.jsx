@@ -35,6 +35,7 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
         type: "expense",
         category: "",
         amount: "",
+        currency: "SGD",
         description: "",
         date: new Date().toISOString().split('T')[0],
         is_recurring: false,
@@ -93,31 +94,52 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
                     </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
+                <div className="grid grid-cols-3 gap-4">
+                    <div className="space-y-2 col-span-2">
                         <Label>Amount</Label>
-                        <div className="relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
-                            <Input
-                                type="number"
-                                step="0.01"
-                                placeholder="0.00"
-                                value={formData.amount}
-                                onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-                                className="pl-8"
-                                required
-                            />
-                        </div>
-                    </div>
-                    <div className="space-y-2">
-                        <Label>Date</Label>
                         <Input
-                            type="date"
-                            value={formData.date}
-                            onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                            type="number"
+                            step="0.01"
+                            placeholder="0.00"
+                            value={formData.amount}
+                            onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
                             required
                         />
                     </div>
+                    <div className="space-y-2">
+                        <Label>Currency</Label>
+                        <Select
+                            value={formData.currency}
+                            onValueChange={(value) => setFormData({ ...formData, currency: value })}
+                        >
+                            <SelectTrigger>
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="SGD">SGD</SelectItem>
+                                <SelectItem value="USD">USD</SelectItem>
+                                <SelectItem value="EUR">EUR</SelectItem>
+                                <SelectItem value="GBP">GBP</SelectItem>
+                                <SelectItem value="JPY">JPY</SelectItem>
+                                <SelectItem value="AUD">AUD</SelectItem>
+                                <SelectItem value="CAD">CAD</SelectItem>
+                                <SelectItem value="MYR">MYR</SelectItem>
+                                <SelectItem value="CNY">CNY</SelectItem>
+                                <SelectItem value="HKD">HKD</SelectItem>
+                                <SelectItem value="THB">THB</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+
+                <div className="space-y-2">
+                    <Label>Date</Label>
+                    <Input
+                        type="date"
+                        value={formData.date}
+                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                        required
+                    />
                 </div>
 
                 <div className="space-y-2">

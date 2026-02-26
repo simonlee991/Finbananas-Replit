@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -8,8 +8,19 @@ import StatCard from "@/components/dashboard/StatCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
+import { convertToSGD, formatSGD } from "@/components/utils/CurrencyConverter";
 
 export default function Dashboard() {
+    const [convertedData, setConvertedData] = useState({
+        monthlyIncome: 0,
+        monthlyExpenses: 0,
+        lastMonthExpenses: 0,
+        totalAssets: 0,
+        totalLiabilities: 0,
+        expenseByCategory: {}
+    });
+    const [isConverting, setIsConverting] = useState(false);
+
     const { data: transactions = [], isLoading: loadingTx } = useQuery({
         queryKey: ['transactions'],
         queryFn: () => base44.entities.Transaction.list('-date', 100)
@@ -26,6 +37,86 @@ export default function Dashboard() {
     });
 
     const isLoading = loadingTx || loadingAssets || loadingLiab;
+
+    // Convert all amounts to SGD
+    useEffect(() => {
+        async function convertAllToSGD() {
+            if (isLoading) return;
+            setIsConverting(true);
+
+            try {
+                // Convert transactions
+                const currentMonthTxConverted = await Promise.all(
+                    currentMonthTx.map(async (tx) => ({
+                        ...tx,
+                        amountSGD: await convertToSGD(tx.amount, tx.currency || "SGD")
+                    }))
+                );
+
+                const lastMonthTxConverted = await Promise.all(
+                    lastMonthTx.map(async (tx) => ({
+                        ...tx,
+                        amountSGD: await convertToSGD(tx.amount, tx.currency || "SGD")
+                    }))
+                );
+
+                // Convert assets
+                const assetsConverted = await Promise.all(
+                    assets.map(async (asset) => ({
+                        ...asset,
+                        valueSGD: await convertToSGD(asset.value, asset.currency || "SGD")
+                    }))
+                );
+
+                // Convert liabilities
+                const liabilitiesConverted = await Promise.all(
+                    liabilities.map(async (liability) => ({
+                        ...liability,
+                        balanceSGD: await convertToSGD(liability.balance, liability.currency || "SGD")
+                    }))
+                );
+
+                // Calculate metrics in SGD
+                const monthlyIncome = currentMonthTxConverted
+                    .filter(tx => tx.type === "income")
+                    .reduce((sum, tx) => sum + tx.amountSGD, 0);
+
+                const monthlyExpenses = currentMonthTxConverted
+                    .filter(tx => tx.type === "expense")
+                    .reduce((sum, tx) => sum + tx.amountSGD, 0);
+
+                const lastMonthExpenses = lastMonthTxConverted
+                    .filter(tx => tx.type === "expense")
+                    .reduce((sum, tx) => sum + tx.amountSGD, 0);
+
+                const totalAssets = assetsConverted.reduce((sum, a) => sum + (a.valueSGD || 0), 0);
+                const totalLiabilities = liabilitiesConverted.reduce((sum, l) => sum + (l.balanceSGD || 0), 0);
+
+                // Expense breakdown in SGD
+                const expenseByCategory = currentMonthTxConverted
+                    .filter(tx => tx.type === "expense")
+                    .reduce((acc, tx) => {
+                        acc[tx.category] = (acc[tx.category] || 0) + tx.amountSGD;
+                        return acc;
+                    }, {});
+
+                setConvertedData({
+                    monthlyIncome,
+                    monthlyExpenses,
+                    lastMonthExpenses,
+                    totalAssets,
+                    totalLiabilities,
+                    expenseByCategory
+                });
+            } catch (error) {
+                console.error("Error converting currencies:", error);
+            } finally {
+                setIsConverting(false);
+            }
+        }
+
+        convertAllToSGD();
+    }, [transactions, assets, liabilities, isLoading]);
 
     // Calculate metrics
     const now = new Date();
@@ -44,24 +135,12 @@ export default function Dashboard() {
         return date >= lastMonthStart && date <= lastMonthEnd;
     });
 
-    const monthlyIncome = currentMonthTx
-        .filter(tx => tx.type === "income")
-        .reduce((sum, tx) => sum + tx.amount, 0);
-
-    const monthlyExpenses = currentMonthTx
-        .filter(tx => tx.type === "expense")
-        .reduce((sum, tx) => sum + tx.amount, 0);
-
-    const lastMonthExpenses = lastMonthTx
-        .filter(tx => tx.type === "expense")
-        .reduce((sum, tx) => sum + tx.amount, 0);
+    const { monthlyIncome, monthlyExpenses, lastMonthExpenses, totalAssets, totalLiabilities, expenseByCategory } = convertedData;
 
     const expenseChange = lastMonthExpenses > 0 
         ? ((monthlyExpenses - lastMonthExpenses) / lastMonthExpenses * 100).toFixed(1)
         : 0;
 
-    const totalAssets = assets.reduce((sum, a) => sum + (a.value || 0), 0);
-    const totalLiabilities = liabilities.reduce((sum, l) => sum + (l.balance || 0), 0);
     const netWorth = totalAssets - totalLiabilities;
 
     const savingsRate = monthlyIncome > 0 
@@ -69,13 +148,6 @@ export default function Dashboard() {
         : 0;
 
     // Expense breakdown
-    const expenseByCategory = currentMonthTx
-        .filter(tx => tx.type === "expense")
-        .reduce((acc, tx) => {
-            acc[tx.category] = (acc[tx.category] || 0) + tx.amount;
-            return acc;
-        }, {});
-
     const expenseBreakdownData = Object.entries(expenseByCategory)
         .map(([name, value]) => ({ name, value }))
         .sort((a, b) => b.value - a.value);
@@ -94,14 +166,7 @@ export default function Dashboard() {
         projectedNetWorth = projectedNetWorth * (1 + avgGrowthRate) + (monthlySavings * 12);
     }
 
-    const formatCurrency = (value) => {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0
-        }).format(value);
-    };
+
 
     return (
         <div className="min-h-screen bg-slate-50 p-6 lg:p-8">
@@ -117,7 +182,7 @@ export default function Dashboard() {
                     </p>
                 </motion.div>
 
-                {isLoading ? (
+                {(isLoading || isConverting) ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                         {[1, 2, 3, 4].map(i => (
                             <Skeleton key={i} className="h-36 rounded-2xl" />
@@ -128,7 +193,7 @@ export default function Dashboard() {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                             <StatCard
                                 title="Net Worth"
-                                value={formatCurrency(netWorth)}
+                                value={formatSGD(netWorth)}
                                 icon={Wallet}
                                 trend={netWorth > 0 ? "On track" : ""}
                                 trendUp={netWorth > 0}
@@ -136,13 +201,13 @@ export default function Dashboard() {
                             />
                             <StatCard
                                 title="Monthly Income"
-                                value={formatCurrency(monthlyIncome)}
+                                value={formatSGD(monthlyIncome)}
                                 icon={TrendingUp}
                                 delay={0.1}
                             />
                             <StatCard
                                 title="Monthly Expenses"
-                                value={formatCurrency(monthlyExpenses)}
+                                value={formatSGD(monthlyExpenses)}
                                 icon={TrendingDown}
                                 trend={expenseChange !== 0 ? `${Math.abs(expenseChange)}% vs last month` : ""}
                                 trendUp={Number(expenseChange) < 0}
@@ -151,7 +216,7 @@ export default function Dashboard() {
                             <StatCard
                                 title="Savings Rate"
                                 value={`${savingsRate.toFixed(1)}%`}
-                                subtitle={formatCurrency(monthlyIncome - monthlyExpenses) + "/mo"}
+                                subtitle={formatSGD(monthlyIncome - monthlyExpenses) + "/mo"}
                                 icon={PiggyBank}
                                 trend={savingsRate >= 20 ? "Excellent" : savingsRate >= 10 ? "Good" : "Needs improvement"}
                                 trendUp={savingsRate >= 10}
@@ -189,13 +254,13 @@ export default function Dashboard() {
                             >
                                 <h3 className="font-semibold text-slate-900 mb-4">Total Assets</h3>
                                 <p className="text-3xl font-bold text-emerald-600 mb-4">
-                                    {formatCurrency(totalAssets)}
+                                    {formatSGD(totalAssets)}
                                 </p>
                                 <div className="space-y-2">
                                     {assets.slice(0, 3).map(asset => (
                                         <div key={asset.id} className="flex justify-between text-sm">
                                             <span className="text-slate-600">{asset.name}</span>
-                                            <span className="font-medium">{formatCurrency(asset.value)}</span>
+                                            <span className="font-medium text-slate-500">{asset.currency || "SGD"}</span>
                                         </div>
                                     ))}
                                     {assets.length > 3 && (
@@ -212,13 +277,13 @@ export default function Dashboard() {
                             >
                                 <h3 className="font-semibold text-slate-900 mb-4">Total Liabilities</h3>
                                 <p className="text-3xl font-bold text-amber-600 mb-4">
-                                    {formatCurrency(totalLiabilities)}
+                                    {formatSGD(totalLiabilities)}
                                 </p>
                                 <div className="space-y-2">
                                     {liabilities.slice(0, 3).map(liability => (
                                         <div key={liability.id} className="flex justify-between text-sm">
                                             <span className="text-slate-600">{liability.name}</span>
-                                            <span className="font-medium">{formatCurrency(liability.balance)}</span>
+                                            <span className="font-medium text-slate-500">{liability.currency || "SGD"}</span>
                                         </div>
                                     ))}
                                     {liabilities.length > 3 && (

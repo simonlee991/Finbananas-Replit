@@ -35,6 +35,7 @@ export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel,
         name: "",
         type: "",
         [isAsset ? "value" : "balance"]: "",
+        currency: "SGD",
         [isAsset ? "expected_growth_rate" : "interest_rate"]: "",
         ...(isAsset ? {} : { minimum_payment: "" }),
         notes: ""
@@ -101,11 +102,10 @@ export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel,
                     </Select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                        <Label>{isAsset ? "Current Value" : "Balance Owed"}</Label>
-                        <div className="relative">
-                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+                <div className="space-y-4">
+                    <div className="grid grid-cols-3 gap-4">
+                        <div className="space-y-2 col-span-2">
+                            <Label>{isAsset ? "Current Value" : "Balance Owed"}</Label>
                             <Input
                                 type="number"
                                 step="0.01"
@@ -115,11 +115,34 @@ export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel,
                                     ...formData, 
                                     [isAsset ? "value" : "balance"]: e.target.value 
                                 })}
-                                className="pl-8"
                                 required
                             />
                         </div>
+                        <div className="space-y-2">
+                            <Label>Currency</Label>
+                            <Select
+                                value={formData.currency}
+                                onValueChange={(value) => setFormData({ ...formData, currency: value })}
+                            >
+                                <SelectTrigger>
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="SGD">SGD</SelectItem>
+                                    <SelectItem value="USD">USD</SelectItem>
+                                    <SelectItem value="EUR">EUR</SelectItem>
+                                    <SelectItem value="GBP">GBP</SelectItem>
+                                    <SelectItem value="JPY">JPY</SelectItem>
+                                    <SelectItem value="AUD">AUD</SelectItem>
+                                    <SelectItem value="CAD">CAD</SelectItem>
+                                    <SelectItem value="MYR">MYR</SelectItem>
+                                    <SelectItem value="CNY">CNY</SelectItem>
+                                    <SelectItem value="HKD">HKD</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
                     </div>
+
                     <div className="space-y-2">
                         <Label>{isAsset ? "Expected Growth Rate" : "Interest Rate"}</Label>
                         <div className="relative">

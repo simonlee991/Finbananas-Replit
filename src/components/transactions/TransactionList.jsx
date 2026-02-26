@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { format } from "date-fns";
 import { ArrowUpRight, ArrowDownRight, MoreHorizontal, Pencil, Trash2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { formatCurrency } from "../utils/CurrencyConverter";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -29,14 +30,7 @@ const categoryLabels = {
     other_expense: "Other"
 };
 
-export default function TransactionList({ transactions, onEdit, onDelete }) {
-    const formatCurrency = (value) => {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            minimumFractionDigits: 2
-        }).format(value);
-    };
+export default function TransactionList({ transactions, onEdit, onDelete, sgdEquivalents = {} }) {
 
     return (
         <div className="space-y-3">
@@ -85,8 +79,13 @@ export default function TransactionList({ transactions, onEdit, onDelete }) {
                                         : "text-slate-900"
                                 }`}>
                                     {transaction.type === "income" ? "+" : "-"}
-                                    {formatCurrency(transaction.amount)}
+                                    {formatCurrency(transaction.amount, transaction.currency || "SGD")}
                                 </p>
+                                {transaction.currency && transaction.currency !== "SGD" && sgdEquivalents[transaction.id] && (
+                                    <p className="text-xs text-slate-500">
+                                        ≈ {formatCurrency(sgdEquivalents[transaction.id], "SGD")}
+                                    </p>
+                                )}
                                 <p className="text-xs text-slate-400">
                                     {format(new Date(transaction.date), "MMM d")}
                                 </p>

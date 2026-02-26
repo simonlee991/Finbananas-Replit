@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,11 +8,14 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import TransactionForm from "@/components/transactions/TransactionForm";
 import TransactionList from "@/components/transactions/TransactionList";
+import { convertToSGD, formatSGD } from "@/components/utils/CurrencyConverter";
 
 export default function Transactions() {
     const [showForm, setShowForm] = useState(false);
     const [editingTx, setEditingTx] = useState(null);
     const [filter, setFilter] = useState("all");
+    const [sgdEquivalents, setSgdEquivalents] = useState({});
+    const [totalsSGD, setTotalsSGD] = useState({ income: 0, expense: 0 });
 
     const queryClient = useQueryClient();
 
@@ -56,24 +59,36 @@ export default function Transactions() {
         setShowForm(true);
     };
 
+    // Convert all transactions to SGD
+    useEffect(() => {
+        async function convertTransactions() {
+            if (!transactions.length) return;
+            
+            const equivalents = {};
+            let incomeSGD = 0;
+            let expenseSGD = 0;
+
+            for (const tx of transactions) {
+                const sgdAmount = await convertToSGD(tx.amount, tx.currency || "SGD");
+                equivalents[tx.id] = sgdAmount;
+                
+                if (tx.type === "income") {
+                    incomeSGD += sgdAmount;
+                } else {
+                    expenseSGD += sgdAmount;
+                }
+            }
+
+            setSgdEquivalents(equivalents);
+            setTotalsSGD({ income: incomeSGD, expense: expenseSGD });
+        }
+
+        convertTransactions();
+    }, [transactions]);
+
     const filteredTransactions = filter === "all" 
         ? transactions 
         : transactions.filter(tx => tx.type === filter);
-
-    // Calculate totals
-    const totals = transactions.reduce((acc, tx) => {
-        if (tx.type === "income") acc.income += tx.amount;
-        else acc.expense += tx.amount;
-        return acc;
-    }, { income: 0, expense: 0 });
-
-    const formatCurrency = (value) => {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            minimumFractionDigits: 0
-        }).format(value);
-    };
 
     return (
         <div className="min-h-screen bg-slate-50 p-6 lg:p-8">
@@ -115,12 +130,12 @@ export default function Transactions() {
                         className="grid grid-cols-2 gap-4 mb-6"
                     >
                         <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
-                            <p className="text-sm text-emerald-600 font-medium">Total Income</p>
-                            <p className="text-2xl font-bold text-emerald-700">{formatCurrency(totals.income)}</p>
+                            <p className="text-sm text-emerald-600 font-medium">Total Income (SGD)</p>
+                            <p className="text-2xl font-bold text-emerald-700">{formatSGD(totalsSGD.income)}</p>
                         </div>
                         <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
-                            <p className="text-sm text-rose-600 font-medium">Total Expenses</p>
-                            <p className="text-2xl font-bold text-rose-700">{formatCurrency(totals.expense)}</p>
+                            <p className="text-sm text-rose-600 font-medium">Total Expenses (SGD)</p>
+                            <p className="text-2xl font-bold text-rose-700">{formatSGD(totalsSGD.expense)}</p>
                         </div>
                     </motion.div>
                 )}
@@ -146,6 +161,7 @@ export default function Transactions() {
                         transactions={filteredTransactions}
                         onEdit={handleEdit}
                         onDelete={(id) => deleteMutation.mutate(id)}
+                        sgdEquivalents={sgdEquivalents}
                     />
                 )}
             </div>

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { MoreHorizontal, Pencil, Trash2, TrendingUp, TrendingDown, Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { formatCurrency, formatSGD } from "../utils/CurrencyConverter";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -28,18 +29,11 @@ const liabilityTypeIcons = {
     other: "📋"
 };
 
-export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, index = 0 }) {
-    const formatCurrency = (value) => {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            minimumFractionDigits: 0
-        }).format(value);
-    };
-
+export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, index = 0, sgdEquivalent }) {
     const icons = isAsset ? assetTypeIcons : liabilityTypeIcons;
     const value = isAsset ? item.value : item.balance;
     const rate = isAsset ? item.expected_growth_rate : item.interest_rate;
+    const currency = item.currency || "SGD";
 
     return (
         <motion.div
@@ -88,11 +82,16 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
             <div className="mt-4 flex items-end justify-between">
                 <div>
                     <p className={`text-2xl font-bold ${isAsset ? "text-emerald-600" : "text-amber-600"}`}>
-                        {formatCurrency(value)}
+                        {formatCurrency(value, currency)}
                     </p>
+                    {currency !== "SGD" && sgdEquivalent && (
+                        <p className="text-sm text-slate-500">
+                            ≈ {formatSGD(sgdEquivalent)}
+                        </p>
+                    )}
                     {!isAsset && item.minimum_payment && (
                         <p className="text-sm text-slate-500 mt-1">
-                            Min. payment: {formatCurrency(item.minimum_payment)}/mo
+                            Min. payment: {formatCurrency(item.minimum_payment, currency)}/mo
                         </p>
                     )}
                 </div>

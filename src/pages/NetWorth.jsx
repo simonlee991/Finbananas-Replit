@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
@@ -10,11 +10,14 @@ import AssetLiabilityForm from "@/components/assets/AssetLiabilityForm";
 import AssetLiabilityCard from "@/components/assets/AssetLiabilityCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import { format } from "date-fns";
+import { convertToSGD, formatSGD } from "@/components/utils/CurrencyConverter";
 
 export default function NetWorth() {
     const [activeTab, setActiveTab] = useState("assets");
     const [showForm, setShowForm] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
+    const [sgdEquivalents, setSgdEquivalents] = useState({});
+    const [totalsSGD, setTotalsSGD] = useState({ assets: 0, liabilities: 0 });
 
     const queryClient = useQueryClient();
 
@@ -34,6 +37,34 @@ export default function NetWorth() {
     });
 
     const isLoading = loadingAssets || loadingLiab;
+
+    // Convert to SGD
+    useEffect(() => {
+        async function convertToSGDAll() {
+            if (isLoading) return;
+
+            const equivalents = {};
+            let assetsSGD = 0;
+            let liabilitiesSGD = 0;
+
+            for (const asset of assets) {
+                const sgdValue = await convertToSGD(asset.value, asset.currency || "SGD");
+                equivalents[`asset_${asset.id}`] = sgdValue;
+                assetsSGD += sgdValue;
+            }
+
+            for (const liability of liabilities) {
+                const sgdValue = await convertToSGD(liability.balance, liability.currency || "SGD");
+                equivalents[`liability_${liability.id}`] = sgdValue;
+                liabilitiesSGD += sgdValue;
+            }
+
+            setSgdEquivalents(equivalents);
+            setTotalsSGD({ assets: assetsSGD, liabilities: liabilitiesSGD });
+        }
+
+        convertToSGDAll();
+    }, [assets, liabilities, isLoading]);
 
     // Asset mutations
     const createAsset = useMutation({
@@ -110,9 +141,9 @@ export default function NetWorth() {
         }
     };
 
-    // Calculations
-    const totalAssets = assets.reduce((sum, a) => sum + (a.value || 0), 0);
-    const totalLiabilities = liabilities.reduce((sum, l) => sum + (l.balance || 0), 0);
+    // Calculations in SGD
+    const totalAssets = totalsSGD.assets;
+    const totalLiabilities = totalsSGD.liabilities;
     const netWorth = totalAssets - totalLiabilities;
 
     // Calculate monthly savings for projection
@@ -144,14 +175,6 @@ export default function NetWorth() {
         projectedNetWorth = projectedNetWorth * (1 + avgGrowthRate) + (monthlySavings * 12);
     }
 
-    const formatCurrency = (value) => {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: 'USD',
-            minimumFractionDigits: 0
-        }).format(value);
-    };
-
     const items = activeTab === "assets" ? assets : liabilities;
 
     return (
@@ -175,23 +198,23 @@ export default function NetWorth() {
                     <div className="bg-emerald-500 rounded-2xl p-6 text-white">
                         <div className="flex items-center gap-2 mb-2">
                             <TrendingUp className="h-5 w-5 opacity-80" />
-                            <span className="text-emerald-100 font-medium">Total Assets</span>
+                            <span className="text-emerald-100 font-medium">Total Assets (SGD)</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatCurrency(totalAssets)}</p>
+                        <p className="text-3xl font-bold">{formatSGD(totalAssets)}</p>
                     </div>
                     <div className="bg-amber-500 rounded-2xl p-6 text-white">
                         <div className="flex items-center gap-2 mb-2">
                             <ArrowRight className="h-5 w-5 opacity-80" />
-                            <span className="text-amber-100 font-medium">Total Liabilities</span>
+                            <span className="text-amber-100 font-medium">Total Liabilities (SGD)</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatCurrency(totalLiabilities)}</p>
+                        <p className="text-3xl font-bold">{formatSGD(totalLiabilities)}</p>
                     </div>
                     <div className={`${netWorth >= 0 ? "bg-slate-900" : "bg-rose-500"} rounded-2xl p-6 text-white`}>
                         <div className="flex items-center gap-2 mb-2">
                             <Scale className="h-5 w-5 opacity-80" />
-                            <span className="opacity-80 font-medium">Net Worth</span>
+                            <span className="opacity-80 font-medium">Net Worth (SGD)</span>
                         </div>
-                        <p className="text-3xl font-bold">{formatCurrency(netWorth)}</p>
+                        <p className="text-3xl font-bold">{formatSGD(netWorth)}</p>
                     </div>
                 </motion.div>
 
@@ -267,6 +290,7 @@ export default function NetWorth() {
                                 onEdit={handleEdit}
                                 onDelete={handleDelete}
                                 index={index}
+                                sgdEquivalent={sgdEquivalents[`${activeTab === "assets" ? "asset" : "liability"}_${item.id}`]}
                             />
                         ))}
                     </div>
