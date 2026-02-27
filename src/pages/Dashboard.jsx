@@ -186,7 +186,8 @@ export default function Dashboard() {
 
 
     return (
-        <div className="min-h-screen bg-slate-50 p-6 lg:p-8">
+        <PullToRefresh onRefresh={handleRefresh}>
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 p-6 lg:p-8">
             <div className="max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
