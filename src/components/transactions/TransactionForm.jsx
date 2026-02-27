@@ -108,27 +108,19 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
                     </div>
                     <div className="space-y-2">
                         <Label>Currency</Label>
-                        <Select
+                        <MobileSelect
                             value={formData.currency}
                             onValueChange={(value) => setFormData({ ...formData, currency: value })}
-                        >
-                            <SelectTrigger>
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="SGD">SGD</SelectItem>
-                                <SelectItem value="USD">USD</SelectItem>
-                                <SelectItem value="EUR">EUR</SelectItem>
-                                <SelectItem value="GBP">GBP</SelectItem>
-                                <SelectItem value="JPY">JPY</SelectItem>
-                                <SelectItem value="AUD">AUD</SelectItem>
-                                <SelectItem value="CAD">CAD</SelectItem>
-                                <SelectItem value="MYR">MYR</SelectItem>
-                                <SelectItem value="CNY">CNY</SelectItem>
-                                <SelectItem value="HKD">HKD</SelectItem>
-                                <SelectItem value="THB">THB</SelectItem>
-                            </SelectContent>
-                        </Select>
+                            label="Currency"
+                            options={[
+                                { value: "SGD", label: "SGD" }, { value: "USD", label: "USD" },
+                                { value: "EUR", label: "EUR" }, { value: "GBP", label: "GBP" },
+                                { value: "JPY", label: "JPY" }, { value: "AUD", label: "AUD" },
+                                { value: "CAD", label: "CAD" }, { value: "MYR", label: "MYR" },
+                                { value: "CNY", label: "CNY" }, { value: "HKD", label: "HKD" },
+                                { value: "THB", label: "THB" }
+                            ]}
+                        />
                     </div>
                 </div>
 
