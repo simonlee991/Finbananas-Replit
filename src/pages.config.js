@@ -53,6 +53,7 @@ import Investments from './pages/Investments';
 import NetWorth from './pages/NetWorth';
 import Settings from './pages/Settings';
 import Transactions from './pages/Transactions';
+import AdminConfig from './pages/AdminConfig';
 import __Layout from './Layout.jsx';
 
 
@@ -63,6 +64,7 @@ export const PAGES = {
     "NetWorth": NetWorth,
     "Settings": Settings,
     "Transactions": Transactions,
+    "AdminConfig": AdminConfig,
 }
 
 export const pagesConfig = {
