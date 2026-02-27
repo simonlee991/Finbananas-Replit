@@ -337,6 +337,18 @@ export default function InvestmentProductManager() {
                                     {product.category} • {product.expected_return}% return • 
                                     Min: {product.currency} {product.min_investment} • {product.risk_level} risk
                                 </p>
+                                {product.contact_us && (
+                                    <a
+                                        href={product.contact_us.startsWith("http") ? product.contact_us : `mailto:${product.contact_us}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-xs text-emerald-600 hover:text-emerald-700 mt-0.5"
+                                        onClick={(e) => e.stopPropagation()}
+                                    >
+                                        <Mail className="h-3 w-3" />
+                                        {product.contact_us}
+                                    </a>
+                                )}
                             </div>
                         </div>
                         <div className="flex gap-2">
