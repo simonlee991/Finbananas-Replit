@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import PullToRefresh from "@/components/mobile/PullToRefresh";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Filter, ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
