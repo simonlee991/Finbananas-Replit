@@ -32,7 +32,12 @@ const bottomTabs = [
     { name: "Settings", page: "Settings", icon: SettingsIcon },
 ];
 
+const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Advisor", "Settings"];
+
 export default function Layout({ children, currentPageName }) {
+    const location = useLocation();
+    const currentIndex = pageOrder.indexOf(currentPageName);
+
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
             {/* Desktop Sidebar */}
