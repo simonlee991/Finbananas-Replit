@@ -203,6 +203,61 @@ export default function Settings() {
                         <InvestmentProductManager />
                     </motion.div>
                 )}
+
+                {/* Account Deletion */}
+                {!isLoading && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3 }}
+                        className="bg-white rounded-2xl p-6 border border-red-100 mt-6"
+                    >
+                        <div className="flex items-center gap-3 mb-4">
+                            <Trash2 className="h-5 w-5 text-red-500" />
+                            <div>
+                                <h2 className="text-lg font-semibold text-slate-900">Delete Account</h2>
+                                <p className="text-sm text-slate-500">Permanently remove your account and all data</p>
+                            </div>
+                        </div>
+
+                        {!showDeleteConfirm ? (
+                            <Button
+                                variant="outline"
+                                onClick={() => setShowDeleteConfirm(true)}
+                                className="border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300"
+                            >
+                                <Trash2 className="h-4 w-4 mr-2" />
+                                Delete My Account
+                            </Button>
+                        ) : (
+                            <div className="p-4 bg-red-50 border border-red-200 rounded-xl space-y-3">
+                                <div className="flex items-start gap-2">
+                                    <AlertTriangle className="h-5 w-5 text-red-600 mt-0.5 shrink-0" />
+                                    <p className="text-sm text-red-800">
+                                        This action cannot be undone. Please contact support to permanently delete your account and all associated data.
+                                    </p>
+                                </div>
+                                <div className="flex gap-2">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() => setShowDeleteConfirm(false)}
+                                        className="border-slate-200"
+                                    >
+                                        Cancel
+                                    </Button>
+                                    <Button
+                                        size="sm"
+                                        className="bg-red-600 hover:bg-red-700 text-white"
+                                        onClick={() => window.open("mailto:support@finbananas.app?subject=Account Deletion Request", "_blank")}
+                                    >
+                                        Contact Support
+                                    </Button>
+                                </div>
+                            </div>
+                        )}
+                    </motion.div>
+                )}
             </div>
         </div>
     );
