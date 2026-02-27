@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 import InvestmentProductManager from "@/components/settings/InvestmentProductManager";
+import PageAccessManager from "@/components/settings/PageAccessManager";
 
 export default function Settings() {
     const [selectedCurrency, setSelectedCurrency] = useState("SGD");
