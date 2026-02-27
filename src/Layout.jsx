@@ -89,7 +89,7 @@ export default function Layout({ children, currentPageName }) {
                     </div>
                     
                     <nav className="flex-1 px-4 space-y-1">
-                        {visibleNavItems.map((item) => {
+                        {visibleNavItems.filter(item => !item.adminOnly || isAdmin).map((item) => {
                             const isActive = currentPageName === item.page;
                             const allowed = isPageAllowed(item.page);
                             if (!allowed) {
