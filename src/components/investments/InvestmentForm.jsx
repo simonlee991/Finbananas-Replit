@@ -78,21 +78,13 @@ export default function InvestmentForm({ onSubmit, onCancel, initialData, baseCu
 
                     <div className="space-y-2">
                         <Label>Type</Label>
-                        <Select
+                        <MobileSelect
                             value={formData.type}
                             onValueChange={(value) => setFormData({ ...formData, type: value })}
-                        >
-                            <SelectTrigger>
-                                <SelectValue placeholder="Select type" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {investmentTypes.map((type) => (
-                                    <SelectItem key={type.value} value={type.value}>
-                                        {type.label}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
+                            placeholder="Select type"
+                            label="Investment Type"
+                            options={investmentTypes}
+                        />
                     </div>
 
                     <div className="space-y-2">
