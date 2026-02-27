@@ -168,20 +168,18 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
                 {formData.is_recurring && (
                     <div className="space-y-2">
                         <Label>Frequency</Label>
-                        <Select
+                        <MobileSelect
                             value={formData.recurring_frequency}
                             onValueChange={(value) => setFormData({ ...formData, recurring_frequency: value })}
-                        >
-                            <SelectTrigger>
-                                <SelectValue placeholder="Select frequency" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="weekly">Weekly</SelectItem>
-                                <SelectItem value="biweekly">Bi-weekly</SelectItem>
-                                <SelectItem value="monthly">Monthly</SelectItem>
-                                <SelectItem value="yearly">Yearly</SelectItem>
-                            </SelectContent>
-                        </Select>
+                            placeholder="Select frequency"
+                            label="Frequency"
+                            options={[
+                                { value: "weekly", label: "Weekly" },
+                                { value: "biweekly", label: "Bi-weekly" },
+                                { value: "monthly", label: "Monthly" },
+                                { value: "yearly", label: "Yearly" }
+                            ]}
+                        />
                     </div>
                 )}
 
