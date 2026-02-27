@@ -13,7 +13,12 @@ import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConv
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 
 export default function Dashboard() {
+    const queryClient = useQueryClient();
     const { baseCurrency, isLoading: currencyLoading } = useBaseCurrency();
+
+    const handleRefresh = useCallback(async () => {
+        await queryClient.invalidateQueries();
+    }, [queryClient]);
     const [convertedData, setConvertedData] = useState({
         monthlyIncome: 0,
         monthlyExpenses: 0,
