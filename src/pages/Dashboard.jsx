@@ -185,12 +185,15 @@ export default function Dashboard() {
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="mb-8"
+                    className="mb-8 flex items-start justify-between"
                 >
-                    <h1 className="text-3xl font-bold text-slate-900">Financial Dashboard</h1>
-                    <p className="text-slate-500 mt-1">
-                        {format(now, "MMMM yyyy")} Overview
-                    </p>
+                    <div>
+                        <h1 className="text-3xl font-bold text-slate-900">Financial Dashboard</h1>
+                        <p className="text-slate-500 mt-1">
+                            {format(now, "MMMM yyyy")} Overview
+                        </p>
+                    </div>
+                    <DonateButton />
                 </motion.div>
 
                 {(isLoading || isConverting) ? (
