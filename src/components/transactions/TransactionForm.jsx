@@ -136,21 +136,13 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
 
                 <div className="space-y-2">
                     <Label>Category</Label>
-                    <Select
+                    <MobileSelect
                         value={formData.category}
                         onValueChange={(value) => setFormData({ ...formData, category: value })}
-                    >
-                        <SelectTrigger>
-                            <SelectValue placeholder="Select category" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {categories.map((cat) => (
-                                <SelectItem key={cat.value} value={cat.value}>
-                                    {cat.label}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+                        placeholder="Select category"
+                        label="Category"
+                        options={categories}
+                    />
                 </div>
 
                 <div className="space-y-2">
