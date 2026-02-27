@@ -163,6 +163,18 @@ export default function Layout({ children, currentPageName }) {
                 <div className="flex">
                     {visibleBottomTabs.map((item) => {
                         const isActive = currentPageName === item.page;
+                        const allowed = isPageAllowed(item.page);
+                        if (!allowed) {
+                            return (
+                                <div
+                                    key={item.name}
+                                    className="flex-1 flex flex-col items-center justify-center py-2 gap-0.5 select-none opacity-40 cursor-not-allowed"
+                                >
+                                    <item.icon className="h-5 w-5 text-slate-400" />
+                                    <span className="hidden sm:block text-[10px] font-medium text-amber-500">Maintenance</span>
+                                </div>
+                            );
+                        }
                         return (
                             <Link
                                 key={item.name}
