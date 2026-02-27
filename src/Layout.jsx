@@ -22,7 +22,8 @@ const navigation = [
     { name: "Net Worth", page: "NetWorth", icon: Scale },
     { name: "Investments", page: "Investments", icon: TrendingUp },
     { name: "Advisor", page: "Advisor", icon: Sparkles },
-    { name: "Settings", page: "Settings", icon: SettingsIcon }
+    { name: "Settings", page: "Settings", icon: SettingsIcon },
+    { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
 const bottomTabs = [
@@ -32,6 +33,7 @@ const bottomTabs = [
     { name: "Investments", page: "Investments", icon: TrendingUp },
     { name: "Advisor", page: "Advisor", icon: Sparkles },
     { name: "Settings", page: "Settings", icon: SettingsIcon },
+    { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
 const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Advisor", "Settings"];
