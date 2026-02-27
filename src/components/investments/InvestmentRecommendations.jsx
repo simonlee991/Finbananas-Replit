@@ -352,14 +352,29 @@ Return ONLY valid JSON array. No markdown, no explanations.`;
                                                 </div>
                                             )}
                                         </div>
-                                        <Button
-                                            size="sm"
-                                            onClick={() => handleAddToPortfolio(rec)}
-                                            className="bg-emerald-500 hover:bg-emerald-600"
-                                        >
-                                            <Plus className="h-4 w-4 mr-1" />
-                                            Add
-                                        </Button>
+                                        <div className="flex items-center gap-2">
+                                            {rec.contact_us && (
+                                                <a
+                                                    href={rec.contact_us.startsWith("http") ? rec.contact_us : `mailto:${rec.contact_us}`}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    onClick={(e) => e.stopPropagation()}
+                                                >
+                                                    <Button size="sm" variant="outline">
+                                                        <Mail className="h-4 w-4 mr-1" />
+                                                        Contact
+                                                    </Button>
+                                                </a>
+                                            )}
+                                            <Button
+                                                size="sm"
+                                                onClick={() => handleAddToPortfolio(rec)}
+                                                className="bg-emerald-500 hover:bg-emerald-600"
+                                            >
+                                                <Plus className="h-4 w-4 mr-1" />
+                                                Add
+                                            </Button>
+                                        </div>
                                     </div>
                                 </motion.div>
                             ))}
