@@ -70,8 +70,8 @@ export default function Layout({ children, currentPageName }) {
         }
     }, [user, accessRecords, currentPageName, isAdmin]);
 
-    const visibleNavItems = navigation.filter(item => isPageAllowed(item.page));
-    const visibleBottomTabs = bottomTabs.filter(item => isPageAllowed(item.page));
+    const visibleNavItems = navigation;
+    const visibleBottomTabs = bottomTabs;
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
