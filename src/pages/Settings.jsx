@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Settings as SettingsIcon, DollarSign, Check, Loader2 } from "lucide-react";
+import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
