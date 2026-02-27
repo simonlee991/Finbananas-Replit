@@ -40,7 +40,11 @@ export default function InvestmentCard({ investment, onEdit, onDelete, index = 0
         >
             <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                    <span className="text-2xl">{investmentIcons[investment.type] || "💰"}</span>
+                    {investment.logo_url ? (
+                        <img src={investment.logo_url} alt={investment.name} className="w-10 h-10 object-contain" />
+                    ) : (
+                        <span className="text-2xl">{investmentIcons[investment.type] || "💰"}</span>
+                    )}
                     <div>
                         <h4 className="font-semibold text-slate-900">{investment.name}</h4>
                         {investment.ticker_symbol && (
