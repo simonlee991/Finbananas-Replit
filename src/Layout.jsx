@@ -28,6 +28,7 @@ const bottomTabs = [
     { name: "Net Worth", page: "NetWorth", icon: Scale },
     { name: "Investments", page: "Investments", icon: TrendingUp },
     { name: "Advisor", page: "Advisor", icon: Sparkles },
+    { name: "Settings", page: "Settings", icon: SettingsIcon },
 ];
 
 export default function Layout({ children, currentPageName }) {
