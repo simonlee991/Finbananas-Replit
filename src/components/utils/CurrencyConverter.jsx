@@ -108,20 +108,18 @@ export function formatSGD(value) {
 }
 
 export function formatCurrency(value, currency = 'SGD') {
-    // Handle special formatting for currencies
     const fractionDigits = ['JPY', 'KRW', 'VND', 'IDR'].includes(currency) ? 0 : 2;
-    
-    try {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: currency,
-            minimumFractionDigits: fractionDigits,
-            maximumFractionDigits: fractionDigits
-        }).format(value);
-    } catch (error) {
-        // Fallback if currency code is not recognized
-        return `${currency} ${value.toFixed(fractionDigits)}`;
-    }
+    const symbolMap = {
+        SGD: 'S$', USD: '$', EUR: '€', GBP: '£', JPY: '¥', AUD: 'A$',
+        CAD: 'C$', CHF: 'CHF ', CNY: '¥', HKD: 'HK$', MYR: 'RM ',
+        THB: '฿', IDR: 'Rp ', PHP: '₱', VND: '₫', KRW: '₩', INR: '₹'
+    };
+    const symbol = symbolMap[currency] || currency + ' ';
+    const formatted = new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: fractionDigits,
+        maximumFractionDigits: fractionDigits
+    }).format(value);
+    return `${symbol}${formatted}`;
 }
 
 export const SUPPORTED_CURRENCIES = [
