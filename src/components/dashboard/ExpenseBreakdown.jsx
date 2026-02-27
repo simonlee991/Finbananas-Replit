@@ -19,14 +19,15 @@ const categoryLabels = {
     other_expense: "Other"
 };
 
-const ExpenseBreakdown = React.memo(({ data }) => {
+const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
     const total = data.reduce((sum, item) => sum + item.value, 0);
 
     const formatCurrency = (value) => {
+        const fractionDigits = ['JPY', 'KRW', 'VND', 'IDR'].includes(baseCurrency) ? 0 : 0;
         return new Intl.NumberFormat('en-US', {
             style: 'currency',
-            currency: 'USD',
-            minimumFractionDigits: 0
+            currency: baseCurrency,
+            minimumFractionDigits: fractionDigits
         }).format(value);
     };
 
