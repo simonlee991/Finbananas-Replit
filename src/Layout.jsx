@@ -22,6 +22,14 @@ const navigation = [
     { name: "Settings", page: "Settings", icon: SettingsIcon }
 ];
 
+const bottomTabs = [
+    { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard },
+    { name: "Transactions", page: "Transactions", icon: ArrowLeftRight },
+    { name: "Net Worth", page: "NetWorth", icon: Scale },
+    { name: "Investments", page: "Investments", icon: TrendingUp },
+    { name: "Advisor", page: "Advisor", icon: Sparkles },
+];
+
 export default function Layout({ children, currentPageName }) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
