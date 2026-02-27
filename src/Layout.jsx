@@ -160,7 +160,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Mobile Bottom Tab Bar */}
             <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar">
                 <div className="flex">
-                    {visibleBottomTabs.map((item) => {
+                    {visibleBottomTabs.filter(item => !item.adminOnly || isAdmin).map((item) => {
                         const isActive = currentPageName === item.page;
                         const allowed = isPageAllowed(item.page);
                         if (!allowed) {
