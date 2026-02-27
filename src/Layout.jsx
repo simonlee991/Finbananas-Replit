@@ -90,6 +90,21 @@ export default function Layout({ children, currentPageName }) {
                     <nav className="flex-1 px-4 space-y-1">
                         {visibleNavItems.map((item) => {
                             const isActive = currentPageName === item.page;
+                            const allowed = isPageAllowed(item.page);
+                            if (!allowed) {
+                                return (
+                                    <div
+                                        key={item.name}
+                                        className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium opacity-50 cursor-not-allowed select-none"
+                                    >
+                                        <item.icon className="h-5 w-5 text-slate-400" />
+                                        <div className="flex flex-col">
+                                            <span className="text-slate-500">{item.name}</span>
+                                            <span className="text-[10px] text-amber-500 font-normal leading-tight">Under maintenance</span>
+                                        </div>
+                                    </div>
+                                );
+                            }
                             return (
                                 <Link
                                     key={item.name}
