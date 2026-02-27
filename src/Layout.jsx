@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { motion, AnimatePresence } from "framer-motion";
 import { 
     LayoutDashboard, 
     ArrowLeftRight, 
@@ -9,8 +8,6 @@ import {
     Sparkles,
     TrendingUp,
     Settings as SettingsIcon,
-    Menu,
-    X,
     LogOut
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
