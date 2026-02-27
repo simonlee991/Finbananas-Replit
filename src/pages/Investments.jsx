@@ -45,23 +45,37 @@ export default function Investments() {
 
     const createMutation = useMutation({
         mutationFn: (data) => base44.entities.Investment.create(data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['investments'] });
-            setShowForm(false);
-        }
+        onMutate: async (newData) => {
+            await queryClient.cancelQueries({ queryKey: ['investments'] });
+            const previous = queryClient.getQueryData(['investments']);
+            queryClient.setQueryData(['investments'], old => [{ ...newData, id: `temp_${Date.now()}` }, ...(old || [])]);
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['investments'], ctx.previous),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['investments'] }); setShowForm(false); }
     });
 
     const updateMutation = useMutation({
         mutationFn: ({ id, data }) => base44.entities.Investment.update(id, data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['investments'] });
-            setShowForm(false);
-            setEditingInvestment(null);
-        }
+        onMutate: async ({ id, data }) => {
+            await queryClient.cancelQueries({ queryKey: ['investments'] });
+            const previous = queryClient.getQueryData(['investments']);
+            queryClient.setQueryData(['investments'], old => (old || []).map(inv => inv.id === id ? { ...inv, ...data } : inv));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['investments'], ctx.previous),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['investments'] }); setShowForm(false); setEditingInvestment(null); }
     });
 
     const deleteMutation = useMutation({
         mutationFn: (id) => base44.entities.Investment.delete(id),
+        onMutate: async (id) => {
+            await queryClient.cancelQueries({ queryKey: ['investments'] });
+            const previous = queryClient.getQueryData(['investments']);
+            queryClient.setQueryData(['investments'], old => (old || []).filter(inv => inv.id !== id));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['investments'], ctx.previous),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ['investments'] })
     });
 
