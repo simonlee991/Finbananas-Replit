@@ -9,6 +9,7 @@ import {
     Sparkles,
     TrendingUp,
     Settings as SettingsIcon,
+    ShieldCheck,
     LogOut
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
