@@ -25,6 +25,7 @@ export default function InvestmentProductManager() {
         min_investment: "",
         currency: "SGD",
         logo_url: "",
+        contact_us: "",
         is_active: true
     });
     const [uploading, setUploading] = useState(false);
