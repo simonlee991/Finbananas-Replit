@@ -80,9 +80,7 @@ export default function Layout({ children, currentPageName }) {
                 <div className="flex flex-col flex-grow bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 pt-6 pb-4">
                     <div className="flex items-center flex-shrink-0 px-6 mb-8">
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
-                                <Scale className="h-5 w-5 text-white" />
-                            </div>
+                            <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-10 h-10 rounded-xl" />
                             <span className="text-xl font-bold text-slate-900">FinBananas</span>
                         </div>
                     </div>
