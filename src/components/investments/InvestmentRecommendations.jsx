@@ -165,6 +165,7 @@ Return ONLY valid JSON array. No markdown, no explanations.`;
             purchase_date: new Date().toISOString().split('T')[0],
             expected_return: selectedRec.expected_return,
             risk_level: selectedRec.risk_level,
+            logo_url: selectedRec.logo_url || null,
             notes: selectedRec.description
         };
 
