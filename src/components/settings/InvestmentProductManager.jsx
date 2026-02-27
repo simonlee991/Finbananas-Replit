@@ -278,6 +278,15 @@ export default function InvestmentProductManager() {
                             </div>
                         </div>
 
+                        <div>
+                            <Label>Contact Us (email or URL)</Label>
+                            <Input
+                                value={formData.contact_us}
+                                onChange={(e) => setFormData({ ...formData, contact_us: e.target.value })}
+                                placeholder="e.g., invest@company.com or https://company.com/contact"
+                            />
+                        </div>
+
                         <div className="flex gap-2">
                             <Button type="submit">
                                 {editingProduct ? "Update" : "Create"}
