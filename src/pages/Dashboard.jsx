@@ -253,7 +253,7 @@ export default function Dashboard() {
                         )}
 
                         <div className="mb-6">
-                            <ExpenseBreakdown data={expenseBreakdownData} />
+                            <ExpenseBreakdown data={expenseBreakdownData} baseCurrency={baseCurrency} />
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
