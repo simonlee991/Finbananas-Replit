@@ -72,46 +72,74 @@ export default function NetWorth() {
     // Asset mutations
     const createAsset = useMutation({
         mutationFn: (data) => base44.entities.Asset.create(data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['assets'] });
-            setShowForm(false);
-        }
+        onMutate: async (newData) => {
+            await queryClient.cancelQueries({ queryKey: ['assets'] });
+            const previous = queryClient.getQueryData(['assets']);
+            queryClient.setQueryData(['assets'], old => [...(old || []), { ...newData, id: `temp_${Date.now()}` }]);
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['assets'], ctx.previous),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['assets'] }); setShowForm(false); }
     });
 
     const updateAsset = useMutation({
         mutationFn: ({ id, data }) => base44.entities.Asset.update(id, data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['assets'] });
-            setShowForm(false);
-            setEditingItem(null);
-        }
+        onMutate: async ({ id, data }) => {
+            await queryClient.cancelQueries({ queryKey: ['assets'] });
+            const previous = queryClient.getQueryData(['assets']);
+            queryClient.setQueryData(['assets'], old => (old || []).map(a => a.id === id ? { ...a, ...data } : a));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['assets'], ctx.previous),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['assets'] }); setShowForm(false); setEditingItem(null); }
     });
 
     const deleteAsset = useMutation({
         mutationFn: (id) => base44.entities.Asset.delete(id),
+        onMutate: async (id) => {
+            await queryClient.cancelQueries({ queryKey: ['assets'] });
+            const previous = queryClient.getQueryData(['assets']);
+            queryClient.setQueryData(['assets'], old => (old || []).filter(a => a.id !== id));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['assets'], ctx.previous),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ['assets'] })
     });
 
     // Liability mutations
     const createLiability = useMutation({
         mutationFn: (data) => base44.entities.Liability.create(data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['liabilities'] });
-            setShowForm(false);
-        }
+        onMutate: async (newData) => {
+            await queryClient.cancelQueries({ queryKey: ['liabilities'] });
+            const previous = queryClient.getQueryData(['liabilities']);
+            queryClient.setQueryData(['liabilities'], old => [...(old || []), { ...newData, id: `temp_${Date.now()}` }]);
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['liabilities'], ctx.previous),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['liabilities'] }); setShowForm(false); }
     });
 
     const updateLiability = useMutation({
         mutationFn: ({ id, data }) => base44.entities.Liability.update(id, data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['liabilities'] });
-            setShowForm(false);
-            setEditingItem(null);
-        }
+        onMutate: async ({ id, data }) => {
+            await queryClient.cancelQueries({ queryKey: ['liabilities'] });
+            const previous = queryClient.getQueryData(['liabilities']);
+            queryClient.setQueryData(['liabilities'], old => (old || []).map(l => l.id === id ? { ...l, ...data } : l));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['liabilities'], ctx.previous),
+        onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['liabilities'] }); setShowForm(false); setEditingItem(null); }
     });
 
     const deleteLiability = useMutation({
         mutationFn: (id) => base44.entities.Liability.delete(id),
+        onMutate: async (id) => {
+            await queryClient.cancelQueries({ queryKey: ['liabilities'] });
+            const previous = queryClient.getQueryData(['liabilities']);
+            queryClient.setQueryData(['liabilities'], old => (old || []).filter(l => l.id !== id));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['liabilities'], ctx.previous),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ['liabilities'] })
     });
 
