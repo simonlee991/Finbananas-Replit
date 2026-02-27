@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Loader2, Plus, TrendingUp, Shield, Info } from "lucide-react";
+import { Sparkles, Loader2, Plus, TrendingUp, Shield, Info, Mail } from "lucide-react";
 import { formatCurrency, convertCurrency } from "@/components/utils/CurrencyConverter";
 import {
     Dialog,
