@@ -80,85 +80,47 @@ export default function Layout({ children, currentPageName }) {
                 </div>
             </aside>
 
-            {/* Mobile Header */}
-            <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-white border-b border-slate-200">
+            {/* Mobile Top Bar */}
+            <div className="lg:hidden fixed top-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
                 <div className="flex items-center justify-between px-4 py-3">
                     <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
                             <Scale className="h-4 w-4 text-white" />
                         </div>
-                        <span className="text-lg font-bold text-slate-900">FinBananas</span>
+                        <span className="text-lg font-bold text-slate-900 dark:text-white">FinBananas</span>
                     </div>
-                    <button
-                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="p-2 rounded-lg hover:bg-slate-100 transition-colors"
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => base44.auth.logout()}
+                        className="text-slate-500 hover:text-slate-900"
+                        title="Sign Out"
                     >
-                        {mobileMenuOpen ? (
-                            <X className="h-6 w-6 text-slate-600" />
-                        ) : (
-                            <Menu className="h-6 w-6 text-slate-600" />
-                        )}
-                    </button>
+                        <LogOut className="h-5 w-5" />
+                    </Button>
                 </div>
             </div>
 
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {mobileMenuOpen && (
-                    <>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="lg:hidden fixed inset-0 z-30 bg-black/20 backdrop-blur-sm"
-                            onClick={() => setMobileMenuOpen(false)}
-                        />
-                        <motion.div
-                            initial={{ x: "-100%" }}
-                            animate={{ x: 0 }}
-                            exit={{ x: "-100%" }}
-                            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                            className="lg:hidden fixed inset-y-0 left-0 z-40 w-64 bg-white shadow-xl"
-                        >
-                            <div className="flex flex-col h-full pt-16 pb-4">
-                                <nav className="flex-1 px-4 space-y-1 mt-4">
-                                    {navigation.map((item) => {
-                                        const isActive = currentPageName === item.page;
-                                        return (
-                                            <Link
-                                                key={item.name}
-                                                to={createPageUrl(item.page)}
-                                                onClick={() => setMobileMenuOpen(false)}
-                                                className={`group flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${
-                                                    isActive
-                                                        ? "bg-emerald-50 text-emerald-700"
-                                                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                                                }`}
-                                            >
-                                                <item.icon className={`h-5 w-5 ${
-                                                    isActive ? "text-emerald-600" : "text-slate-400 group-hover:text-slate-600"
-                                                }`} />
-                                                {item.name}
-                                            </Link>
-                                        );
-                                    })}
-                                </nav>
-                                
-                                <div className="px-4">
-                                    <Button
-                                        variant="ghost"
-                                        onClick={() => base44.auth.logout()}
-                                        className="w-full justify-start text-slate-500 hover:text-slate-900"
-                                    >
-                                        <LogOut className="h-4 w-4 mr-3" />
-                                        Sign Out
-                                    </Button>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
+            {/* Mobile Bottom Tab Bar */}
+            <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar">
+                <div className="flex">
+                    {bottomTabs.map((item) => {
+                        const isActive = currentPageName === item.page;
+                        return (
+                            <Link
+                                key={item.name}
+                                to={createPageUrl(item.page)}
+                                className={`flex-1 flex flex-col items-center justify-center py-2 gap-0.5 select-none transition-colors ${
+                                    isActive ? "text-emerald-600" : "text-slate-400"
+                                }`}
+                            >
+                                <item.icon className="h-5 w-5" />
+                                <span className="text-[10px] font-medium">{item.name}</span>
+                            </Link>
+                        );
+                    })}
+                </div>
+            </nav>
 
             {/* Main Content */}
             <main className="lg:pl-64 pt-14 lg:pt-0">
