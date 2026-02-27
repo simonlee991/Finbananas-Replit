@@ -37,7 +37,41 @@ const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Advi
 
 export default function Layout({ children, currentPageName }) {
     const location = useLocation();
+    const navigate = useNavigate();
     const currentIndex = pageOrder.indexOf(currentPageName);
+
+    const { data: user } = useQuery({
+        queryKey: ['currentUser'],
+        queryFn: () => base44.auth.me(),
+        retry: false
+    });
+
+    const { data: accessRecords = [] } = useQuery({
+        queryKey: ['pageAccess'],
+        queryFn: () => base44.entities.PageAccess.list()
+    });
+
+    const isAdmin = user?.role === 'admin';
+
+    const isPageAllowed = (pageName) => {
+        if (isAdmin) return true;
+        const record = accessRecords.find(r => r.page_name === pageName);
+        return record?.is_public ?? false;
+    };
+
+    // Redirect if current page is not allowed
+    useEffect(() => {
+        if (!user || isAdmin) return;
+        if (accessRecords.length === 0) return;
+        if (!isPageAllowed(currentPageName)) {
+            // Find first allowed page
+            const firstAllowed = pageOrder.find(p => isPageAllowed(p));
+            if (firstAllowed) navigate(createPageUrl(firstAllowed));
+        }
+    }, [user, accessRecords, currentPageName, isAdmin]);
+
+    const visibleNavItems = navigation.filter(item => isPageAllowed(item.page));
+    const visibleBottomTabs = bottomTabs.filter(item => isPageAllowed(item.page));
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
