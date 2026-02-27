@@ -183,9 +183,10 @@ Return ONLY valid JSON array. No markdown, no explanations.`;
             expected_return: p.expected_return,
             risk_level: p.risk_level,
             description: p.description || `Curated ${p.category} investment option`,
-            key_benefits: [`Expected ${p.expected_return}% annual return`, `${p.risk_level} risk profile`],
-            logo_url: p.logo_url,
-            source: 'admin'
+                            key_benefits: [`Expected ${p.expected_return}% annual return`, `${p.risk_level} risk profile`],
+                            logo_url: p.logo_url,
+                            contact_us: p.contact_us || null,
+                            source: 'admin'
         })),
         ...recommendations
     ];
