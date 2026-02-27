@@ -31,10 +31,8 @@ const bottomTabs = [
 ];
 
 export default function Layout({ children, currentPageName }) {
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
     return (
-        <div className="min-h-screen bg-slate-50">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
             {/* Desktop Sidebar */}
             <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col">
                 <div className="flex flex-col flex-grow bg-white border-r border-slate-200 pt-6 pb-4">
