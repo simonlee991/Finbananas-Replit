@@ -192,27 +192,6 @@ export default function Settings() {
                     </motion.div>
                 )}
 
-                {!isLoading && isAdmin && (
-                    <>
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="bg-white rounded-2xl p-6 border border-slate-100 mt-6"
-                        >
-                            <InvestmentProductManager />
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.25 }}
-                            className="bg-white rounded-2xl p-6 border border-slate-100 mt-6"
-                        >
-                            <PageAccessManager />
-                        </motion.div>
-                    </>
-                )}
-
                 {/* Account Deletion */}
                 {!isLoading && (
                     <motion.div
