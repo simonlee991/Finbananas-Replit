@@ -158,21 +158,12 @@ export default function InvestmentForm({ onSubmit, onCancel, initialData, baseCu
 
                     <div className="space-y-2">
                         <Label>Risk Level</Label>
-                        <Select
+                        <MobileSelect
                             value={formData.risk_level}
                             onValueChange={(value) => setFormData({ ...formData, risk_level: value })}
-                        >
-                            <SelectTrigger>
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {riskLevels.map((level) => (
-                                    <SelectItem key={level.value} value={level.value}>
-                                        {level.label}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
+                            label="Risk Level"
+                            options={riskLevels}
+                        />
                     </div>
 
                     <div className="col-span-2 space-y-2">
