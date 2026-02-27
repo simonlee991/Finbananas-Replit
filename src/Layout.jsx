@@ -123,7 +123,7 @@ export default function Layout({ children, currentPageName }) {
             </nav>
 
             {/* Main Content */}
-            <main className="lg:pl-64 pt-14 lg:pt-0">
+            <main className="lg:pl-64 pt-14 lg:pt-0 pb-16 lg:pb-0">
                 {children}
             </main>
         </div>
