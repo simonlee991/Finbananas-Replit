@@ -38,7 +38,7 @@ export default function Layout({ children, currentPageName }) {
                             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
                                 <Scale className="h-5 w-5 text-white" />
                             </div>
-                            <span className="text-xl font-bold text-slate-900">WealthWise</span>
+                            <span className="text-xl font-bold text-slate-900">FinBananas</span>
                         </div>
                     </div>
                     
@@ -84,7 +84,7 @@ export default function Layout({ children, currentPageName }) {
                         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
                             <Scale className="h-4 w-4 text-white" />
                         </div>
-                        <span className="text-lg font-bold text-slate-900">WealthWise</span>
+                        <span className="text-lg font-bold text-slate-900">FinBananas</span>
                     </div>
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
