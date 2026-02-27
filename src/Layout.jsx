@@ -103,7 +103,7 @@ export default function Layout({ children, currentPageName }) {
             </div>
 
             {/* Mobile Bottom Tab Bar */}
-            <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar">
+            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar">
                 <div className="flex">
                     {bottomTabs.map((item) => {
                         const isActive = currentPageName === item.page;
