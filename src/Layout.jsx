@@ -88,7 +88,7 @@ export default function Layout({ children, currentPageName }) {
                     </div>
                     
                     <nav className="flex-1 px-4 space-y-1">
-                        {navigation.map((item) => {
+                        {visibleNavItems.map((item) => {
                             const isActive = currentPageName === item.page;
                             return (
                                 <Link
