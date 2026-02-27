@@ -85,21 +85,13 @@ export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel,
 
                 <div className="space-y-2">
                     <Label>Type</Label>
-                    <Select
+                    <MobileSelect
                         value={formData.type}
                         onValueChange={(value) => setFormData({ ...formData, type: value })}
-                    >
-                        <SelectTrigger>
-                            <SelectValue placeholder="Select type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {types.map((type) => (
-                                <SelectItem key={type.value} value={type.value}>
-                                    {type.label}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+                        placeholder="Select type"
+                        label="Type"
+                        options={types}
+                    />
                 </div>
 
                 <div className="space-y-4">
