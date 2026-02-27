@@ -65,6 +65,12 @@ export default function Settings() {
         }
     };
 
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+    const handleDeleteAccount = async () => {
+        await base44.auth.logout();
+    };
+
     const isLoading = userLoading || settingsLoading;
     const isSaving = createSettings.isPending || updateSettings.isPending;
     const hasChanges = settings.length === 0 || selectedCurrency !== settings[0]?.base_currency;
