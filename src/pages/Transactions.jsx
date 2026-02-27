@@ -22,6 +22,10 @@ export default function Transactions() {
 
     const queryClient = useQueryClient();
 
+    const handleRefresh = useCallback(async () => {
+        await queryClient.invalidateQueries({ queryKey: ['transactions'] });
+    }, [queryClient]);
+
     const { data: transactions = [], isLoading } = useQuery({
         queryKey: ['transactions'],
         queryFn: () => base44.entities.Transaction.list('-date', 100)
