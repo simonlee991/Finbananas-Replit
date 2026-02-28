@@ -105,12 +105,20 @@ export default function Dashboard() {
                     }))
                 );
 
-                // Calculate metrics in base currency
-                const monthlyIncome = currentMonthTxConverted
+                // Convert all transactions (not just current month) for total income/expenses
+                const allTxConverted = await Promise.all(
+                    transactions.map(async (tx) => ({
+                        ...tx,
+                        amountBase: await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency)
+                    }))
+                );
+
+                // Calculate metrics in base currency (all-time totals, matching Transactions page)
+                const monthlyIncome = allTxConverted
                     .filter(tx => tx.type === "income")
                     .reduce((sum, tx) => sum + tx.amountBase, 0);
 
-                const monthlyExpenses = currentMonthTxConverted
+                const monthlyExpenses = allTxConverted
                     .filter(tx => tx.type === "expense")
                     .reduce((sum, tx) => sum + tx.amountBase, 0);
 
