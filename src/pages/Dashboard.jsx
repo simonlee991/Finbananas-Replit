@@ -125,7 +125,7 @@ export default function Dashboard() {
                 const totalLiabilities = liabilitiesConverted.reduce((sum, l) => sum + (l.balanceBase || 0), 0);
 
                 // Expense breakdown in base currency
-                const expenseByCategory = currentMonthTxConverted
+                const expenseByCategory = allTxConverted
                     .filter(tx => tx.type === "expense")
                     .reduce((acc, tx) => {
                         acc[tx.category] = (acc[tx.category] || 0) + tx.amountBase;
