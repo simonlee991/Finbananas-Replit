@@ -106,7 +106,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                         </ResponsiveContainer>
                     </div>
                     
-                    <div className="flex-1 space-y-4">
+                    <div className="flex-1 space-y-4 min-w-0">
                         <div className="space-y-2 max-h-64 overflow-y-auto">
                             {assetData.length > 0 && (
                                 <div className="mb-3">
