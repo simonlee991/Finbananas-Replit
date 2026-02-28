@@ -1,18 +1,37 @@
 import { base44 } from "@/api/base44Client";
 
 // Cache for exchange rates (valid for 1 hour)
-let ratesCache = null;
-let cacheTimestamp = null;
 const CACHE_DURATION = 60 * 60 * 1000; // 1 hour
+const CACHE_KEY = 'fx_rates_cache';
+
+// In-memory cache (for same-session calls)
+let memoryCache = null;
+
+function loadCache() {
+    if (memoryCache) return memoryCache;
+    try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.timestamp && (Date.now() - parsed.timestamp) < CACHE_DURATION) {
+                memoryCache = parsed;
+                return memoryCache;
+            }
+        }
+    } catch {}
+    return null;
+}
+
+function saveCache(rates) {
+    const entry = { rates, timestamp: Date.now() };
+    memoryCache = entry;
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(entry)); } catch {}
+}
 
 // Get exchange rates in USD base (universal converter)
 export async function getExchangeRates() {
-    const now = Date.now();
-    
-    // Return cached rates if still valid
-    if (ratesCache && cacheTimestamp && (now - cacheTimestamp) < CACHE_DURATION) {
-        return ratesCache;
-    }
+    const cached = loadCache();
+    if (cached) return cached.rates;
 
     try {
         const prompt = `Provide current exchange rates with USD as base currency (1 USD = X currency). Return ONLY a JSON object with currency codes as keys and exchange rates as values. No explanations, just the JSON.
