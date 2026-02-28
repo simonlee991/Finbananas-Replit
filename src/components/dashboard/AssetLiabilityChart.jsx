@@ -133,17 +133,17 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                 <div className="mb-3">
                                     <h4 className="text-xs font-semibold text-rose-600 mb-2">Liabilities</h4>
                                     {liabilityData.map((item, index) => (
-                                        <div key={`liability-${index}`} className="flex items-center justify-between py-1">
-                                            <div className="flex items-center gap-2">
+                                        <div key={`liability-${index}`} className="flex items-center justify-between py-1 gap-4">
+                                            <div className="flex items-center gap-2 min-w-0">
                                                 <div 
-                                                    className="w-3 h-3 rounded-full" 
+                                                    className="w-3 h-3 rounded-full flex-shrink-0" 
                                                     style={{ backgroundColor: liabilityColors[index % liabilityColors.length] }}
                                                 />
-                                                <span className="text-xs text-slate-700 truncate max-w-32">
+                                                <span className="text-xs text-slate-700 truncate">
                                                     {item.name}
                                                 </span>
                                             </div>
-                                            <span className="text-xs font-medium text-slate-900">
+                                            <span className="text-xs font-medium text-slate-900 whitespace-nowrap flex-shrink-0">
                                                 {formatCurrency(item.value)}
                                             </span>
                                         </div>
