@@ -148,7 +148,7 @@ export default function Dashboard() {
         }
 
         convertAllToBaseCurrency();
-    }, [currentMonthTx, lastMonthTx, assets, liabilities, isLoading, baseCurrency]);
+    }, [transactions, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, assets, liabilities, isLoading, baseCurrency]);
 
     const { monthlyIncome, monthlyExpenses, lastMonthExpenses, totalAssets, totalLiabilities, expenseByCategory } = convertedData;
 
