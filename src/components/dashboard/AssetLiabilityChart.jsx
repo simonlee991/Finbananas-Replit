@@ -139,7 +139,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                                     className="w-3 h-3 rounded-full flex-shrink-0" 
                                                     style={{ backgroundColor: liabilityColors[index % liabilityColors.length] }}
                                                 />
-                                                <span className="text-xs text-slate-700 truncate">
+                                                <span className="text-xs text-slate-700 break-words">
                                                     {item.name}
                                                 </span>
                                             </div>
