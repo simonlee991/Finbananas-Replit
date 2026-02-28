@@ -72,7 +72,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                 </Button>
             </div>
             
-            <div ref={chartRef} className="bg-white p-4">
+            <div ref={chartRef} className="bg-white p-4" style={{ minWidth: 600 }}>
                 <div className="flex items-center gap-6">
                     <div className="w-64 h-64 flex-shrink-0">
                         <ResponsiveContainer width="100%" height="100%">
