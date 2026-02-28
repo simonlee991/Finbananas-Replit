@@ -74,20 +74,23 @@ export default function Dashboard() {
             setIsConverting(true);
 
             try {
-                // Convert transactions in parallel
-                const currentMonthTxConverted = await Promise.all(
-                    currentMonthTx.map(async (tx) => ({
+                // Convert all transactions in parallel (used for totals + monthly breakdown)
+                const allTxConverted = await Promise.all(
+                    transactions.map(async (tx) => ({
                         ...tx,
                         amountBase: await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency)
                     }))
                 );
 
-                const lastMonthTxConverted = await Promise.all(
-                    lastMonthTx.map(async (tx) => ({
-                        ...tx,
-                        amountBase: await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency)
-                    }))
-                );
+                const currentMonthTxConverted = allTxConverted.filter(tx => {
+                    const date = new Date(tx.date);
+                    return date >= currentMonthStart && date <= currentMonthEnd;
+                });
+
+                const lastMonthTxConverted = allTxConverted.filter(tx => {
+                    const date = new Date(tx.date);
+                    return date >= lastMonthStart && date <= lastMonthEnd;
+                });
 
                 // Convert assets in parallel
                 const assetsConverted = await Promise.all(
