@@ -200,7 +200,7 @@ export default function Dashboard() {
                     <div>
                         <h1 className="text-3xl font-bold text-slate-900">Financial Dashboard</h1>
                         <p className="text-slate-500 mt-1">
-                            {format(now, "MMMM yyyy")} Overview
+                            Your Financial Overview as of {format(now, "d MMMM yyyy")}
                         </p>
                     </div>
                     <DonateButton />
