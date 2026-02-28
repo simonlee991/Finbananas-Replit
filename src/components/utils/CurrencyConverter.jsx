@@ -75,9 +75,9 @@ Format:
             }
         });
 
-        ratesCache = { ...response, USD: 1 }; // Ensure USD is 1
-        cacheTimestamp = now;
-        return ratesCache;
+        const rates = { ...response, USD: 1 };
+        saveCache(rates);
+        return rates;
     } catch (error) {
         console.error("Failed to fetch exchange rates:", error);
         // Fallback to approximate rates (USD base)
