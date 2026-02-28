@@ -110,7 +110,6 @@ export default function Dashboard() {
 
                 // Calculate metrics in base currency (all-time totals, matching Transactions page)
                 const monthlyIncome = allTxConverted
-
                     .filter(tx => tx.type === "income")
                     .reduce((sum, tx) => sum + tx.amountBase, 0);
 
