@@ -74,7 +74,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
             
             <div ref={chartRef} className="bg-white p-4">
                 <div className="flex items-center gap-6">
-                    <div className="w-64 h-64">
+                    <div className="w-64 h-64 flex-shrink-0">
                         <ResponsiveContainer width="100%" height="100%">
                             <PieChart>
                                 <Pie
