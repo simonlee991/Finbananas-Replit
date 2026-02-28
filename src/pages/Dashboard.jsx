@@ -229,23 +229,21 @@ export default function Dashboard() {
                                 delay={0}
                             />
                             <StatCard
-                                title="Monthly Income"
+                                title="Total Income"
                                 value={formatCurrency(Math.round(monthlyIncome), baseCurrency).replace(/\.\d+/, '')}
                                 icon={TrendingUp}
                                 delay={0.1}
                             />
                             <StatCard
-                                title="Monthly Expenses"
+                                title="Total Expenses"
                                 value={formatCurrency(Math.round(monthlyExpenses), baseCurrency).replace(/\.\d+/, '')}
                                 icon={TrendingDown}
-                                trend={expenseChange !== 0 ? `${Math.abs(expenseChange)}% vs last month` : ""}
-                                trendUp={Number(expenseChange) < 0}
                                 delay={0.2}
                             />
                             <StatCard
                                 title="Savings Rate"
                                 value={`${savingsRate.toFixed(1)}%`}
-                                subtitle={formatCurrency(Math.round(monthlyIncome - monthlyExpenses), baseCurrency).replace(/\.\d+/, '') + "/mo"}
+                                subtitle={formatCurrency(Math.round(monthlyIncome - monthlyExpenses), baseCurrency).replace(/\.\d+/, '') + " saved"}
                                 icon={PiggyBank}
                                 trend={savingsRate >= 20 ? "Excellent" : savingsRate >= 10 ? "Good" : "Needs improvement"}
                                 trendUp={savingsRate >= 10}
