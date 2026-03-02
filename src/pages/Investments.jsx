@@ -283,7 +283,7 @@ export default function Investments() {
                     {activeTab === "portfolio" && (
                         <Button 
                             onClick={() => { setEditingInvestment(null); setShowForm(true); }}
-                            className="bg-violet-500 hover:bg-violet-600"
+                            className="bg-violet-500 hover:bg-violet-600 h-11"
                         >
                             <Plus className="h-4 w-4 mr-2" />
                             Add Investment
