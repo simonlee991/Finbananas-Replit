@@ -31,6 +31,11 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
         }).format(value);
     };
 
+    const dataWithPct = data.map(item => ({
+        ...item,
+        percentage: total > 0 ? ((item.value / total) * 100).toFixed(1) : '0.0'
+    }));
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -40,12 +45,13 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
         >
             <h3 className="text-lg font-semibold text-slate-900 mb-6">Expense Breakdown</h3>
             
-            <div className="flex items-center gap-6">
-                <div className="w-48 h-48">
+            {/* Desktop: side by side */}
+            <div className="hidden sm:flex items-center gap-6">
+                <div className="w-48 h-48 flex-shrink-0">
                     <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                             <Pie
-                                data={data}
+                                data={dataWithPct}
                                 cx="50%"
                                 cy="50%"
                                 innerRadius={50}
@@ -53,7 +59,7 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                 paddingAngle={2}
                                 dataKey="value"
                             >
-                                {data.map((entry, index) => (
+                                {dataWithPct.map((entry, index) => (
                                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                 ))}
                             </Pie>
@@ -70,7 +76,7 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                 </div>
                 
                 <div className="flex-1 space-y-2">
-                    {data.slice(0, 5).map((item, index) => (
+                    {dataWithPct.slice(0, 5).map((item, index) => (
                         <div key={item.name} className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                                 <div 
@@ -89,6 +95,69 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                     {data.length > 5 && (
                         <p className="text-xs text-slate-400 pt-2">+{data.length - 5} more categories</p>
                     )}
+                </div>
+            </div>
+
+            {/* Mobile: chart on top with % labels, items below */}
+            <div className="sm:hidden flex flex-col items-center">
+                <div className="w-full h-56">
+                    <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                            <Pie
+                                data={dataWithPct}
+                                cx="50%"
+                                cy="50%"
+                                innerRadius={55}
+                                outerRadius={80}
+                                paddingAngle={3}
+                                dataKey="value"
+                                label={({ cx, cy, midAngle, outerRadius, percentage }) => {
+                                    const RADIAN = Math.PI / 180;
+                                    const radius = outerRadius + 18;
+                                    const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                                    const y = cy + radius * Math.sin(-midAngle * RADIAN);
+                                    return (
+                                        <text x={x} y={y} fill="#475569" textAnchor="middle" dominantBaseline="central" fontSize={10} fontWeight="600">
+                                            {`${percentage}%`}
+                                        </text>
+                                    );
+                                }}
+                                labelLine={false}
+                            >
+                                {dataWithPct.map((entry, index) => (
+                                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                ))}
+                            </Pie>
+                            <Tooltip 
+                                formatter={(value) => formatCurrency(value)}
+                                contentStyle={{ 
+                                    borderRadius: '12px', 
+                                    border: 'none', 
+                                    boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+                                }}
+                            />
+                        </PieChart>
+                    </ResponsiveContainer>
+                </div>
+
+                <div className="w-full space-y-2 mt-2">
+                    {dataWithPct.map((item, index) => (
+                        <div key={item.name} className="flex items-center justify-between py-1">
+                            <div className="flex items-center gap-2 min-w-0">
+                                <div 
+                                    className="w-3 h-3 rounded-full flex-shrink-0" 
+                                    style={{ backgroundColor: COLORS[index % COLORS.length] }}
+                                />
+                                <span className="text-xs text-slate-700 truncate">
+                                    {categoryLabels[item.name] || item.name}
+                                </span>
+                            </div>
+                            <div className="text-right flex-shrink-0 ml-2">
+                                <div className="text-xs font-medium text-slate-900">{formatCurrency(item.value)}</div>
+                                <div className="text-[10px] text-slate-400">{item.percentage}%</div>
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </div>
         </motion.div>
