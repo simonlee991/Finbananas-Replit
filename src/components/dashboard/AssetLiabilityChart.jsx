@@ -8,9 +8,10 @@ import html2canvas from "html2canvas";
 const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatCurrency, assets = [], liabilities = [], baseEquivalents = {} }) => {
     const chartRef = useRef(null);
 
-    const formatCurrencyNoDecimals = (value) => {
-        const formatted = formatCurrency(Math.round(value));
-        return formatted.replace(/\.00$/, '').replace(/(\.\d+)$/, (match) => '');
+    const formatAmount = (value) => {
+        const formatted = formatCurrency(value);
+        // Remove decimal portion (e.g. .00 or .50)
+        return formatted.replace(/\.\d+/, '');
     };
 
     // Build detailed breakdown with individual items
