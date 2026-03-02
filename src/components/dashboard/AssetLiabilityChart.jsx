@@ -120,48 +120,46 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                     
                     <div className="flex-1 space-y-4 min-w-0 mt-4 sm:mt-0">
                         <div className="space-y-2">
-                            {assetData.length > 0 && (
+                            {/* Assets */}
+                            {data.filter(i => i.type === 'asset').length > 0 && (
                                 <div className="mb-3">
                                     <h4 className="text-xs font-semibold text-emerald-600 mb-2">Assets</h4>
-                                    {assetData.map((item, index) => (
+                                    {data.filter(i => i.type === 'asset').map((item, index) => (
                                         <div key={`asset-${index}`} className="flex items-center justify-between py-1 gap-4">
                                             <div className="flex items-center gap-2 min-w-0">
-                                                <div 
-                                                    className="w-3 h-3 rounded-full flex-shrink-0" 
+                                                <div
+                                                    className="w-3 h-3 rounded-full flex-shrink-0"
                                                     style={{ backgroundColor: assetColors[index % assetColors.length] }}
                                                 />
-                                                <span className="text-xs text-slate-700 break-words">
-                                                    {item.name}
-                                                </span>
+                                                <span className="text-xs text-slate-700 break-words">{item.name}</span>
                                             </div>
                                             <div className="text-right flex-shrink-0">
-                                               <div className="text-xs font-medium text-slate-900 whitespace-nowrap">{formatCurrency(item.value)}</div>
-                                               <div className="text-[10px] text-slate-400">{item.percentage}%</div>
+                                                <div className="text-xs font-medium text-slate-900 whitespace-nowrap">{formatCurrency(item.value)}</div>
+                                                <div className="text-[10px] text-emerald-500 font-medium">{item.percentage}%</div>
                                             </div>
-                                            </div>
-                                            ))}
-                                            </div>
-                                            )}
-                                            {liabilityData.length > 0 && (
-                                            <div className="mb-3">
-                                            <h4 className="text-xs font-semibold text-rose-600 mb-2">Liabilities</h4>
-                                            {liabilityData.map((item, index) => (
-                                            <div key={`liability-${index}`} className="flex items-center justify-between py-1 gap-4">
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                            {/* Liabilities */}
+                            {data.filter(i => i.type === 'liability').length > 0 && (
+                                <div className="mb-3">
+                                    <h4 className="text-xs font-semibold text-rose-600 mb-2">Liabilities</h4>
+                                    {data.filter(i => i.type === 'liability').map((item, index) => (
+                                        <div key={`liability-${index}`} className="flex items-center justify-between py-1 gap-4">
                                             <div className="flex items-center gap-2 min-w-0">
-                                               <div 
-                                                   className="w-3 h-3 rounded-full flex-shrink-0" 
-                                                   style={{ backgroundColor: liabilityColors[index % liabilityColors.length] }}
-                                               />
-                                               <span className="text-xs text-slate-700 break-words">
-                                                   {item.name}
-                                               </span>
+                                                <div
+                                                    className="w-3 h-3 rounded-full flex-shrink-0"
+                                                    style={{ backgroundColor: liabilityColors[index % liabilityColors.length] }}
+                                                />
+                                                <span className="text-xs text-slate-700 break-words">{item.name}</span>
                                             </div>
                                             <div className="text-right flex-shrink-0">
-                                               <div className="text-xs font-medium text-slate-900 whitespace-nowrap">{formatCurrency(item.value)}</div>
-                                               <div className="text-[10px] text-slate-400">{item.percentage}%</div>
+                                                <div className="text-xs font-medium text-slate-900 whitespace-nowrap">{formatCurrency(item.value)}</div>
+                                                <div className="text-[10px] text-rose-400 font-medium">{item.percentage}%</div>
                                             </div>
-                                            </div>
-                                            ))}
+                                        </div>
+                                    ))}
                                 </div>
                             )}
                         </div>
