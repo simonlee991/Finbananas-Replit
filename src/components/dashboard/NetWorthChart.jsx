@@ -95,7 +95,9 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
                             fill="url(#netWorthGradient)"
                         />
                     </AreaChart>
-                </ResponsiveContainer>
+                    </ResponsiveContainer>
+                </div>
+                <div className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
             </div>
         </motion.div>
     );
