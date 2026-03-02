@@ -243,7 +243,7 @@ export default function Settings() {
                             </div>
                         </div>
 
-                        <AlertDialog>
+                        <AlertDialog onOpenChange={(open) => { if (!open) setDeleteStep(1); }}>
                             <AlertDialogTrigger asChild>
                                 <Button
                                     variant="outline"
@@ -254,25 +254,54 @@ export default function Settings() {
                                 </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
-                                <AlertDialogHeader>
-                                    <AlertDialogTitle className="flex items-center gap-2 text-red-600">
-                                        <AlertTriangle className="h-5 w-5" />
-                                        Delete Account
-                                    </AlertDialogTitle>
-                                    <AlertDialogDescription className="text-slate-600">
-                                        This action <span className="font-semibold text-slate-900">cannot be undone</span>. All your financial data, transactions, assets, and settings will be permanently removed.<br /><br />
-                                        To proceed with deletion, please contact our support team.
-                                    </AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter>
-                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                    <AlertDialogAction
-                                        className="bg-red-600 hover:bg-red-700 text-white"
-                                        onClick={() => window.open("mailto:support@finbananas.app?subject=Account Deletion Request", "_blank")}
-                                    >
-                                        Contact Support
-                                    </AlertDialogAction>
-                                </AlertDialogFooter>
+                                {deleteStep === 1 ? (
+                                    <>
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle className="flex items-center gap-2 text-red-600">
+                                                <AlertTriangle className="h-5 w-5" />
+                                                Are you sure?
+                                            </AlertDialogTitle>
+                                            <AlertDialogDescription className="text-slate-600">
+                                                This will permanently delete <span className="font-semibold text-slate-900">all your data</span> including transactions, assets, liabilities, investments, and settings. This action <span className="font-semibold text-slate-900">cannot be undone</span>.
+                                            </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                            <Button
+                                                variant="destructive"
+                                                onClick={() => setDeleteStep(2)}
+                                            >
+                                                Yes, delete my data
+                                            </Button>
+                                        </AlertDialogFooter>
+                                    </>
+                                ) : (
+                                    <>
+                                        <AlertDialogHeader>
+                                            <AlertDialogTitle className="flex items-center gap-2 text-red-600">
+                                                <ShieldAlert className="h-5 w-5" />
+                                                Final confirmation
+                                            </AlertDialogTitle>
+                                            <AlertDialogDescription className="text-slate-600">
+                                                All your financial data will be <span className="font-semibold text-slate-900">permanently erased</span> and you will be logged out. There is no recovery after this step.
+                                            </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                            <AlertDialogCancel onClick={() => setDeleteStep(1)}>Go Back</AlertDialogCancel>
+                                            <Button
+                                                variant="destructive"
+                                                disabled={isDeleting}
+                                                onClick={handleDeleteAccount}
+                                            >
+                                                {isDeleting ? (
+                                                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Deleting...</>
+                                                ) : (
+                                                    <><Trash2 className="h-4 w-4 mr-2" />Delete Everything</>
+                                                )}
+                                            </Button>
+                                        </AlertDialogFooter>
+                                    </>
+                                )}
                             </AlertDialogContent>
                         </AlertDialog>
                     </motion.div>
