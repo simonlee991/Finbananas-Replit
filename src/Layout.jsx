@@ -41,11 +41,14 @@ const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Advi
 // Store scroll positions per page
 const scrollPositions = {};
 
+const isMobile = () => typeof window !== 'undefined' && window.innerWidth < 768;
+
 export default function Layout({ children, currentPageName }) {
     const location = useLocation();
     const navigate = useNavigate();
     const scrollContainerRef = useRef(null);
     const prevPageRef = useRef(currentPageName);
+    const directionRef = useRef(1); // 1 = forward (right-to-left), -1 = back (left-to-right)
 
     const { data: user } = useQuery({
         queryKey: ['currentUser'],
