@@ -38,10 +38,14 @@ const bottomTabs = [
 
 const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Advisor", "Settings"];
 
+// Store scroll positions per page
+const scrollPositions = {};
+
 export default function Layout({ children, currentPageName }) {
     const location = useLocation();
     const navigate = useNavigate();
-    const currentIndex = pageOrder.indexOf(currentPageName);
+    const scrollContainerRef = useRef(null);
+    const prevPageRef = useRef(currentPageName);
 
     const { data: user } = useQuery({
         queryKey: ['currentUser'],
