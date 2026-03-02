@@ -5,6 +5,17 @@ import { motion } from "framer-motion";
 import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 
 export default function Settings() {
