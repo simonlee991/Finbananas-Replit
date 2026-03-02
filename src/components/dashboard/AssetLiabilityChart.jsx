@@ -192,14 +192,14 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                     {formatCurrency(totalAssets - totalLiabilities)}
                                 </span>
                             </div>
-                            <div className="mt-2">
-                                <div className="flex items-center gap-2 text-xs text-slate-500">
-                                    <span>Debt-to-Asset Ratio:</span>
-                                    <span className="font-medium">
-                                        {totalAssets > 0 ? ((totalLiabilities / totalAssets) * 100).toFixed(1) : 0}%
-                                    </span>
-                                </div>
-                            </div>
+                            <div ref={debtRatioRef} className="mt-2">
+                                 <div className="flex items-center gap-2 text-xs text-slate-500">
+                                     <span>Debt-to-Asset Ratio:</span>
+                                     <span className="font-medium">
+                                         {totalAssets > 0 ? ((totalLiabilities / totalAssets) * 100).toFixed(1) : 0}%
+                                     </span>
+                                 </div>
+                             </div>
                         </div>
                     </div>
                 </div>
