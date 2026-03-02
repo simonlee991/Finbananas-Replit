@@ -63,12 +63,24 @@ export default function Layout({ children, currentPageName }) {
 
     const isAdmin = user?.role === 'admin';
 
+    // Determine slide direction based on page order
+    useEffect(() => {
+        const prev = prevPageRef.current;
+        const prevIndex = pageOrder.indexOf(prev);
+        const currIndex = pageOrder.indexOf(currentPageName);
+        if (prevIndex !== -1 && currIndex !== -1) {
+            directionRef.current = currIndex >= prevIndex ? 1 : -1;
+        } else {
+            // Sub-view / unknown page — always slide in from right
+            directionRef.current = 1;
+        }
+        prevPageRef.current = currentPageName;
+    }, [currentPageName]);
+
     // Save scroll position when leaving a page, restore when returning
     useEffect(() => {
         const container = scrollContainerRef.current;
         if (!container) return;
-
-        const prev = prevPageRef.current;
 
         // Restore scroll for current page
         const savedScroll = scrollPositions[currentPageName] ?? 0;
@@ -79,8 +91,6 @@ export default function Layout({ children, currentPageName }) {
             scrollPositions[currentPageName] = container.scrollTop;
         };
         container.addEventListener('scroll', handleScroll, { passive: true });
-
-        prevPageRef.current = currentPageName;
 
         return () => {
             container.removeEventListener('scroll', handleScroll);
