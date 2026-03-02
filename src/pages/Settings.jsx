@@ -78,6 +78,33 @@ export default function Settings() {
     };
 
 
+    const handleDeleteAccount = async () => {
+        setIsDeleting(true);
+        // Delete all user data entities
+        const email = user?.email;
+        await Promise.all([
+            base44.entities.Transaction.filter({ created_by: email }).then(items =>
+                Promise.all(items.map(i => base44.entities.Transaction.delete(i.id)))
+            ),
+            base44.entities.Asset.filter({ created_by: email }).then(items =>
+                Promise.all(items.map(i => base44.entities.Asset.delete(i.id)))
+            ),
+            base44.entities.Liability.filter({ created_by: email }).then(items =>
+                Promise.all(items.map(i => base44.entities.Liability.delete(i.id)))
+            ),
+            base44.entities.Investment.filter({ created_by: email }).then(items =>
+                Promise.all(items.map(i => base44.entities.Investment.delete(i.id)))
+            ),
+            base44.entities.UserSettings.filter({ created_by: email }).then(items =>
+                Promise.all(items.map(i => base44.entities.UserSettings.delete(i.id)))
+            ),
+            base44.entities.FinancialGoal.filter({ created_by: email }).then(items =>
+                Promise.all(items.map(i => base44.entities.FinancialGoal.delete(i.id)))
+            ),
+        ]);
+        await base44.auth.logout();
+    };
+
     const isLoading = userLoading || settingsLoading;
     const isSaving = createSettings.isPending || updateSettings.isPending;
     const hasChanges = settings.length === 0 || selectedCurrency !== settings[0]?.base_currency;
