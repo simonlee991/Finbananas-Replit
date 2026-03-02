@@ -132,17 +132,33 @@ export default function Transactions() {
                     animate={{ opacity: 1, y: 0 }}
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
                 >
-                    <div>
-                        <h1 className="text-3xl font-bold text-slate-900">Transactions</h1>
-                        <p className="text-slate-500 mt-1">Track your income and expenses</p>
+                    <div className="flex items-center gap-3">
+                        {showForm && (
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => { setShowForm(false); setEditingTx(null); }}
+                                className="md:hidden h-11 w-11 text-slate-600"
+                            >
+                                <ChevronLeft className="h-5 w-5" />
+                            </Button>
+                        )}
+                        <div>
+                            <h1 className="text-3xl font-bold text-slate-900">
+                                {showForm ? (editingTx ? "Edit Transaction" : "Add Transaction") : "Transactions"}
+                            </h1>
+                            {!showForm && <p className="text-slate-500 mt-1">Track your income and expenses</p>}
+                        </div>
                     </div>
-                    <Button 
-                        onClick={() => { setEditingTx(null); setShowForm(true); }}
-                        className="bg-slate-900 hover:bg-slate-800"
-                    >
-                        <Plus className="h-4 w-4 mr-2" />
-                        Add Transaction
-                    </Button>
+                    {!showForm && (
+                        <Button 
+                            onClick={() => { setEditingTx(null); setShowForm(true); }}
+                            className="bg-slate-900 hover:bg-slate-800 h-11"
+                        >
+                            <Plus className="h-4 w-4 mr-2" />
+                            Add Transaction
+                        </Button>
+                    )}
                 </motion.div>
 
                 <AnimatePresence>
