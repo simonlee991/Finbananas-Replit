@@ -183,15 +183,29 @@ export default function Layout({ children, currentPageName }) {
             {/* Mobile Top Bar */}
             <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
                 <div className="flex items-center justify-between px-4 py-3">
-                    <div className="flex items-center gap-3">
-                        <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-9 h-9 rounded-xl" />
-                        <span className="text-lg font-bold text-slate-900 dark:text-white">FinBananas</span>
-                    </div>
+                    {pageOrder.includes(currentPageName) ? (
+                        // Root tab page — show logo
+                        <div className="flex items-center gap-3">
+                            <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-9 h-9 rounded-xl" />
+                            <span className="text-lg font-bold text-slate-900 dark:text-white">FinBananas</span>
+                        </div>
+                    ) : (
+                        // Sub-view — show back button + page name
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => navigate(-1)}
+                            className="flex items-center gap-1 text-slate-700 dark:text-slate-200 -ml-2 px-2"
+                        >
+                            <ChevronLeft className="h-5 w-5" />
+                            <span className="font-medium">Back</span>
+                        </Button>
+                    )}
                     <Button
                         variant="ghost"
                         size="icon"
                         onClick={() => base44.auth.logout()}
-                        className="text-slate-500 hover:text-slate-900"
+                        className="text-slate-500 hover:text-slate-900 dark:hover:text-white"
                         title="Sign Out"
                     >
                         <LogOut className="h-5 w-5" />
