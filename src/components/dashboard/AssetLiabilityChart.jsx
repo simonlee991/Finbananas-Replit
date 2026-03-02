@@ -51,11 +51,15 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
         if (!chartRef.current) return;
 
         if (copyrightRef.current) copyrightRef.current.style.display = 'block';
+        if (downloadTitleRef.current) downloadTitleRef.current.style.display = 'block';
+        if (debtRatioRef.current) debtRatioRef.current.style.display = 'none';
         const canvas = await html2canvas(chartRef.current, {
             backgroundColor: "#ffffff",
             scale: 2
         });
         if (copyrightRef.current) copyrightRef.current.style.display = 'none';
+        if (downloadTitleRef.current) downloadTitleRef.current.style.display = 'none';
+        if (debtRatioRef.current) debtRatioRef.current.style.display = '';
 
         const link = document.createElement("a");
         link.download = `net-worth-composition-${new Date().toISOString().split('T')[0]}.png`;
