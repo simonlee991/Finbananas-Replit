@@ -8,13 +8,17 @@ import html2canvas from "html2canvas";
 const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
     const chartRef = useRef(null);
 
+    const copyrightRef = useRef(null);
+
     const handleDownload = async () => {
         if (!chartRef.current) return;
 
+        if (copyrightRef.current) copyrightRef.current.style.display = 'block';
         const canvas = await html2canvas(chartRef.current, {
             backgroundColor: "#ffffff",
             scale: 2
         });
+        if (copyrightRef.current) copyrightRef.current.style.display = 'none';
 
         const link = document.createElement("a");
         link.download = `net-worth-projection-${new Date().toISOString().split('T')[0]}.png`;
