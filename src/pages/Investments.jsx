@@ -191,7 +191,7 @@ export default function Investments() {
                         animate={{ opacity: 1, y: 0 }}
                         className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
                     >
-                        <div className="bg-white rounded-2xl p-6 border border-slate-100">
+                        <div className="bg-card rounded-2xl p-6 border border-slate-100">
                             <div className="flex items-center gap-2 mb-2">
                                 <div className="p-2 rounded-lg bg-slate-100">
                                     <TrendingUp className="h-4 w-4 text-slate-600" />
@@ -202,7 +202,7 @@ export default function Investments() {
                                 {formatCurrency(totalInvested, baseCurrency)}
                             </p>
                         </div>
-                        <div className="bg-white rounded-2xl p-6 border border-slate-100">
+                        <div className="bg-card rounded-2xl p-6 border border-slate-100">
                             <div className="flex items-center gap-2 mb-2">
                                 <div className="p-2 rounded-lg bg-slate-100">
                                     <span className="text-sm font-semibold text-slate-600">💰</span>
@@ -301,7 +301,7 @@ export default function Investments() {
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            className="text-center py-16 bg-white rounded-2xl border border-slate-100"
+                            className="text-center py-16 bg-card rounded-2xl border border-slate-100"
                         >
                             <p className="text-slate-400 mb-4">No investments yet</p>
                             <Button 

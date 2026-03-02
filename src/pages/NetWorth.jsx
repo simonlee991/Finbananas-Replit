@@ -303,7 +303,7 @@ export default function NetWorth() {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-center py-16 bg-white rounded-2xl border border-slate-100"
+                        className="text-center py-16 bg-card rounded-2xl border border-slate-100"
                     >
                         <p className="text-slate-400 mb-4">
                             No {activeTab} added yet
