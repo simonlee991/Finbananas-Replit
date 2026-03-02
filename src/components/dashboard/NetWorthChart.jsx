@@ -55,7 +55,8 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
                 </div>
             </div>
             
-            <div ref={chartRef} className="h-72 bg-white p-4">
+            <div ref={chartRef} className="bg-white p-4">
+                <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                         <defs>
