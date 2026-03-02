@@ -20,6 +20,8 @@ import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 
 export default function Settings() {
     const [selectedCurrency, setSelectedCurrency] = useState("SGD");
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteStep, setDeleteStep] = useState(1); // 1 = warning, 2 = confirm
     const queryClient = useQueryClient();
 
     const { data: user, isLoading: userLoading } = useQuery({
