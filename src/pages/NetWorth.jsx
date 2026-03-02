@@ -291,7 +291,7 @@ export default function NetWorth() {
                             className={`h-11 ${activeTab === "assets" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-amber-500 hover:bg-amber-600"}`}
                         >
                             <Plus className="h-4 w-4 mr-2" />
-                            Add {activeTab === "assets" ? "Asset" : "Liability"}
+                            {`Add ${activeTab === "assets" ? "Asset" : "Liability"}`}
                         </Button>
                     )}
                 </div>
