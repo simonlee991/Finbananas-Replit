@@ -167,7 +167,8 @@ export default function Layout({ children, currentPageName }) {
                             return (
                                 <div
                                     key={item.name}
-                                    className="flex-1 flex flex-col items-center justify-center py-2 gap-0.5 select-none opacity-40 cursor-not-allowed"
+                                    className="flex-1 flex flex-col items-center justify-center gap-0.5 select-none opacity-40 cursor-not-allowed"
+                                    style={{ minHeight: 56 }}
                                 >
                                     <item.icon className="h-5 w-5 text-slate-400" />
                                     <span className="hidden sm:block text-[10px] font-medium text-amber-500">Maintenance</span>
@@ -178,12 +179,13 @@ export default function Layout({ children, currentPageName }) {
                             <Link
                                 key={item.name}
                                 to={createPageUrl(item.page)}
-                                className={`flex-1 flex flex-col items-center justify-center py-2 gap-0.5 select-none transition-colors ${
+                                className={`flex-1 flex flex-col items-center justify-center gap-0.5 select-none transition-colors ${
                                     isActive ? "text-emerald-600" : "text-slate-400"
                                 }`}
+                                style={{ minHeight: 56 }}
                             >
                                 <item.icon className="h-5 w-5" />
-                                <span className="hidden sm:block text-[10px] font-medium">{item.name}</span>
+                                <span className="text-[10px] font-medium">{item.name}</span>
                             </Link>
                         );
                     })}
