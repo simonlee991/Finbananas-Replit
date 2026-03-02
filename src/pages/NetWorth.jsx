@@ -216,8 +216,24 @@ export default function NetWorth() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mb-8"
                 >
-                    <h1 className="text-3xl font-bold text-slate-900">Net Worth</h1>
-                    <p className="text-slate-500 mt-1">Manage your assets and liabilities</p>
+                    <div className="flex items-center gap-3">
+                        {showForm && (
+                            <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => { setShowForm(false); setEditingItem(null); }}
+                                className="md:hidden h-11 w-11 text-slate-600"
+                            >
+                                <ChevronLeft className="h-5 w-5" />
+                            </Button>
+                        )}
+                        <div>
+                            <h1 className="text-3xl font-bold text-slate-900">
+                                {showForm ? (editingItem ? `Edit ${activeTab === "assets" ? "Asset" : "Liability"}` : `Add ${activeTab === "assets" ? "Asset" : "Liability"}`) : "Net Worth"}
+                            </h1>
+                            {!showForm && <p className="text-slate-500 mt-1">Manage your assets and liabilities</p>}
+                        </div>
+                    </div>
                 </motion.div>
 
                 {/* Net Worth Summary */}
