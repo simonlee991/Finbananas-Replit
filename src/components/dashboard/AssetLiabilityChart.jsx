@@ -87,17 +87,19 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                         <ResponsiveContainer width="100%" height="100%">
                             <PieChart>
                                 <Pie
-                                    data={data}
-                                    cx="50%"
-                                    cy="50%"
-                                    innerRadius={60}
-                                    outerRadius={90}
-                                    paddingAngle={5}
-                                    dataKey="value"
+                                   data={data}
+                                   cx="50%"
+                                   cy="50%"
+                                   innerRadius={60}
+                                   outerRadius={90}
+                                   paddingAngle={5}
+                                   dataKey="value"
+                                   label={({ percentage }) => `${percentage}%`}
+                                   labelLine={false}
                                 >
-                                    {data.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={COLORS[index]} />
-                                    ))}
+                                   {data.map((entry, index) => (
+                                       <Cell key={`cell-${index}`} fill={COLORS[index]} />
+                                   ))}
                                 </Pie>
                                 <Tooltip 
                                    formatter={(value, name, props) => [
