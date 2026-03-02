@@ -285,13 +285,15 @@ export default function NetWorth() {
                             <TabsTrigger value="liabilities">Liabilities ({liabilities.length})</TabsTrigger>
                         </TabsList>
                     </Tabs>
-                    {!showForm && <Button 
-                        onClick={() => { setEditingItem(null); setShowForm(true); }}
-                        className={`h-11 ${activeTab === "assets" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-amber-500 hover:bg-amber-600"}`}
-                    >
-                        <Plus className="h-4 w-4 mr-2" />
-                        Add {activeTab === "assets" ? "Asset" : "Liability"}
-                    </Button>
+                    {!showForm && (
+                        <Button 
+                            onClick={() => { setEditingItem(null); setShowForm(true); }}
+                            className={`h-11 ${activeTab === "assets" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-amber-500 hover:bg-amber-600"}`}
+                        >
+                            <Plus className="h-4 w-4 mr-2" />
+                            Add {activeTab === "assets" ? "Asset" : "Liability"}
+                        </Button>
+                    )}
                 </div>
 
                 {/* Form */}
