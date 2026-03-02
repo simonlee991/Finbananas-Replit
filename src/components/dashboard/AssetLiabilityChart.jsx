@@ -124,8 +124,8 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                 </Pie>
                                 <Tooltip 
                                    formatter={(value, name, props) => [
-                                       `${formatCurrency(value)} (${props.payload?.percentage}%)`,
-                                       name
+                                      `${formatAmount(value)} (${props.payload?.percentage}%)`,
+                                      name
                                    ]}
                                     contentStyle={{ 
                                         borderRadius: '12px', 
