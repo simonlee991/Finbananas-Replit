@@ -60,6 +60,30 @@ export default function Layout({ children, currentPageName }) {
 
     const isAdmin = user?.role === 'admin';
 
+    // Save scroll position when leaving a page, restore when returning
+    useEffect(() => {
+        const container = scrollContainerRef.current;
+        if (!container) return;
+
+        const prev = prevPageRef.current;
+
+        // Restore scroll for current page
+        const savedScroll = scrollPositions[currentPageName] ?? 0;
+        container.scrollTop = savedScroll;
+
+        // Save scroll on scroll events
+        const handleScroll = () => {
+            scrollPositions[currentPageName] = container.scrollTop;
+        };
+        container.addEventListener('scroll', handleScroll, { passive: true });
+
+        prevPageRef.current = currentPageName;
+
+        return () => {
+            container.removeEventListener('scroll', handleScroll);
+        };
+    }, [currentPageName]);
+
     const isPageAllowed = (pageName) => {
         if (isAdmin) return true;
         const record = accessRecords.find(r => r.page_name === pageName);
