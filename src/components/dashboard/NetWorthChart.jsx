@@ -103,6 +103,9 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
                 </div>
                 <div ref={copyrightRef} style={{ display: 'none' }} className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
             </div>
+            <p className="mt-4 text-xs text-slate-400 leading-relaxed">
+                <span className="font-medium text-slate-500">Note:</span> Projection is calculated by applying the weighted average expected growth rate of your current assets compounded annually, plus your estimated monthly savings (income minus expenses) accumulated each year. Liabilities are subtracted at each year-end. Past performance is not indicative of future results.
+            </p>
         </motion.div>
     );
 });
