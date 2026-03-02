@@ -38,13 +38,17 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
         ...liabilityColors.slice(0, liabilityData.length)
     ];
 
+    const copyrightRef = useRef(null);
+
     const handleDownload = async () => {
         if (!chartRef.current) return;
 
+        if (copyrightRef.current) copyrightRef.current.style.display = 'block';
         const canvas = await html2canvas(chartRef.current, {
             backgroundColor: "#ffffff",
             scale: 2
         });
+        if (copyrightRef.current) copyrightRef.current.style.display = 'none';
 
         const link = document.createElement("a");
         link.download = `net-worth-composition-${new Date().toISOString().split('T')[0]}.png`;
