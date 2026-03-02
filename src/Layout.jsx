@@ -221,14 +221,17 @@ export default function Layout({ children, currentPageName }) {
             </nav>
 
             {/* Main Content */}
-            <main className="md:pl-56 pt-14 md:pt-0 pb-16 md:pb-0 overflow-hidden">
+            <main
+                ref={scrollContainerRef}
+                className="md:pl-56 pt-14 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
+            >
                 <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                         key={location.pathname}
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -30 }}
-                        transition={{ duration: 0.2, ease: "easeInOut" }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.15 }}
                     >
                         {children}
                     </motion.div>
