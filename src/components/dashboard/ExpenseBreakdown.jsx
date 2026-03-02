@@ -164,10 +164,7 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                     {categoryLabels[item.name] || item.name}
                                 </span>
                             </div>
-                            <div className="text-right flex-shrink-0 ml-2">
-                                <div className="text-xs font-medium text-slate-900">{formatCurrency(item.value)}</div>
-                                <div className="text-[10px] text-slate-400">{item.percentage}%</div>
-                            </div>
+                            <span className="text-xs font-medium text-slate-900 flex-shrink-0 ml-2">{formatCurrency(item.value)}</span>
                         </div>
                     ))}
                 </div>
