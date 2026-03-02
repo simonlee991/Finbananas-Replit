@@ -73,7 +73,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
             className="rounded-2xl bg-white p-6 shadow-sm border border-slate-100"
         >
             <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-slate-900">Net Worth Composition</h3>
+                <h3 className="text-lg font-semibold text-slate-900">Net Worth</h3>
                 <Button
                     variant="outline"
                     size="sm"
