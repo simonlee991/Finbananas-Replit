@@ -40,7 +40,7 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05 }}
-            className="group relative bg-white rounded-xl border border-slate-100 p-5 hover:shadow-lg hover:border-slate-200 transition-all"
+            className="group relative bg-card rounded-xl border border-slate-100 p-5 hover:shadow-lg hover:border-slate-200 transition-all"
         >
             <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">

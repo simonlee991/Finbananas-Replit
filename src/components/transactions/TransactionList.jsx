@@ -42,7 +42,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, x: -100 }}
                         transition={{ delay: index * 0.05 }}
-                        className="group flex items-center justify-between p-4 bg-white rounded-xl border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all"
+                        className="group flex items-center justify-between p-4 bg-card rounded-xl border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all"
                     >
                         <div className="flex items-center gap-4">
                             <div className={`p-2.5 rounded-xl ${

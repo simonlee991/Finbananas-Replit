@@ -9,7 +9,7 @@ const StatCard = React.memo(({ title, value, subtitle, icon: Icon, trend, trendU
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay }}
             className={cn(
-                "relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm border border-slate-100",
+                "relative overflow-hidden rounded-2xl bg-card p-6 shadow-sm border border-slate-100",
                 className
             )}
         >
