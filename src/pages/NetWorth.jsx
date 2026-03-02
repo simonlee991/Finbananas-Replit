@@ -331,7 +331,7 @@ export default function NetWorth() {
                             onClick={() => setShowForm(true)}
                         >
                             <Plus className="h-4 w-4 mr-2" />
-                            Add your first {activeTab === "assets" ? "asset" : "liability"}
+                            {`Add your first ${activeTab === "assets" ? "asset" : "liability"}`}
                         </Button>
                     </motion.div>
                 ) : (
