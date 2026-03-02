@@ -47,7 +47,7 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
             
             {/* Desktop: side by side */}
             <div className="hidden sm:flex items-center gap-6">
-                <div className="w-48 h-48 flex-shrink-0">
+                <div className="w-56 h-56 flex-shrink-0">
                     <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                             <Pie
@@ -58,6 +58,18 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                 outerRadius={70}
                                 paddingAngle={2}
                                 dataKey="value"
+                                label={({ cx, cy, midAngle, outerRadius, percentage }) => {
+                                    const RADIAN = Math.PI / 180;
+                                    const radius = outerRadius + 18;
+                                    const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                                    const y = cy + radius * Math.sin(-midAngle * RADIAN);
+                                    return (
+                                        <text x={x} y={y} fill="#475569" textAnchor="middle" dominantBaseline="central" fontSize={10} fontWeight="600">
+                                            {`${percentage}%`}
+                                        </text>
+                                    );
+                                }}
+                                labelLine={false}
                             >
                                 {dataWithPct.map((entry, index) => (
                                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
