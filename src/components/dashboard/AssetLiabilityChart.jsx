@@ -44,6 +44,8 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
     ];
 
     const copyrightRef = useRef(null);
+    const downloadTitleRef = useRef(null);
+    const debtRatioRef = useRef(null);
 
     const handleDownload = async () => {
         if (!chartRef.current) return;
