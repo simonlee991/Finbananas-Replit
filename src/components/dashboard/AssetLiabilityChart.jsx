@@ -94,7 +94,17 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                    outerRadius={90}
                                    paddingAngle={5}
                                    dataKey="value"
-                                   label={({ percentage }) => `${percentage}%`}
+                                   label={({ cx, cy, midAngle, outerRadius, percentage }) => {
+                                       const RADIAN = Math.PI / 180;
+                                       const radius = outerRadius + 18;
+                                       const x = cx + radius * Math.cos(-midAngle * RADIAN);
+                                       const y = cy + radius * Math.sin(-midAngle * RADIAN);
+                                       return (
+                                           <text x={x} y={y} fill="#475569" textAnchor="middle" dominantBaseline="central" fontSize={10} fontWeight="600">
+                                               {`${percentage}%`}
+                                           </text>
+                                       );
+                                   }}
                                    labelLine={false}
                                 >
                                    {data.map((entry, index) => (
