@@ -25,7 +25,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
     const total = allData.reduce((sum, item) => sum + item.value, 0);
     const data = allData.map(item => ({
         ...item,
-        percentage: total > 0 ? ((item.value / total) * 100).toFixed(1) : '0.0'
+        percentage: total > 0 ? Math.round((item.value / total) * 100) : 0
     }));
 
     // Generate colors - green shades for assets, red shades for liabilities
