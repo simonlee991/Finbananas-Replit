@@ -86,7 +86,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
             </div>
             
             <div ref={chartRef} className="bg-white p-2 sm:p-4">
-                <div ref={downloadTitleRef} className="text-base font-bold text-slate-800 mb-3">My Net Worth Composition</div>
+                <div ref={downloadTitleRef} className="text-base font-bold text-slate-800 mb-3">Net Worth Composition</div>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6">
                     <div className="w-full sm:w-72 h-64 sm:h-72 flex-shrink-0">
                         <ResponsiveContainer width="100%" height="100%">
