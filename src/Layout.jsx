@@ -10,7 +10,8 @@ import {
     TrendingUp,
     Settings as SettingsIcon,
     ShieldCheck,
-    LogOut
+    LogOut,
+    ChevronLeft
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
