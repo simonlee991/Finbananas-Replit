@@ -172,7 +172,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                         </div>
                     </div>
                 </div>
-                <div className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
+                <div className="mt-3 text-xs text-slate-400 select-none" style={{ opacity: 0, height: 0, overflow: 'hidden', marginTop: 0 }}>Copyright@FinBananas</div>
             </div>
         </motion.div>
     );
