@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import InvestmentProductManager from "@/components/settings/InvestmentProductManager";
 import PageAccessManager from "@/components/settings/PageAccessManager";
+import UserExportButton from "@/components/admin/UserExportButton";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function AdminConfig() {
