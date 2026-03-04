@@ -57,12 +57,38 @@ export default function Settings() {
         }
     });
 
+    const updateProfile = useMutation({
+        mutationFn: (data) => base44.auth.updateMe(data),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['currentUser'] });
+            setProfileSaved(true);
+            setTimeout(() => setProfileSaved(false), 2000);
+        }
+    });
+
+    // Set initial values from user data
+    useEffect(() => {
+        if (user) {
+            setDisplayName(user.display_name || "");
+            setDateOfBirth(user.date_of_birth || "");
+        }
+    }, [user]);
+
     // Set initial currency from settings
     useEffect(() => {
         if (settings.length > 0) {
             setSelectedCurrency(settings[0].base_currency || "SGD");
         }
     }, [settings]);
+
+    const handleSaveProfile = async () => {
+        await updateProfile.mutateAsync({
+            display_name: displayName,
+            date_of_birth: dateOfBirth
+        });
+    };
+
+    const profileHasChanges = displayName !== (user?.display_name || "") || dateOfBirth !== (user?.date_of_birth || "");
 
     const handleSaveCurrency = async () => {
         const settingsData = {
