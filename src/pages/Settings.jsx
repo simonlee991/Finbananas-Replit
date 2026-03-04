@@ -158,6 +158,66 @@ export default function Settings() {
                     <p className="text-slate-500">Manage your preferences</p>
                 </motion.div>
 
+                {/* Profile Section */}
+                {isLoading ? (
+                    <div className="bg-white rounded-2xl p-6 border border-slate-100 mb-6">
+                        <Skeleton className="h-6 w-32 mb-4" />
+                        <Skeleton className="h-10 w-full mb-3" />
+                        <Skeleton className="h-10 w-full" />
+                    </div>
+                ) : (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
+                    >
+                        <div className="flex items-center gap-3 mb-6">
+                            <User className="h-5 w-5 text-slate-600" />
+                            <div>
+                                <h2 className="text-lg font-semibold text-slate-900">Profile</h2>
+                                <p className="text-sm text-slate-500">Your personal information</p>
+                            </div>
+                        </div>
+                        <div className="space-y-4">
+                            <div>
+                                <Label htmlFor="display_name" className="text-sm font-medium text-slate-700">Name</Label>
+                                <Input
+                                    id="display_name"
+                                    value={displayName}
+                                    onChange={(e) => setDisplayName(e.target.value)}
+                                    placeholder="Enter your name"
+                                    className="mt-1"
+                                />
+                            </div>
+                            <div>
+                                <Label htmlFor="date_of_birth" className="text-sm font-medium text-slate-700">Date of Birth</Label>
+                                <Input
+                                    id="date_of_birth"
+                                    type="date"
+                                    value={dateOfBirth}
+                                    onChange={(e) => setDateOfBirth(e.target.value)}
+                                    className="mt-1"
+                                />
+                            </div>
+                            {profileHasChanges && (
+                                <Button
+                                    onClick={handleSaveProfile}
+                                    disabled={updateProfile.isPending}
+                                    className="bg-emerald-500 hover:bg-emerald-600"
+                                >
+                                    {updateProfile.isPending ? (
+                                        <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Saving...</>
+                                    ) : profileSaved ? (
+                                        <><Check className="h-4 w-4 mr-2" />Saved!</>
+                                    ) : (
+                                        <><Check className="h-4 w-4 mr-2" />Save Profile</>
+                                    )}
+                                </Button>
+                            )}
+                        </div>
+                    </motion.div>
+                )}
+
                 {isLoading ? (
                     <div className="bg-white rounded-2xl p-6 border border-slate-100">
                         <Skeleton className="h-8 w-48 mb-6" />
