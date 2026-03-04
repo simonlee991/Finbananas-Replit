@@ -63,6 +63,15 @@ export default function AdminConfig() {
                     transition={{ delay: 0.1 }}
                     className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
                 >
+                    <UserExportButton />
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.15 }}
+                    className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
+                >
                     <InvestmentProductManager />
                 </motion.div>
 
