@@ -23,7 +23,10 @@ import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 export default function Settings() {
     const [selectedCurrency, setSelectedCurrency] = useState("SGD");
     const [isDeleting, setIsDeleting] = useState(false);
-    const [deleteStep, setDeleteStep] = useState(1); // 1 = warning, 2 = confirm
+    const [deleteStep, setDeleteStep] = useState(1);
+    const [displayName, setDisplayName] = useState("");
+    const [dateOfBirth, setDateOfBirth] = useState("");
+    const [profileSaved, setProfileSaved] = useState(false);
     const queryClient = useQueryClient();
 
     const { data: user, isLoading: userLoading } = useQuery({
