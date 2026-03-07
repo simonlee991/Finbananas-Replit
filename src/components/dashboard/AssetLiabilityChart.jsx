@@ -154,9 +154,9 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                                     className="w-3 h-3 rounded-full flex-shrink-0"
                                                     style={{ backgroundColor: assetColors[index % assetColors.length] }}
                                                 />
-                                                <span className="text-xs text-slate-700 break-words">{item.name}</span>
-                                            </div>
-                                            <div className="text-right flex-shrink-0">
+                                                <span className="text-xs text-slate-700 dark:text-slate-300 break-words">{item.name}</span>
+                                                </div>
+                                                <div className="text-right flex-shrink-0">
                                                 <div className="text-xs font-medium text-slate-900 dark:text-white whitespace-nowrap">{formatAmount(item.value)}</div>
                                                 <div className="text-[10px] text-emerald-500 font-medium">{item.percentage}%</div>
                                             </div>

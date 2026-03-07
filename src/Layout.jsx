@@ -255,7 +255,7 @@ export default function Layout({ children, currentPageName }) {
             >
                 <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
                     <motion.div
-                        key={location.pathname}
+                        key={currentPageName}
                         custom={directionRef.current}
                         initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
