@@ -41,9 +41,9 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="rounded-2xl bg-white p-6 shadow-sm border border-slate-100"
+            className="rounded-2xl bg-card p-6 shadow-sm border border-slate-100 dark:border-slate-800"
         >
-            <h3 className="text-lg font-semibold text-slate-900 mb-6">Expense Breakdown</h3>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-6">Expense Breakdown</h3>
             
             {/* Desktop: side by side */}
             <div className="hidden sm:flex items-center gap-6">
@@ -80,8 +80,12 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                 contentStyle={{ 
                                     borderRadius: '12px', 
                                     border: 'none', 
-                                    boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+                                    boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
+                                    backgroundColor: '#1e293b',
+                                    color: '#ffffff'
                                 }}
+                                labelStyle={{ color: '#94a3b8' }}
+                                itemStyle={{ color: '#ffffff' }}
                             />
                         </PieChart>
                     </ResponsiveContainer>
@@ -95,11 +99,11 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                     className="w-3 h-3 rounded-full" 
                                     style={{ backgroundColor: COLORS[index % COLORS.length] }}
                                 />
-                                <span className="text-sm text-slate-600">
+                                <span className="text-sm text-slate-600 dark:text-slate-300">
                                     {categoryLabels[item.name] || item.name}
                                 </span>
                             </div>
-                            <span className="text-sm font-medium text-slate-900">
+                            <span className="text-sm font-medium text-slate-900 dark:text-white">
                                 {formatCurrency(item.value)}
                             </span>
                         </div>
@@ -145,8 +149,12 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                 contentStyle={{ 
                                     borderRadius: '12px', 
                                     border: 'none', 
-                                    boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+                                    boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
+                                    backgroundColor: '#1e293b',
+                                    color: '#ffffff'
                                 }}
+                                labelStyle={{ color: '#94a3b8' }}
+                                itemStyle={{ color: '#ffffff' }}
                             />
                         </PieChart>
                     </ResponsiveContainer>
@@ -160,11 +168,11 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                     className="w-3 h-3 rounded-full flex-shrink-0" 
                                     style={{ backgroundColor: COLORS[index % COLORS.length] }}
                                 />
-                                <span className="text-xs text-slate-700 truncate">
+                                <span className="text-xs text-slate-700 dark:text-slate-300 truncate">
                                     {categoryLabels[item.name] || item.name}
                                 </span>
                             </div>
-                            <span className="text-xs font-medium text-slate-900 flex-shrink-0 ml-2">{formatCurrency(item.value)}</span>
+                            <span className="text-xs font-medium text-slate-900 dark:text-white flex-shrink-0 ml-2">{formatCurrency(item.value)}</span>
                         </div>
                     ))}
                 </div>

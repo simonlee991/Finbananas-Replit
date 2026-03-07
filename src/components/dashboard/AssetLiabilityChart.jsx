@@ -76,10 +76,10 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="rounded-2xl bg-white p-6 shadow-sm border border-slate-100"
+            className="rounded-2xl bg-card p-6 shadow-sm border border-slate-100 dark:border-slate-800"
         >
             <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-slate-900">My Net Worth</h3>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">My Net Worth</h3>
                 <Button
                     variant="outline"
                     size="sm"
@@ -91,7 +91,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                 </Button>
             </div>
             
-            <div ref={chartRef} className="bg-white p-2 sm:p-4">
+            <div ref={chartRef} className="bg-card dark:bg-slate-900 p-2 sm:p-4">
                 <div ref={downloadTitleRef} className="text-base font-bold text-slate-800 mb-3">Net Worth Composition</div>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6">
                     <div className="w-full sm:w-72 h-64 sm:h-72 flex-shrink-0">
@@ -157,7 +157,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                                 <span className="text-xs text-slate-700 break-words">{item.name}</span>
                                             </div>
                                             <div className="text-right flex-shrink-0">
-                                                <div className="text-xs font-medium text-slate-900 whitespace-nowrap">{formatAmount(item.value)}</div>
+                                                <div className="text-xs font-medium text-slate-900 dark:text-white whitespace-nowrap">{formatAmount(item.value)}</div>
                                                 <div className="text-[10px] text-emerald-500 font-medium">{item.percentage}%</div>
                                             </div>
                                         </div>
@@ -175,10 +175,10 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                                                     className="w-3 h-3 rounded-full flex-shrink-0"
                                                     style={{ backgroundColor: liabilityColors[index % liabilityColors.length] }}
                                                 />
-                                                <span className="text-xs text-slate-700 break-words">{item.name}</span>
-                                            </div>
-                                            <div className="text-right flex-shrink-0">
-                                                <div className="text-xs font-medium text-slate-900 whitespace-nowrap">{formatAmount(item.value)}</div>
+                                                <span className="text-xs text-slate-700 dark:text-slate-300 break-words">{item.name}</span>
+                                                </div>
+                                                <div className="text-right flex-shrink-0">
+                                                <div className="text-xs font-medium text-slate-900 dark:text-white whitespace-nowrap">{formatAmount(item.value)}</div>
                                                 <div className="text-[10px] text-rose-400 font-medium">{item.percentage}%</div>
                                             </div>
                                         </div>
@@ -187,17 +187,17 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                             )}
                         </div>
                         
-                        <div className="pt-4 border-t border-slate-200">
+                        <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
                             <div className="flex items-center justify-between">
-                                <span className="text-sm font-medium text-slate-700">
+                                <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
                                     Net Worth
                                 </span>
-                                <span className="text-xl font-bold text-slate-900">
+                                <span className="text-xl font-bold text-slate-900 dark:text-white">
                                     {formatAmount(totalAssets - totalLiabilities)}
                                 </span>
                             </div>
                             <div ref={debtRatioRef} className="mt-2">
-                                 <div className="flex items-center gap-2 text-xs text-slate-500">
+                                 <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                                      <span>Debt-to-Asset Ratio:</span>
                                      <span className="font-medium">
                                          {totalAssets > 0 ? Math.round((totalLiabilities / totalAssets) * 100) : 0}%

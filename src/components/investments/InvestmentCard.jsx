@@ -36,7 +36,7 @@ export default function InvestmentCard({ investment, onEdit, onDelete, index = 0
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05 }}
-            className="group relative bg-card rounded-xl border border-slate-100 p-5 hover:shadow-lg hover:border-slate-200 transition-all"
+            className="group relative bg-card rounded-xl border border-slate-100 dark:border-slate-800 p-5 hover:shadow-lg hover:border-slate-200 dark:hover:border-slate-700 transition-all"
         >
             <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
@@ -46,11 +46,11 @@ export default function InvestmentCard({ investment, onEdit, onDelete, index = 0
                         <span className="text-2xl">{investmentIcons[investment.type] || "💰"}</span>
                     )}
                     <div>
-                        <h4 className="font-semibold text-slate-900">{investment.name}</h4>
+                        <h4 className="font-semibold text-slate-900 dark:text-white">{investment.name}</h4>
                         {investment.ticker_symbol && (
-                            <p className="text-sm text-slate-500">{investment.ticker_symbol}</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">{investment.ticker_symbol}</p>
                         )}
-                        <p className="text-xs text-slate-400 capitalize mt-1">
+                        <p className="text-xs text-slate-400 dark:text-slate-500 capitalize mt-1">
                             {investment.type.replace(/_/g, " ")}
                         </p>
                     </div>
@@ -61,9 +61,9 @@ export default function InvestmentCard({ investment, onEdit, onDelete, index = 0
                         <Button 
                             variant="ghost" 
                             size="icon" 
-                            className="opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:transition-opacity h-11 w-11"
                         >
-                            <MoreHorizontal className="h-4 w-4" />
+                            <MoreHorizontal className="h-5 w-5" />
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
@@ -84,16 +84,16 @@ export default function InvestmentCard({ investment, onEdit, onDelete, index = 0
 
             <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                    <span className="text-sm text-slate-500">Invested</span>
-                    <span className="font-medium text-slate-700">
+                    <span className="text-sm text-slate-500 dark:text-slate-400">Invested</span>
+                    <span className="font-medium text-slate-700 dark:text-slate-300">
                         {formatCurrency(investment.amount_invested, currency)}
                     </span>
                 </div>
                 
                 <div className="flex justify-between items-center">
-                    <span className="text-sm text-slate-500">Current Value</span>
+                    <span className="text-sm text-slate-500 dark:text-slate-400">Current Value</span>
                     <div className="text-right">
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold text-slate-900 dark:text-white">
                             {formatCurrency(investment.current_value, currency)}
                         </span>
                         {currency !== baseCurrency && baseEquivalent && (
@@ -104,8 +104,8 @@ export default function InvestmentCard({ investment, onEdit, onDelete, index = 0
                     </div>
                 </div>
 
-                <div className="flex justify-between items-center pt-2 border-t border-slate-100">
-                    <span className="text-sm font-medium">Gain/Loss</span>
+                <div className="flex justify-between items-center pt-2 border-t border-slate-100 dark:border-slate-700">
+                    <span className="text-sm font-medium dark:text-slate-300">Gain/Loss</span>
                     <div className="flex items-center gap-2">
                         <span className={`font-semibold ${isProfit ? "text-emerald-600" : "text-rose-600"}`}>
                             {isProfit ? "+" : ""}{formatCurrency(gainLoss, currency)}
@@ -131,7 +131,7 @@ export default function InvestmentCard({ investment, onEdit, onDelete, index = 0
                     </div>
                 )}
                 {investment.expected_return && (
-                    <div className="text-sm text-slate-500">
+                    <div className="text-sm text-slate-500 dark:text-slate-400">
                         Expected: {investment.expected_return}% p.a.
                     </div>
                 )}

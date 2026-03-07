@@ -40,14 +40,14 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05 }}
-            className="group relative bg-card rounded-xl border border-slate-100 p-5 hover:shadow-lg hover:border-slate-200 transition-all"
+            className="group relative bg-card rounded-xl border border-slate-100 dark:border-slate-800 p-5 hover:shadow-lg hover:border-slate-200 dark:hover:border-slate-700 transition-all"
         >
             <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
                     <span className="text-2xl">{icons[item.type] || "📦"}</span>
                     <div>
-                        <h4 className="font-semibold text-slate-900">{item.name}</h4>
-                        <p className="text-sm text-slate-500 capitalize">
+                        <h4 className="font-semibold text-slate-900 dark:text-white">{item.name}</h4>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 capitalize">
                             {item.type.replace(/_/g, " ")}
                         </p>
                     </div>
@@ -58,9 +58,9 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
                         <Button 
                             variant="ghost" 
                             size="icon" 
-                            className="opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:transition-opacity h-11 w-11"
                         >
-                            <MoreHorizontal className="h-4 w-4" />
+                            <MoreHorizontal className="h-5 w-5" />
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
@@ -90,7 +90,7 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
                         </p>
                     )}
                     {!isAsset && item.minimum_payment && (
-                        <p className="text-sm text-slate-500 mt-1">
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                             Min. payment: {formatCurrency(item.minimum_payment, currency)}/mo
                         </p>
                     )}
@@ -111,7 +111,7 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
             </div>
 
             {item.notes && (
-                <p className="mt-3 text-sm text-slate-500 line-clamp-2">{item.notes}</p>
+                <p className="mt-3 text-sm text-slate-500 dark:text-slate-400 line-clamp-2">{item.notes}</p>
             )}
         </motion.div>
     );

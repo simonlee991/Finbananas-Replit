@@ -42,7 +42,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, x: -100 }}
                         transition={{ delay: index * 0.05 }}
-                        className="group flex items-center justify-between p-4 bg-card rounded-xl border border-slate-100 hover:shadow-md hover:border-slate-200 transition-all"
+                        className="group flex items-center justify-between p-4 bg-card rounded-xl border border-slate-100 dark:border-slate-800 hover:shadow-md hover:border-slate-200 dark:hover:border-slate-700 transition-all"
                     >
                         <div className="flex items-center gap-4">
                             <div className={`p-2.5 rounded-xl ${
@@ -58,14 +58,14 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <p className="font-medium text-slate-900">
+                                    <p className="font-medium text-slate-900 dark:text-white">
                                         {categoryLabels[transaction.category] || transaction.category}
                                     </p>
                                     {transaction.is_recurring && (
                                         <RefreshCw className="h-3.5 w-3.5 text-slate-400" />
                                     )}
                                 </div>
-                                <p className="text-sm text-slate-500">
+                                <p className="text-sm text-slate-500 dark:text-slate-400">
                                     {transaction.description || format(new Date(transaction.date), "MMM d, yyyy")}
                                 </p>
                             </div>
@@ -82,11 +82,11 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                     {formatCurrency(transaction.amount, transaction.currency || baseCurrency)}
                                 </p>
                                 {transaction.currency && transaction.currency !== baseCurrency && sgdEquivalents[transaction.id] && (
-                                    <p className="text-xs text-slate-500">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">
                                         ≈ {formatCurrency(sgdEquivalents[transaction.id], baseCurrency)}
                                     </p>
                                 )}
-                                <p className="text-xs text-slate-400">
+                                <p className="text-xs text-slate-400 dark:text-slate-500">
                                     {format(new Date(transaction.date), "MMM d")}
                                 </p>
                             </div>
@@ -96,9 +96,9 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                     <Button 
                                         variant="ghost" 
                                         size="icon" 
-                                        className="opacity-0 group-hover:opacity-100 transition-opacity"
+                                        className="opacity-0 group-hover:opacity-100 md:transition-opacity h-11 w-11 opacity-100 md:opacity-0"
                                     >
-                                        <MoreHorizontal className="h-4 w-4" />
+                                        <MoreHorizontal className="h-5 w-5" />
                                     </Button>
                                 </DropdownMenuTrigger>
                                 <DropdownMenuContent align="end">

@@ -36,12 +36,12 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="rounded-2xl bg-white p-6 shadow-sm border border-slate-100"
+            className="rounded-2xl bg-card p-6 shadow-sm border border-slate-100 dark:border-slate-800"
         >
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-                    <p className="text-sm text-slate-500 mt-1">10-year projection based on current trajectory</p>
+                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{title}</h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">10-year projection based on current trajectory</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button
@@ -59,7 +59,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
                 </div>
             </div>
             
-            <div ref={chartRef} className="bg-white p-4">
+            <div ref={chartRef} className="bg-card dark:bg-slate-900 p-4">
                 <div className="h-72">
                     <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
@@ -69,7 +69,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
                                 <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
                             </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(100,116,139,0.2)" />
                         <XAxis 
                             dataKey="year" 
                             axisLine={false} 
@@ -87,9 +87,13 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
                             contentStyle={{ 
                                 borderRadius: '12px', 
                                 border: 'none', 
-                                boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
-                                padding: '12px 16px'
+                                boxShadow: '0 4px 20px rgba(0,0,0,0.2)',
+                                padding: '12px 16px',
+                                backgroundColor: '#1e293b',
+                                color: '#ffffff'
                             }}
+                            labelStyle={{ color: '#94a3b8' }}
+                            itemStyle={{ color: '#ffffff' }}
                         />
                         <Area
                             type="monotone"
@@ -103,8 +107,8 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
                 </div>
                 <div ref={copyrightRef} style={{ display: 'none' }} className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
             </div>
-            <p className="mt-4 text-xs text-slate-400 leading-relaxed">
-                <span className="font-medium text-slate-500">Note:</span> Projection is calculated by applying the weighted average expected growth rate of your current assets compounded annually, plus your estimated monthly savings (income minus expenses) accumulated each year. Liabilities are subtracted at each year-end. Past performance is not indicative of future results.
+            <p className="mt-4 text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
+                <span className="font-medium text-slate-500 dark:text-slate-400">Note:</span> Projection is calculated by applying the weighted average expected growth rate of your current assets compounded annually, plus your estimated monthly savings (income minus expenses) accumulated each year. Liabilities are subtracted at each year-end. Past performance is not indicative of future results.
             </p>
         </motion.div>
     );
