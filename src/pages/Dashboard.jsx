@@ -248,7 +248,20 @@ export default function Dashboard() {
                             />
                         </div>
 
-                        {totalLiabilities > totalAssets * 0.5 && (
+                        {showFallbackWarning && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="mb-6 p-4 bg-orange-50 border border-orange-200 rounded-xl flex items-start gap-3"
+                    >
+                        <AlertTriangle className="h-5 w-5 text-orange-500 mt-0.5 shrink-0" />
+                        <p className="text-orange-800 text-sm">
+                            <span className="font-semibold">Using approximate exchange rates.</span> Live rates could not be fetched — currency conversions may be slightly inaccurate. Refresh the page to try again.
+                        </p>
+                    </motion.div>
+                )}
+
+                {totalLiabilities > totalAssets * 0.5 && (
                             <motion.div
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
