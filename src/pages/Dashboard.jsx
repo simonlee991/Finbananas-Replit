@@ -28,6 +28,7 @@ export default function Dashboard() {
         expenseByCategory: {}
     });
     const [isConverting, setIsConverting] = useState(false);
+    const [showFallbackWarning, setShowFallbackWarning] = useState(false);
 
     const { data: transactions = [], isLoading: loadingTx } = useQuery({
         queryKey: ['transactions'],
