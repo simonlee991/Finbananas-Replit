@@ -39,7 +39,7 @@ export default function UserExportButton() {
             <Button
                 onClick={handleExport}
                 disabled={isExporting}
-                className="bg-slate-900 hover:bg-slate-800 gap-2"
+                className="hidden md:inline-flex bg-slate-900 hover:bg-slate-800 gap-2"
             >
                 {isExporting ? (
                     <><Loader2 className="h-4 w-4 animate-spin" />Exporting...</>

@@ -84,7 +84,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                     variant="outline"
                     size="sm"
                     onClick={handleDownload}
-                    className="gap-2"
+                    className="hidden md:inline-flex gap-2"
                 >
                     <Download className="h-4 w-4" />
                     Download
