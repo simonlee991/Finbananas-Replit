@@ -7,6 +7,9 @@ const CACHE_KEY = 'fx_rates_cache';
 // In-memory cache (for same-session calls)
 let memoryCache = null;
 
+// Flag to indicate if fallback rates are being used
+export let usingFallbackRates = false;
+
 function loadCache() {
     if (memoryCache) return memoryCache;
     try {
