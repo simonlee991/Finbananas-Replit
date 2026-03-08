@@ -79,10 +79,12 @@ Format:
         });
 
         const rates = { ...response, USD: 1 };
+        usingFallbackRates = false;
         saveCache(rates);
         return rates;
     } catch (error) {
         console.error("Failed to fetch exchange rates:", error);
+        usingFallbackRates = true;
         // Fallback to approximate rates (USD base)
         return {
             USD: 1,
