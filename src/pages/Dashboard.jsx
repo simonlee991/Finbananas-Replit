@@ -145,6 +145,7 @@ export default function Dashboard() {
                 console.error("Error converting currencies:", error);
             } finally {
                 setIsConverting(false);
+                setShowFallbackWarning(usingFallbackRates);
             }
         }
 
