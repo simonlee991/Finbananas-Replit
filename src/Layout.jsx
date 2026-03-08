@@ -181,7 +181,7 @@ export default function Layout({ children, currentPageName }) {
             </aside>
 
             {/* Mobile Top Bar */}
-            <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+            <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
                 <div className="flex items-center justify-between px-4 py-3">
                     {pageOrder.includes(currentPageName) ? (
                         // Root tab page — show logo
@@ -251,7 +251,8 @@ export default function Layout({ children, currentPageName }) {
             {/* Main Content */}
             <main
                 ref={scrollContainerRef}
-                className="md:pl-56 pt-14 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
+                className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
+                style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)' }}
             >
                 <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
                     <motion.div
