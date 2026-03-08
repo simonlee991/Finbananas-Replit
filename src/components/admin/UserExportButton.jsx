@@ -36,6 +36,9 @@ export default function UserExportButton() {
             <p className="text-sm text-slate-500 mb-4">
                 Includes: email, display name, date of birth, net worth, total income, total expenses, savings rate &amp; amount saved.
             </p>
+            <p className="md:hidden text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 mb-2">
+                📥 Download is only available on desktop browser.
+            </p>
             <Button
                 onClick={handleExport}
                 disabled={isExporting}
