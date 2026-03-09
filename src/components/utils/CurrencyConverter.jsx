@@ -1,39 +1,39 @@
-// Cache for exchange rates (valid for 1 hour)
-const CACHE_DURATION = 60 * 60 * 1000; // 1 hour
-const CACHE_KEY = 'fx_rates_cache';
+import { base44 } from "@/api/base44Client";
 
-// In-memory cache (for same-session calls)
+// Cache durations
+const DB_CACHE_DURATION = 3 * 60 * 60 * 1000; // 3 hours (shared across all users)
+const MEM_CACHE_DURATION = 10 * 60 * 1000;     // 10 minutes (in-session)
+
+// In-memory cache (fastest — avoids repeated DB reads within same session)
 let memoryCache = null;
 
 // Flag to indicate if fallback rates are being used
 export let usingFallbackRates = false;
 
-function loadCache() {
-    if (memoryCache) return memoryCache;
-    try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed.timestamp && (Date.now() - parsed.timestamp) < CACHE_DURATION) {
-                memoryCache = parsed;
-                return memoryCache;
-            }
-        }
-    } catch {}
-    return null;
-}
-
-function saveCache(rates) {
-    const entry = { rates, timestamp: Date.now() };
-    memoryCache = entry;
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(entry)); } catch {}
+function isExpired(isoTimestamp, duration) {
+    return !isoTimestamp || (Date.now() - new Date(isoTimestamp).getTime()) > duration;
 }
 
 // Get exchange rates in USD base (universal converter)
 export async function getExchangeRates() {
-    const cached = loadCache();
-    if (cached) return cached.rates;
+    // 1. Check in-memory cache first
+    if (memoryCache && !isExpired(memoryCache.fetched_at, MEM_CACHE_DURATION)) {
+        return memoryCache.rates;
+    }
 
+    // 2. Check shared DB cache
+    try {
+        const records = await base44.entities.ExchangeRateCache.list('-fetched_at', 1);
+        const record = records?.[0];
+        if (record && !isExpired(record.fetched_at, DB_CACHE_DURATION)) {
+            const rates = JSON.parse(record.rates_json);
+            memoryCache = { rates, fetched_at: record.fetched_at };
+            usingFallbackRates = false;
+            return rates;
+        }
+    } catch {}
+
+    // 3. Fetch fresh rates from API
     try {
         // Using open.er-api.com — free, no API key required
         const res = await fetch("https://open.er-api.com/v6/latest/USD");
@@ -42,8 +42,26 @@ export async function getExchangeRates() {
         if (data.result !== "success") throw new Error("API returned non-success result");
 
         const rates = { USD: 1, ...data.rates };
+        const fetched_at = new Date().toISOString();
+
+        // Save to shared DB (upsert: delete old, insert new)
+        try {
+            const existing = await base44.entities.ExchangeRateCache.list('-fetched_at', 1);
+            if (existing?.[0]) {
+                await base44.entities.ExchangeRateCache.update(existing[0].id, {
+                    rates_json: JSON.stringify(rates),
+                    fetched_at
+                });
+            } else {
+                await base44.entities.ExchangeRateCache.create({
+                    rates_json: JSON.stringify(rates),
+                    fetched_at
+                });
+            }
+        } catch {}
+
+        memoryCache = { rates, fetched_at };
         usingFallbackRates = false;
-        saveCache(rates);
         return rates;
     } catch (error) {
         console.error("Failed to fetch exchange rates:", error);
