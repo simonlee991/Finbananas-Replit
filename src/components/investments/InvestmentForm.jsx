@@ -127,12 +127,7 @@ export default function InvestmentForm({ onSubmit, onCancel, initialData, baseCu
                             value={formData.currency}
                             onValueChange={(value) => setFormData({ ...formData, currency: value })}
                             label="Currency"
-                            options={[
-                                { value: "SGD", label: "SGD" }, { value: "USD", label: "USD" },
-                                { value: "EUR", label: "EUR" }, { value: "GBP", label: "GBP" },
-                                { value: "JPY", label: "JPY" }, { value: "AUD", label: "AUD" },
-                                { value: "CAD", label: "CAD" }, { value: "MYR", label: "MYR" }
-                            ]}
+                            options={SUPPORTED_CURRENCIES.map(c => ({ value: c.code, label: c.code }))}
                         />
                     </div>
 
