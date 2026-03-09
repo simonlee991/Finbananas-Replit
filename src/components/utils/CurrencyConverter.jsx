@@ -1,5 +1,3 @@
-import { base44 } from "@/api/base44Client";
-
 // Cache for exchange rates (valid for 1 hour)
 const CACHE_DURATION = 60 * 60 * 1000; // 1 hour
 const CACHE_KEY = 'fx_rates_cache';
