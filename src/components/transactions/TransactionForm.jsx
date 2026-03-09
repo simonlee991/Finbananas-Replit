@@ -6,6 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { MobileSelect } from "@/components/ui/MobileSelect";
+import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 
 const incomeCategories = [
     { value: "salary", label: "Salary" },
