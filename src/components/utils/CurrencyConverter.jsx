@@ -35,48 +35,13 @@ export async function getExchangeRates() {
     if (cached) return cached.rates;
 
     try {
-        const prompt = `Provide current exchange rates with USD as base currency (1 USD = X currency). Return ONLY a JSON object with currency codes as keys and exchange rates as values. No explanations, just the JSON.
+        // Using open.er-api.com — free, no API key required
+        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        const data = await res.json();
 
-For example, if 1 USD = 1.35 SGD, then SGD: 1.35
+        if (data.result !== "success") throw new Error("API returned non-success result");
 
-Currencies needed: SGD, EUR, GBP, JPY, AUD, CAD, CHF, CNY, HKD, MYR, THB, IDR, PHP, VND, KRW, INR
-
-Format:
-{
-  "USD": 1,
-  "SGD": 1.35,
-  "EUR": 0.92,
-  ...
-}`;
-
-        const response = await base44.integrations.Core.InvokeLLM({
-            prompt,
-            add_context_from_internet: true,
-            response_json_schema: {
-                type: "object",
-                properties: {
-                    USD: { type: "number" },
-                    SGD: { type: "number" },
-                    EUR: { type: "number" },
-                    GBP: { type: "number" },
-                    JPY: { type: "number" },
-                    AUD: { type: "number" },
-                    CAD: { type: "number" },
-                    CHF: { type: "number" },
-                    CNY: { type: "number" },
-                    HKD: { type: "number" },
-                    MYR: { type: "number" },
-                    THB: { type: "number" },
-                    IDR: { type: "number" },
-                    PHP: { type: "number" },
-                    VND: { type: "number" },
-                    KRW: { type: "number" },
-                    INR: { type: "number" }
-                }
-            }
-        });
-
-        const rates = { ...response, USD: 1 };
+        const rates = { USD: 1, ...data.rates };
         usingFallbackRates = false;
         saveCache(rates);
         return rates;
