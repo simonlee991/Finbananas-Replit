@@ -113,7 +113,7 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
                             value={formData.currency}
                             onValueChange={(value) => setFormData({ ...formData, currency: value })}
                             label="Currency"
-                            options={SUPPORTED_CURRENCIES.map(c => ({ value: c.code, label: `${c.code} ${c.symbol}` }))}
+                            options={SUPPORTED_CURRENCIES.map(c => ({ value: c.code, label: c.code }))}
                         />
                     </div>
                 </div>
