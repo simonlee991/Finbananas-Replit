@@ -140,7 +140,7 @@ export default function Layout({ children, currentPageName }) {
                                         key={item.name}
                                         className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium opacity-50 cursor-not-allowed select-none"
                                     >
-                                        <item.icon className="h-5 w-5 text-slate-400" />
+                                        <item.icon className="h-6 w-6 text-slate-400" />
                                         <div className="flex flex-col">
                                             <span className="text-slate-500">{item.name}</span>
                                             <span className="text-[10px] text-amber-500 font-normal leading-tight">Under maintenance</span>
@@ -160,7 +160,7 @@ export default function Layout({ children, currentPageName }) {
                                 >
                                     <item.icon className={`h-5 w-5 ${
                                         isActive ? "text-emerald-600" : "text-slate-400 group-hover:text-slate-600"
-                                    }`} />
+                                    } + " h-6 w-6"}`} />
                                     {item.name}
                                 </Link>
                             );
@@ -226,7 +226,7 @@ export default function Layout({ children, currentPageName }) {
                                     className="flex-1 flex flex-col items-center justify-center gap-0.5 select-none opacity-40 cursor-not-allowed"
                                     style={{ minHeight: 56 }}
                                 >
-                                    <item.icon className="h-5 w-5 text-slate-400" />
+                                    <item.icon className="h-6 w-6 text-slate-400" />
                                     <span className="hidden sm:block text-[10px] font-medium text-amber-500">Maintenance</span>
                                 </div>
                             );
