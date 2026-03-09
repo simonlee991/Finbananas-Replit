@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { MobileSelect } from "@/components/ui/MobileSelect";
+import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 
 const assetTypes = [
     { value: "cash", label: "Cash" },
