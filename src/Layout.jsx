@@ -158,9 +158,9 @@ export default function Layout({ children, currentPageName }) {
                                             : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                                     }`}
                                 >
-                                    <item.icon className={`h-5 w-5 ${
+                                    <item.icon className={`h-6 w-6 ${
                                         isActive ? "text-emerald-600" : "text-slate-400 group-hover:text-slate-600"
-                                    } + " h-6 w-6"}`} />
+                                    }`} />
                                     {item.name}
                                 </Link>
                             );
@@ -240,7 +240,7 @@ export default function Layout({ children, currentPageName }) {
                                 }`}
                                 style={{ minHeight: 56 }}
                             >
-                                <item.icon className="h-5 w-5" />
+                                <item.icon className="h-6 w-6" />
                                 <span className="hidden sm:block text-[10px] font-medium">{item.name}</span>
                             </Link>
                         );
