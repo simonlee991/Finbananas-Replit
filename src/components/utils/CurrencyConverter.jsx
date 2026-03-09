@@ -64,7 +64,7 @@ export async function getExchangeRates() {
         usingFallbackRates = false;
         return rates;
     } catch (error) {
-        console.error("Failed to fetch exchange rates:", error);
+        console.error("Failed to fetch live exchange rates:", error);
         usingFallbackRates = true;
         // Fallback to approximate rates (USD base)
         return {
