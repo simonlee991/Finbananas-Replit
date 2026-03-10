@@ -8,6 +8,7 @@ import {
     Scale, 
     Sparkles,
     TrendingUp,
+    Calculator,
     Settings as SettingsIcon,
     ShieldCheck,
     LogOut,
@@ -22,6 +23,7 @@ const navigation = [
     { name: "Transactions", page: "Transactions", icon: ArrowLeftRight },
     { name: "Net Worth", page: "NetWorth", icon: Scale },
     { name: "Investments", page: "Investments", icon: TrendingUp },
+    { name: "Calculator", page: "Calculator", icon: Calculator },
     { name: "Advisor", page: "Advisor", icon: Sparkles },
     { name: "Settings", page: "Settings", icon: SettingsIcon },
     { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
@@ -32,12 +34,13 @@ const bottomTabs = [
     { name: "Transactions", page: "Transactions", icon: ArrowLeftRight },
     { name: "Net Worth", page: "NetWorth", icon: Scale },
     { name: "Investments", page: "Investments", icon: TrendingUp },
+    { name: "Calculator", page: "Calculator", icon: Calculator },
     { name: "Advisor", page: "Advisor", icon: Sparkles },
     { name: "Settings", page: "Settings", icon: SettingsIcon },
     { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
-const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Advisor", "Settings"];
+const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Calculator", "Advisor", "Settings"];
 
 // Store scroll positions per page
 const scrollPositions = {};
