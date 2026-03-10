@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Calculator as CalcIcon, Home, TrendingUp, CreditCard } from "lucide-react";
+import { Calculator as CalcIcon, Home, TrendingUp, CreditCard, DollarSign } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import MortgageCalculator from "@/components/calculator/MortgageCalculator";
+import MortgageRepaymentCalculator from "@/components/calculator/MortgageRepaymentCalculator";
 import CompoundInterestCalculator from "@/components/calculator/CompoundInterestCalculator";
 import DebtPayoffCalculator from "@/components/calculator/DebtPayoffCalculator";
 
@@ -11,6 +12,7 @@ export default function Calculator() {
 
     const calculators = [
         { id: "mortgage", name: "Mortgage Affordability", icon: Home },
+        { id: "repayment", name: "Mortgage Repayment", icon: DollarSign },
         { id: "compound", name: "Compound Interest", icon: TrendingUp },
         { id: "debt", name: "Debt Payoff", icon: CreditCard }
     ];
@@ -37,7 +39,7 @@ export default function Calculator() {
                     className="mb-6"
                 >
                     <Tabs value={activeCalc} onValueChange={setActiveCalc}>
-                        <TabsList className="bg-white border border-slate-200 p-1 grid grid-cols-3 w-full">
+                        <TabsList className="bg-white border border-slate-200 p-1 grid grid-cols-2 md:grid-cols-4 w-full">
                             {calculators.map(calc => {
                                 const Icon = calc.icon;
                                 return (
@@ -62,6 +64,7 @@ export default function Calculator() {
                     transition={{ delay: 0.2 }}
                 >
                     {activeCalc === "mortgage" && <MortgageCalculator />}
+                    {activeCalc === "repayment" && <MortgageRepaymentCalculator />}
                     {activeCalc === "compound" && <CompoundInterestCalculator />}
                     {activeCalc === "debt" && <DebtPayoffCalculator />}
                 </motion.div>
