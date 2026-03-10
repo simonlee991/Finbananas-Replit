@@ -74,7 +74,7 @@ export const PAGES = {
 }
 
 export const pagesConfig = {
-    mainPage: "TermsOfService",
+    mainPage: "PrivacyPolicy",
     Pages: PAGES,
     Layout: __Layout,
 };
