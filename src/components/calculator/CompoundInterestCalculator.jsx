@@ -123,7 +123,7 @@ export default function CompoundInterestCalculator() {
 
                         <div className="h-64 mt-6">
                             <ResponsiveContainer width="100%" height="100%">
-                                <LineChart data={result.chartData}>
+                                <LineChart data={result.chartData} margin={{ left: 10, right: 20, bottom: 10 }}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                                     <XAxis 
                                         dataKey="year" 
@@ -132,7 +132,16 @@ export default function CompoundInterestCalculator() {
                                     />
                                     <YAxis 
                                         tick={{ fill: '#64748b', fontSize: 12 }}
-                                        tickFormatter={(value) => formatCurrency(value, baseCurrency)}
+                                        width={50}
+                                        tickFormatter={(value) => {
+                                            const symbol = formatCurrency(0, baseCurrency).replace(/[\d.,]/g, '').trim();
+                                            if (value >= 1000000) {
+                                                return `${symbol}${Math.round(value / 1000000)}M`;
+                                            } else if (value >= 1000) {
+                                                return `${symbol}${Math.round(value / 1000)}k`;
+                                            }
+                                            return `${symbol}${Math.round(value)}`;
+                                        }}
                                     />
                                     <Tooltip 
                                         formatter={(value) => [formatCurrency(value, baseCurrency), "Balance"]}
