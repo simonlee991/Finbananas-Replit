@@ -23,10 +23,9 @@ export default function DonateButton() {
 
   return (
     <>
-            <Button className="hidden md:inline-flex
+            <Button
         onClick={() => setOpen(true)}
-        bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-semibold shadow-sm border border-yellow-300">
-
+        className="hidden md:inline-flex bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-semibold shadow-sm border border-yellow-300">
                 🍌 Buy Us Bananas
             </Button>
 
