@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 
 export default function MortgageRepaymentCalculator() {
     const { baseCurrency } = useBaseCurrency();
@@ -19,6 +20,7 @@ export default function MortgageRepaymentCalculator() {
         const P = parseFloat(inputs.loanAmount) || 0;
         const r = parseFloat(inputs.interestRate) / 100 / 12;
         const n = parseFloat(inputs.loanTerm) * 12;
+        const years = parseFloat(inputs.loanTerm);
 
         // Monthly payment formula: M = P[r(1+r)^n]/[(1+r)^n-1]
         const monthlyPayment = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
@@ -26,11 +28,36 @@ export default function MortgageRepaymentCalculator() {
         const totalPayment = monthlyPayment * n;
         const totalInterest = totalPayment - P;
 
+        // Calculate yearly breakdown
+        const chartData = [];
+        let balance = P;
+        
+        for (let year = 1; year <= years; year++) {
+            let yearlyPrincipal = 0;
+            let yearlyInterest = 0;
+            
+            for (let month = 1; month <= 12 && balance > 0; month++) {
+                const interestPayment = balance * r;
+                const principalPayment = monthlyPayment - interestPayment;
+                
+                yearlyInterest += interestPayment;
+                yearlyPrincipal += principalPayment;
+                balance -= principalPayment;
+            }
+            
+            chartData.push({
+                year: `Year ${year}`,
+                principal: Math.round(yearlyPrincipal),
+                interest: Math.round(yearlyInterest)
+            });
+        }
+
         setResult({
             monthlyPayment: Math.round(monthlyPayment),
             totalPayment: Math.round(totalPayment),
             totalInterest: Math.round(totalInterest),
-            principalAmount: P
+            principalAmount: P,
+            chartData
         });
     };
 
@@ -101,6 +128,29 @@ export default function MortgageRepaymentCalculator() {
                                 </p>
                             </div>
                         </div>
+                        <div className="h-80 mt-6">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <BarChart data={result.chartData}>
+                                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                                    <XAxis 
+                                        dataKey="year" 
+                                        tick={{ fill: '#64748b', fontSize: 12 }}
+                                    />
+                                    <YAxis 
+                                        tick={{ fill: '#64748b', fontSize: 12 }}
+                                        tickFormatter={(value) => formatCurrency(value, baseCurrency)}
+                                    />
+                                    <Tooltip 
+                                        formatter={(value) => formatCurrency(value, baseCurrency)}
+                                        contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+                                    />
+                                    <Legend />
+                                    <Bar dataKey="principal" fill="#10b981" name="Principal" />
+                                    <Bar dataKey="interest" fill="#f59e0b" name="Interest" />
+                                </BarChart>
+                            </ResponsiveContainer>
+                        </div>
+
                         <p className="text-xs text-slate-500 mt-4">
                             *This calculation assumes a fixed interest rate and does not include property taxes, insurance, or other fees.
                         </p>
