@@ -150,6 +150,9 @@ export default function Layout({ children, currentPageName }) {
                             const isActive = currentPageName === item.page;
                             const allowed = isPageAllowed(item.page, item.requiresAuth);
                             if (!allowed) {
+                                const message = !user && item.requiresAuth 
+                                    ? "Login required" 
+                                    : "Under maintenance";
                                 return (
                                     <div
                                         key={item.name}
@@ -159,7 +162,7 @@ export default function Layout({ children, currentPageName }) {
                                         <div className="flex flex-col">
                                             <span className="text-slate-500">{item.name}</span>
                                             <span className="text-[10px] text-amber-500 font-normal leading-tight">
-                                                {item.maintenanceMessage || !user ? "Under maintenance" : "Under maintenance"}
+                                                {message}
                                             </span>
                                         </div>
                                     </div>
@@ -274,6 +277,7 @@ export default function Layout({ children, currentPageName }) {
                         const isActive = currentPageName === item.page;
                         const allowed = isPageAllowed(item.page, item.requiresAuth);
                         if (!allowed) {
+                            const message = !user && item.requiresAuth ? "Login" : "Maint.";
                             return (
                                 <div
                                     key={item.name}
@@ -282,7 +286,7 @@ export default function Layout({ children, currentPageName }) {
                                 >
                                     <item.icon className="h-6 w-6 text-slate-400" />
                                     <span className="hidden sm:block text-[10px] font-medium text-amber-500">
-                                        Maint.
+                                        {message}
                                     </span>
                                 </div>
                             );
