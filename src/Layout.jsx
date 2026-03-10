@@ -170,7 +170,21 @@ export default function Layout({ children, currentPageName }) {
                         })}
                     </nav>
 
-                    <div className="px-4 mt-auto">
+                    <div className="px-4 mt-auto space-y-2">
+                        <div className="flex flex-col gap-1 px-2 mb-3">
+                            <Link
+                                to={createPageUrl("PrivacyPolicy")}
+                                className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
+                            >
+                                Privacy Policy
+                            </Link>
+                            <Link
+                                to={createPageUrl("TermsOfService")}
+                                className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
+                            >
+                                Terms of Service
+                            </Link>
+                        </div>
                         <Button
                             variant="ghost"
                             onClick={() => base44.auth.logout()}

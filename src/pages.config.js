@@ -55,6 +55,8 @@ import Investments from './pages/Investments';
 import NetWorth from './pages/NetWorth';
 import Settings from './pages/Settings';
 import Transactions from './pages/Transactions';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
 import __Layout from './Layout.jsx';
 
 
@@ -67,6 +69,8 @@ export const PAGES = {
     "NetWorth": NetWorth,
     "Settings": Settings,
     "Transactions": Transactions,
+    "PrivacyPolicy": PrivacyPolicy,
+    "TermsOfService": TermsOfService,
 }
 
 export const pagesConfig = {
