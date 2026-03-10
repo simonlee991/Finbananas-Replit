@@ -102,14 +102,17 @@ export default function Layout({ children, currentPageName }) {
     }, [currentPageName]);
 
     const isPageAllowed = (pageName, requiresAuth) => {
-        // Unregistered users: disable pages that require auth
+        // Check page access control first
+        const record = accessRecords.find(r => r.page_name === pageName);
+        const isPublicPage = record?.is_public ?? false;
+        
+        // Unregistered users: can only access public pages that don't require auth
         if (!user) {
-            return !requiresAuth;
+            return isPublicPage && !requiresAuth;
         }
         // Registered users: admin can access all, others use page access control
         if (isAdmin) return true;
-        const record = accessRecords.find(r => r.page_name === pageName);
-        return record?.is_public ?? false;
+        return isPublicPage;
     };
 
     // Redirect if current page is not allowed
