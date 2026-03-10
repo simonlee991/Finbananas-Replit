@@ -130,11 +130,11 @@ export default function MortgageRepaymentCalculator() {
                         </div>
                         <div className="h-80 mt-6">
                             <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={result.chartData} margin={{ bottom: 20 }}>
+                                <BarChart data={result.chartData} margin={{ top: 5, right: 20, bottom: 40, left: 60 }}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                                     <XAxis 
                                         dataKey="year"
-                                        label={{ value: 'Year', position: 'insideBottom', offset: -10, fill: '#64748b' }}
+                                        label={{ value: 'Year', position: 'insideBottom', offset: -15, fill: '#64748b' }}
                                         tick={{ fill: '#64748b', fontSize: 12 }}
                                     />
                                     <YAxis 
@@ -148,7 +148,7 @@ export default function MortgageRepaymentCalculator() {
                                         formatter={(value) => formatCurrency(value, baseCurrency)}
                                         contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                                     />
-                                    <Legend />
+                                    <Legend wrapperStyle={{ paddingTop: '20px' }} />
                                     <Bar dataKey="principal" fill="#10b981" name="Principal" />
                                     <Bar dataKey="interest" fill="#f59e0b" name="Interest" />
                                 </BarChart>
