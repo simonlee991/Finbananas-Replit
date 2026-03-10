@@ -23,7 +23,7 @@ export default function DonateButton() {
 
   return (
     <>
-            <Button
+            <Button className="hidden md:inline-flex
         onClick={() => setOpen(true)}
         className="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-semibold shadow-sm border border-yellow-300">
 
