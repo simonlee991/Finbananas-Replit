@@ -23,7 +23,7 @@ const navigation = [
     { name: "Transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
     { name: "Net Worth", page: "NetWorth", icon: Scale, requiresAuth: true },
     { name: "Investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
-    { name: "Calculator", page: "Calculator", icon: Calculator },
+    { name: "Calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
     { name: "Advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
     { name: "Settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
     { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
@@ -34,7 +34,7 @@ const bottomTabs = [
     { name: "Transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
     { name: "Net Worth", page: "NetWorth", icon: Scale, requiresAuth: true },
     { name: "Investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
-    { name: "Calculator", page: "Calculator", icon: Calculator },
+    { name: "Calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
     { name: "Advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
     { name: "Settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
     { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
@@ -159,7 +159,7 @@ export default function Layout({ children, currentPageName }) {
                                         <div className="flex flex-col">
                                             <span className="text-slate-500">{item.name}</span>
                                             <span className="text-[10px] text-amber-500 font-normal leading-tight">
-                                                {!user ? "Login required" : "Under maintenance"}
+                                                {item.maintenanceMessage || !user ? "Under maintenance" : "Under maintenance"}
                                             </span>
                                         </div>
                                     </div>
@@ -282,7 +282,7 @@ export default function Layout({ children, currentPageName }) {
                                 >
                                     <item.icon className="h-6 w-6 text-slate-400" />
                                     <span className="hidden sm:block text-[10px] font-medium text-amber-500">
-                                        {!user ? "Login" : "Maint."}
+                                        Maint.
                                     </span>
                                 </div>
                             );
