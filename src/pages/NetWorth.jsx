@@ -354,7 +354,10 @@ export default function NetWorth() {
                 {/* Net Worth Projection */}
                 {projectionData.length > 0 && netWorth !== 0 && (
                     <div className="mt-8">
-                        <NetWorthChart data={projectionData} />
+                        <NetWorthChart 
+                            data={projectionData} 
+                            currencySymbol={formatCurrency(0, baseCurrency).replace(/[\d,.\s]/g, '')} 
+                        />
                     </div>
                 )}
             </div>

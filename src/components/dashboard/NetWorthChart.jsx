@@ -5,7 +5,7 @@ import { TrendingUp, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import html2canvas from "html2canvas";
 
-const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
+const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", currencySymbol = "$" }) => {
     const chartRef = useRef(null);
 
     const copyrightRef = useRef(null);
@@ -26,9 +26,9 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection" }) => {
         link.click();
     };
     const formatCurrency = (value) => {
-        if (value >= 1000000) return `$${(value / 1000000).toFixed(1)}M`;
-        if (value >= 1000) return `$${(value / 1000).toFixed(0)}K`;
-        return `$${value}`;
+        if (value >= 1000000) return `${currencySymbol}${(value / 1000000).toFixed(1)}M`;
+        if (value >= 1000) return `${currencySymbol}${(value / 1000).toFixed(0)}K`;
+        return `${currencySymbol}${value}`;
     };
 
     return (
