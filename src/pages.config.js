@@ -53,10 +53,10 @@ import Calculator from './pages/Calculator';
 import Dashboard from './pages/Dashboard';
 import Investments from './pages/Investments';
 import NetWorth from './pages/NetWorth';
-import Settings from './pages/Settings';
-import Transactions from './pages/Transactions';
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import Settings from './pages/Settings';
 import TermsOfService from './pages/TermsOfService';
+import Transactions from './pages/Transactions';
 import __Layout from './Layout.jsx';
 
 
@@ -67,10 +67,10 @@ export const PAGES = {
     "Dashboard": Dashboard,
     "Investments": Investments,
     "NetWorth": NetWorth,
-    "Settings": Settings,
-    "Transactions": Transactions,
     "PrivacyPolicy": PrivacyPolicy,
+    "Settings": Settings,
     "TermsOfService": TermsOfService,
+    "Transactions": Transactions,
 }
 
 export const pagesConfig = {

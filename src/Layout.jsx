@@ -19,24 +19,24 @@ import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 
 const navigation = [
-    { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard },
-    { name: "Transactions", page: "Transactions", icon: ArrowLeftRight },
-    { name: "Net Worth", page: "NetWorth", icon: Scale },
-    { name: "Investments", page: "Investments", icon: TrendingUp },
+    { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
+    { name: "Transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
+    { name: "Net Worth", page: "NetWorth", icon: Scale, requiresAuth: true },
+    { name: "Investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
     { name: "Calculator", page: "Calculator", icon: Calculator },
-    { name: "Advisor", page: "Advisor", icon: Sparkles },
-    { name: "Settings", page: "Settings", icon: SettingsIcon },
+    { name: "Advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
+    { name: "Settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
     { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
 const bottomTabs = [
-    { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard },
-    { name: "Transactions", page: "Transactions", icon: ArrowLeftRight },
-    { name: "Net Worth", page: "NetWorth", icon: Scale },
-    { name: "Investments", page: "Investments", icon: TrendingUp },
+    { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
+    { name: "Transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
+    { name: "Net Worth", page: "NetWorth", icon: Scale, requiresAuth: true },
+    { name: "Investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
     { name: "Calculator", page: "Calculator", icon: Calculator },
-    { name: "Advisor", page: "Advisor", icon: Sparkles },
-    { name: "Settings", page: "Settings", icon: SettingsIcon },
+    { name: "Advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
+    { name: "Settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
     { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
@@ -101,7 +101,12 @@ export default function Layout({ children, currentPageName }) {
         };
     }, [currentPageName]);
 
-    const isPageAllowed = (pageName) => {
+    const isPageAllowed = (pageName, requiresAuth) => {
+        // Unregistered users: disable pages that require auth
+        if (!user) {
+            return !requiresAuth;
+        }
+        // Registered users: admin can access all, others use page access control
         if (isAdmin) return true;
         const record = accessRecords.find(r => r.page_name === pageName);
         return record?.is_public ?? false;
@@ -109,12 +114,16 @@ export default function Layout({ children, currentPageName }) {
 
     // Redirect if current page is not allowed
     useEffect(() => {
-        if (!user || isAdmin) return;
-        if (accessRecords.length === 0) return;
-        if (!isPageAllowed(currentPageName)) {
+        if (isAdmin) return;
+        if (!user && accessRecords.length === 0) return;
+        
+        const currentNav = navigation.find(n => n.page === currentPageName);
+        const requiresAuth = currentNav?.requiresAuth ?? false;
+        
+        if (!isPageAllowed(currentPageName, requiresAuth)) {
             // Find first allowed page
-            const firstAllowed = pageOrder.find(p => isPageAllowed(p));
-            if (firstAllowed) navigate(createPageUrl(firstAllowed));
+            const firstAllowed = navigation.find(n => isPageAllowed(n.page, n.requiresAuth));
+            if (firstAllowed) navigate(createPageUrl(firstAllowed.page));
         }
     }, [user, accessRecords, currentPageName, isAdmin]);
 
@@ -136,7 +145,7 @@ export default function Layout({ children, currentPageName }) {
                     <nav className="flex-1 px-4 space-y-1">
                         {visibleNavItems.filter(item => !item.adminOnly || isAdmin).map((item) => {
                             const isActive = currentPageName === item.page;
-                            const allowed = isPageAllowed(item.page);
+                            const allowed = isPageAllowed(item.page, item.requiresAuth);
                             if (!allowed) {
                                 return (
                                     <div
@@ -146,7 +155,9 @@ export default function Layout({ children, currentPageName }) {
                                         <item.icon className="h-6 w-6 text-slate-400" />
                                         <div className="flex flex-col">
                                             <span className="text-slate-500">{item.name}</span>
-                                            <span className="text-[10px] text-amber-500 font-normal leading-tight">Under maintenance</span>
+                                            <span className="text-[10px] text-amber-500 font-normal leading-tight">
+                                                {!user ? "Login required" : "Under maintenance"}
+                                            </span>
                                         </div>
                                     </div>
                                 );
@@ -185,14 +196,25 @@ export default function Layout({ children, currentPageName }) {
                                 Terms of Service
                             </Link>
                         </div>
-                        <Button
-                            variant="ghost"
-                            onClick={() => base44.auth.logout()}
-                            className="w-full justify-start text-slate-500 hover:text-slate-900"
-                        >
-                            <LogOut className="h-4 w-4 mr-3" />
-                            Sign Out
-                        </Button>
+                        {user ? (
+                            <Button
+                                variant="ghost"
+                                onClick={() => base44.auth.logout()}
+                                className="w-full justify-start text-slate-500 hover:text-slate-900"
+                            >
+                                <LogOut className="h-4 w-4 mr-3" />
+                                Sign Out
+                            </Button>
+                        ) : (
+                            <Button
+                                variant="ghost"
+                                onClick={() => base44.auth.redirectToLogin()}
+                                className="w-full justify-start text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
+                            >
+                                <LogOut className="h-4 w-4 mr-3" />
+                                Sign In
+                            </Button>
+                        )}
                     </div>
                 </div>
             </aside>
@@ -218,15 +240,27 @@ export default function Layout({ children, currentPageName }) {
                             <span className="font-medium">Back</span>
                         </Button>
                     )}
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => base44.auth.logout()}
-                        className="text-slate-500 hover:text-slate-900 dark:hover:text-white"
-                        title="Sign Out"
-                    >
-                        <LogOut className="h-5 w-5" />
-                    </Button>
+                    {user ? (
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => base44.auth.logout()}
+                            className="text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                            title="Sign Out"
+                        >
+                            <LogOut className="h-5 w-5" />
+                        </Button>
+                    ) : (
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => base44.auth.redirectToLogin()}
+                            className="text-emerald-600 hover:text-emerald-700"
+                            title="Sign In"
+                        >
+                            Sign In
+                        </Button>
+                    )}
                 </div>
             </div>
 
@@ -235,7 +269,7 @@ export default function Layout({ children, currentPageName }) {
                 <div className="flex">
                     {visibleBottomTabs.filter(item => !item.adminOnly || isAdmin).map((item) => {
                         const isActive = currentPageName === item.page;
-                        const allowed = isPageAllowed(item.page);
+                        const allowed = isPageAllowed(item.page, item.requiresAuth);
                         if (!allowed) {
                             return (
                                 <div
@@ -244,7 +278,9 @@ export default function Layout({ children, currentPageName }) {
                                     style={{ minHeight: 56 }}
                                 >
                                     <item.icon className="h-6 w-6 text-slate-400" />
-                                    <span className="hidden sm:block text-[10px] font-medium text-amber-500">Maintenance</span>
+                                    <span className="hidden sm:block text-[10px] font-medium text-amber-500">
+                                        {!user ? "Login" : "Maint."}
+                                    </span>
                                 </div>
                             );
                         }
