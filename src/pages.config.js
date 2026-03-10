@@ -49,24 +49,24 @@
  */
 import AdminConfig from './pages/AdminConfig';
 import Advisor from './pages/Advisor';
+import Calculator from './pages/Calculator';
 import Dashboard from './pages/Dashboard';
 import Investments from './pages/Investments';
 import NetWorth from './pages/NetWorth';
 import Settings from './pages/Settings';
 import Transactions from './pages/Transactions';
-import Calculator from './pages/Calculator';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "AdminConfig": AdminConfig,
     "Advisor": Advisor,
+    "Calculator": Calculator,
     "Dashboard": Dashboard,
     "Investments": Investments,
     "NetWorth": NetWorth,
     "Settings": Settings,
     "Transactions": Transactions,
-    "Calculator": Calculator,
 }
 
 export const pagesConfig = {
