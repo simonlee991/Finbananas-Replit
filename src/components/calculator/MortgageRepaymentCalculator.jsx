@@ -46,7 +46,7 @@ export default function MortgageRepaymentCalculator() {
             }
             
             chartData.push({
-                year: `Year ${year}`,
+                year: year,
                 principal: Math.round(yearlyPrincipal),
                 interest: Math.round(yearlyInterest)
             });
@@ -130,15 +130,19 @@ export default function MortgageRepaymentCalculator() {
                         </div>
                         <div className="h-80 mt-6">
                             <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={result.chartData}>
+                                <BarChart data={result.chartData} margin={{ bottom: 20 }}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                                     <XAxis 
-                                        dataKey="year" 
+                                        dataKey="year"
+                                        label={{ value: 'Year', position: 'insideBottom', offset: -10, fill: '#64748b' }}
                                         tick={{ fill: '#64748b', fontSize: 12 }}
                                     />
                                     <YAxis 
                                         tick={{ fill: '#64748b', fontSize: 12 }}
-                                        tickFormatter={(value) => formatCurrency(value, baseCurrency)}
+                                        tickFormatter={(value) => {
+                                            const formatted = formatCurrency(Math.round(value), baseCurrency);
+                                            return formatted.replace(/\.\d+/, '');
+                                        }}
                                     />
                                     <Tooltip 
                                         formatter={(value) => formatCurrency(value, baseCurrency)}
