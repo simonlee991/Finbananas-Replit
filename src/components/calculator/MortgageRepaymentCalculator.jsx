@@ -134,7 +134,7 @@ export default function MortgageRepaymentCalculator() {
                                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                                     <XAxis 
                                         dataKey="year"
-                                        label={{ value: 'Year', position: 'insideBottom', offset: -15, fill: '#64748b' }}
+                                        label={{ value: 'Years', position: 'insideBottom', offset: -15, fill: '#64748b' }}
                                         tick={{ fill: '#64748b', fontSize: 12 }}
                                     />
                                     <YAxis 
