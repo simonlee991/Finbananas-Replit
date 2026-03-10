@@ -130,7 +130,7 @@ export default function MortgageRepaymentCalculator() {
                         </div>
                         <div className="h-80 mt-6">
                             <ResponsiveContainer width="100%" height="100%">
-                                <BarChart data={result.chartData} margin={{ top: 5, right: 20, bottom: 40, left: 60 }}>
+                                <BarChart data={result.chartData} margin={{ top: 5, right: 20, bottom: 40, left: 10 }}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                                     <XAxis 
                                         dataKey="year"
@@ -139,9 +139,15 @@ export default function MortgageRepaymentCalculator() {
                                     />
                                     <YAxis 
                                         tick={{ fill: '#64748b', fontSize: 12 }}
+                                        width={50}
                                         tickFormatter={(value) => {
-                                            const formatted = formatCurrency(Math.round(value), baseCurrency);
-                                            return formatted.replace(/\.\d+/, '');
+                                            const symbol = formatCurrency(0, baseCurrency).replace(/[\d.,]/g, '').trim();
+                                            if (value >= 1000000) {
+                                                return `${symbol}${(value / 1000000).toFixed(1)}M`;
+                                            } else if (value >= 1000) {
+                                                return `${symbol}${(value / 1000).toFixed(0)}k`;
+                                            }
+                                            return `${symbol}${value}`;
                                         }}
                                     />
                                     <Tooltip 
