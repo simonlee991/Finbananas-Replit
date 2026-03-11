@@ -53,6 +53,7 @@ export default function Layout({ children, currentPageName }) {
     const scrollContainerRef = useRef(null);
     const prevPageRef = useRef(currentPageName);
     const directionRef = useRef(1); // 1 = forward (right-to-left), -1 = back (left-to-right)
+    const prevUserRef = useRef(null);
 
     const { data: user } = useQuery({
         queryKey: ['currentUser'],
@@ -66,6 +67,18 @@ export default function Layout({ children, currentPageName }) {
     });
 
     const isAdmin = user?.role === 'admin';
+
+    // Redirect to Dashboard when user logs in
+    useEffect(() => {
+        const wasLoggedOut = !prevUserRef.current;
+        const isNowLoggedIn = !!user;
+        
+        if (wasLoggedOut && isNowLoggedIn && currentPageName === "Calculator") {
+            navigate(createPageUrl("Dashboard"));
+        }
+        
+        prevUserRef.current = user;
+    }, [user, currentPageName, navigate]);
 
     // Determine slide direction based on page order
     useEffect(() => {
