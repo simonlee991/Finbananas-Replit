@@ -14,9 +14,9 @@ export default function Calculator() {
     const calculators = [
         { id: "mortgage", name: "Mortgage Affordability", icon: Home },
         { id: "repayment", name: "Mortgage Repayment", icon: DollarSign },
-        { id: "compound", name: "Compound Interest", icon: TrendingUp },
+        { id: "carloan", name: "Car Loan", icon: Car },
         { id: "debt", name: "Debt Payoff", icon: CreditCard },
-        { id: "carloan", name: "Car Loan", icon: Car }
+        { id: "compound", name: "Compound Interest", icon: TrendingUp }
     ];
 
     return (
