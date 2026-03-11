@@ -339,7 +339,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Main Content */}
             <main
                 ref={scrollContainerRef}
-                className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
+                className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto relative"
                 style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)' }}
             >
                 <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
@@ -350,7 +350,7 @@ export default function Layout({ children, currentPageName }) {
                         animate={{ x: 0, opacity: 1 }}
                         exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1 } : { opacity: 0 }}
                         transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                        style={{ willChange: 'transform' }}
+                        style={{ willChange: 'transform', position: 'relative', zIndex: 1 }}
                     >
                         {children}
                     </motion.div>
