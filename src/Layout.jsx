@@ -338,6 +338,9 @@ export default function Layout({ children, currentPageName }) {
                         {children}
                     </motion.div>
                 </AnimatePresence>
+                <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+                    © {new Date().getFullYear()} FinBananas.com. All rights reserved.
+                </footer>
             </main>
         </div>
     );
