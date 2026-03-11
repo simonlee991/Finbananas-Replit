@@ -156,9 +156,9 @@ export default function Layout({ children, currentPageName }) {
     const visibleBottomTabs = bottomTabs;
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
             {/* Desktop Sidebar */}
-            <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-56 md:flex-col z-50">
+            <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-56 md:flex-col">
                 <div className="flex flex-col flex-grow bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 pt-6 pb-4">
                     <div className="flex items-center flex-shrink-0 px-6 mb-8">
                         <div className="flex items-center gap-3">
@@ -242,7 +242,7 @@ export default function Layout({ children, currentPageName }) {
                         ) : (
                             <Button
                                 variant="ghost"
-                                onClick={() => base44.auth.redirectToLogin(window.location.href)}
+                                onClick={() => base44.auth.redirectToLogin()}
                                 className="w-full justify-start text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                             >
                                 <LogOut className="h-4 w-4 mr-3" />
@@ -254,7 +254,7 @@ export default function Layout({ children, currentPageName }) {
             </aside>
 
             {/* Mobile Top Bar */}
-            <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+            <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
                 <div className="flex items-center justify-between px-4 py-3">
                     {pageOrder.includes(currentPageName) ? (
                         // Root tab page — show logo
@@ -288,7 +288,7 @@ export default function Layout({ children, currentPageName }) {
                         <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => base44.auth.redirectToLogin(window.location.href)}
+                            onClick={() => base44.auth.redirectToLogin()}
                             className="text-emerald-600 hover:text-emerald-700"
                             title="Sign In"
                         >
@@ -299,7 +299,7 @@ export default function Layout({ children, currentPageName }) {
             </div>
 
             {/* Mobile Bottom Tab Bar */}
-            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar">
+            <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar">
                 <div className="flex">
                     {visibleBottomTabs.filter(item => !item.adminOnly || isAdmin).map((item) => {
                         const isActive = currentPageName === item.page;
@@ -339,29 +339,22 @@ export default function Layout({ children, currentPageName }) {
             {/* Main Content */}
             <main
                 ref={scrollContainerRef}
-                className="fixed inset-0 overflow-y-auto"
-                style={{
-                    top: 'calc(env(safe-area-inset-top) + 56px)',
-                    bottom: 'calc(env(safe-area-inset-bottom) + 64px)',
-                    paddingLeft: 'max(env(safe-area-inset-left), 0px)',
-                    paddingRight: 'max(env(safe-area-inset-right), 0px)',
-                }}
+                className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
+                style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)' }}
             >
-                <div className="md:pl-56">
-                    <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
-                        <motion.div
-                            key={currentPageName}
-                            custom={directionRef.current}
-                            initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
-                            animate={{ x: 0, opacity: 1, pointerEvents: 'auto' }}
-                            exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1, pointerEvents: 'none' } : { opacity: 0, pointerEvents: 'none' }}
-                            transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                            style={{ willChange: 'transform', position: 'relative', zIndex: 1 }}
-                        >
-                            {children}
-                        </motion.div>
-                    </AnimatePresence>
-                </div>
+                <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
+                    <motion.div
+                        key={currentPageName}
+                        custom={directionRef.current}
+                        initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1 } : { opacity: 0 }}
+                        transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                        style={{ willChange: 'transform' }}
+                    >
+                        {children}
+                    </motion.div>
+                </AnimatePresence>
                 <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
                     © {new Date().getFullYear()} FinBananas.com. All rights reserved.
                 </footer>

@@ -19,42 +19,25 @@ Deno.serve(async (req) => {
             base44.asServiceRole.entities.Liability.list(),
         ]);
 
-        // Build lookup maps for O(1) access
-        const transactionsByUser = new Map();
-        const assetsByUser = new Map();
-        const liabilitiesByUser = new Map();
-
-        allTransactions.forEach(t => {
-            if (!transactionsByUser.has(t.created_by)) transactionsByUser.set(t.created_by, []);
-            transactionsByUser.get(t.created_by).push(t);
-        });
-
-        allAssets.forEach(a => {
-            if (!assetsByUser.has(a.created_by)) assetsByUser.set(a.created_by, []);
-            assetsByUser.get(a.created_by).push(a);
-        });
-
-        allLiabilities.forEach(l => {
-            if (!liabilitiesByUser.has(l.created_by)) liabilitiesByUser.set(l.created_by, []);
-            liabilitiesByUser.get(l.created_by).push(l);
-        });
-
         const rows = users.map(u => {
             const email = u.email;
-            const userTransactions = transactionsByUser.get(email) || [];
-            const userAssets = assetsByUser.get(email) || [];
-            const userLiabilities = liabilitiesByUser.get(email) || [];
 
-            let totalIncome = 0;
-            let totalExpenses = 0;
-            userTransactions.forEach(t => {
-                if (t.type === 'income') totalIncome += (t.amount || 0);
-                else if (t.type === 'expense') totalExpenses += (t.amount || 0);
-            });
+            const userTransactions = allTransactions.filter(t => t.created_by === email);
+            const userAssets = allAssets.filter(a => a.created_by === email);
+            const userLiabilities = allLiabilities.filter(l => l.created_by === email);
+
+            const totalIncome = userTransactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + (t.amount || 0), 0);
+
+            const totalExpenses = userTransactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + (t.amount || 0), 0);
 
             const totalAssets = userAssets.reduce((sum, a) => sum + (a.value || 0), 0);
             const totalLiabilities = userLiabilities.reduce((sum, l) => sum + (l.balance || 0), 0);
             const netWorth = totalAssets - totalLiabilities;
+
             const amountSaved = totalIncome - totalExpenses;
             const savingsRate = totalIncome > 0 ? ((amountSaved / totalIncome) * 100).toFixed(2) : '0.00';
 
