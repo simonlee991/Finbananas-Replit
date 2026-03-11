@@ -124,9 +124,14 @@ export default function Layout({ children, currentPageName }) {
         const requiresAuth = currentNav?.requiresAuth ?? false;
         
         if (!isPageAllowed(currentPageName, requiresAuth)) {
-            // Find first allowed page
-            const firstAllowed = navigation.find(n => isPageAllowed(n.page, n.requiresAuth));
-            if (firstAllowed) navigate(createPageUrl(firstAllowed.page));
+            // Unregistered users: redirect to Calculator
+            if (!user) {
+                navigate(createPageUrl("Calculator"));
+            } else {
+                // Registered users: find first allowed page
+                const firstAllowed = navigation.find(n => isPageAllowed(n.page, n.requiresAuth));
+                if (firstAllowed) navigate(createPageUrl(firstAllowed.page));
+            }
         }
     }, [user, accessRecords, currentPageName, isAdmin]);
 
