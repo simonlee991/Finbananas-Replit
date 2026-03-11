@@ -347,8 +347,8 @@ export default function Layout({ children, currentPageName }) {
                         key={currentPageName}
                         custom={directionRef.current}
                         initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1 } : { opacity: 0 }}
+                        animate={{ x: 0, opacity: 1, pointerEvents: 'auto' }}
+                        exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1, pointerEvents: 'none' } : { opacity: 0, pointerEvents: 'none' }}
                         transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
                         style={{ willChange: 'transform', position: 'relative', zIndex: 1 }}
                     >
