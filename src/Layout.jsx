@@ -156,7 +156,7 @@ export default function Layout({ children, currentPageName }) {
     const visibleBottomTabs = bottomTabs;
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden">
             {/* Desktop Sidebar */}
             <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-56 md:flex-col">
                 <div className="flex flex-col flex-grow bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 pt-6 pb-4">
@@ -339,8 +339,12 @@ export default function Layout({ children, currentPageName }) {
             {/* Main Content */}
             <main
                 ref={scrollContainerRef}
-                className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto relative"
-                style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)' }}
+                className="md:pl-56 md:pt-0 md:pb-0 overflow-y-auto relative"
+                style={{
+                    paddingTop: 'calc(env(safe-area-inset-top) + 56px)',
+                    paddingBottom: 'calc(env(safe-area-inset-bottom) + 64px)',
+                    height: '100dvh',
+                }}
             >
                 <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
                     <motion.div
