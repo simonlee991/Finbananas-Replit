@@ -9,13 +9,13 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 export default function FIRECalculator() {
     const { baseCurrency } = useBaseCurrency();
     const [currentSavings, setCurrentSavings] = useState(100000);
-    const [annualExpenses, setAnnualExpenses] = useState(40000);
+    const [fireTarget, setFireTarget] = useState(1000000);
     const [annualSavings, setAnnualSavings] = useState(30000);
     const [expectedReturn, setExpectedReturn] = useState(7);
     const [withdrawalRate, setWithdrawalRate] = useState(4);
 
     const result = useMemo(() => {
-        const targetAmount = annualExpenses / (withdrawalRate / 100);
+        const targetAmount = fireTarget;
         const currentAmount = currentSavings || 0;
         const yearlyContribution = annualSavings || 0;
         const returnRate = expectedReturn / 100;
@@ -46,17 +46,20 @@ export default function FIRECalculator() {
             };
         }
 
-        const savingsRate = yearlyContribution / (annualExpenses + yearlyContribution);
+        const annualIncome = targetAmount * (withdrawalRate / 100);
+        const totalAnnualAmount = annualIncome + yearlyContribution;
+        const savingsRate = totalAnnualAmount > 0 ? (yearlyContribution / totalAnnualAmount) * 100 : 0;
 
         return {
             yearsToFIRE: years,
             targetAmount: Math.round(targetAmount),
             currentAmount: Math.round(currentAmount),
-            savingsRate: Math.round(savingsRate * 100),
+            annualIncome: Math.round(annualIncome),
+            savingsRate: Math.round(savingsRate),
             chartData: chartData.slice(0, Math.min(years + 1, 50)),
             error: null
         };
-    }, [currentSavings, annualExpenses, annualSavings, expectedReturn, withdrawalRate]);
+    }, [currentSavings, fireTarget, annualSavings, expectedReturn, withdrawalRate]);
 
     return (
         <Card>
@@ -74,11 +77,11 @@ export default function FIRECalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Annual Expenses ({baseCurrency})</Label>
+                        <Label>FIRE Target ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={annualExpenses}
-                            onChange={(e) => setAnnualExpenses(Number(e.target.value))}
+                            value={fireTarget}
+                            onChange={(e) => setFireTarget(Number(e.target.value))}
                         />
                     </div>
                     <div>
@@ -125,9 +128,9 @@ export default function FIRECalculator() {
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     <div className="bg-slate-50 rounded-lg p-4">
-                                        <p className="text-xs text-slate-500 mb-1">FIRE Target Amount</p>
+                                        <p className="text-xs text-slate-500 mb-1">Annual Income at FIRE</p>
                                         <p className="text-lg font-semibold text-slate-900">
-                                            {formatCurrency(result.targetAmount, baseCurrency)}
+                                            {formatCurrency(result.annualIncome, baseCurrency)}
                                         </p>
                                     </div>
                                     <div className="bg-slate-50 rounded-lg p-4">
