@@ -339,7 +339,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Main Content */}
             <main
                 ref={scrollContainerRef}
-                className="fixed inset-0 md:pl-56 overflow-y-auto"
+                className="fixed inset-0 overflow-y-auto"
                 style={{
                     top: 'calc(env(safe-area-inset-top) + 56px)',
                     bottom: 'calc(env(safe-area-inset-bottom) + 64px)',
@@ -347,19 +347,21 @@ export default function Layout({ children, currentPageName }) {
                     paddingRight: 'max(env(safe-area-inset-right), 0px)',
                 }}
             >
-                <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
-                    <motion.div
-                        key={currentPageName}
-                        custom={directionRef.current}
-                        initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
-                        animate={{ x: 0, opacity: 1, pointerEvents: 'auto' }}
-                        exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1, pointerEvents: 'none' } : { opacity: 0, pointerEvents: 'none' }}
-                        transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                        style={{ willChange: 'transform', position: 'relative', zIndex: 1 }}
-                    >
-                        {children}
-                    </motion.div>
-                </AnimatePresence>
+                <div className="md:pl-56">
+                    <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
+                        <motion.div
+                            key={currentPageName}
+                            custom={directionRef.current}
+                            initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
+                            animate={{ x: 0, opacity: 1, pointerEvents: 'auto' }}
+                            exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1, pointerEvents: 'none' } : { opacity: 0, pointerEvents: 'none' }}
+                            transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                            style={{ willChange: 'transform', position: 'relative', zIndex: 1 }}
+                        >
+                            {children}
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
                 <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
                     © {new Date().getFullYear()} FinBananas.com. All rights reserved.
                 </footer>
