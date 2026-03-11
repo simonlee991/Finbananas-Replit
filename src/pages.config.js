@@ -57,6 +57,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import Settings from './pages/Settings';
 import TermsOfService from './pages/TermsOfService';
 import Transactions from './pages/Transactions';
+import AboutUs from './pages/AboutUs';
 import __Layout from './Layout.jsx';
 
 
@@ -71,6 +72,7 @@ export const PAGES = {
     "Settings": Settings,
     "TermsOfService": TermsOfService,
     "Transactions": Transactions,
+    "AboutUs": AboutUs,
 }
 
 export const pagesConfig = {

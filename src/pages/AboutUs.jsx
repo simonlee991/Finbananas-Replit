@@ -1,0 +1,118 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { motion } from "framer-motion";
+import { Users, Target, Heart, ChevronLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function AboutUs() {
+    return (
+        <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-slate-50 p-6">
+            <div className="max-w-4xl mx-auto">
+                <Link to={createPageUrl("Dashboard")}>
+                    <Button variant="ghost" className="mb-6 -ml-2">
+                        <ChevronLeft className="h-4 w-4 mr-1" />
+                        Back to Dashboard
+                    </Button>
+                </Link>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                >
+                    <div className="flex items-center gap-3 mb-4">
+                        <Users className="h-8 w-8 text-emerald-600" />
+                        <h1 className="text-4xl font-bold text-slate-900">About Us</h1>
+                    </div>
+                    <p className="text-sm text-slate-500 mb-8">Learn more about FinBananas</p>
+
+                    <div className="space-y-6">
+                        <div className="bg-white rounded-xl p-8 shadow-sm">
+                            <h2 className="text-2xl font-semibold text-slate-900 mb-4">Who We Are</h2>
+                            <p className="text-slate-600 leading-relaxed">
+                                FinBananas is your trusted financial companion, designed to help individuals take control of their financial future. 
+                                We believe that everyone deserves access to powerful financial planning tools, regardless of their background or experience level.
+                            </p>
+                        </div>
+
+                        <div className="bg-white rounded-xl p-8 shadow-sm">
+                            <div className="flex items-center gap-3 mb-4">
+                                <Target className="h-6 w-6 text-emerald-600" />
+                                <h2 className="text-2xl font-semibold text-slate-900">Our Mission</h2>
+                            </div>
+                            <p className="text-slate-600 leading-relaxed">
+                                To empower individuals with intuitive, comprehensive financial management tools that make tracking, 
+                                planning, and achieving financial goals accessible to everyone. We strive to simplify complex financial 
+                                decisions and provide clarity in your financial journey.
+                            </p>
+                        </div>
+
+                        <div className="bg-white rounded-xl p-8 shadow-sm">
+                            <h2 className="text-2xl font-semibold text-slate-900 mb-4">What We Offer</h2>
+                            <div className="space-y-3 text-slate-600">
+                                <div className="flex items-start gap-3">
+                                    <div className="w-2 h-2 rounded-full bg-emerald-600 mt-2 flex-shrink-0" />
+                                    <p><strong>Comprehensive Financial Dashboard:</strong> Track your income, expenses, assets, and liabilities in one place</p>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <div className="w-2 h-2 rounded-full bg-emerald-600 mt-2 flex-shrink-0" />
+                                    <p><strong>Investment Tracking:</strong> Monitor your portfolio performance and discover new investment opportunities</p>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <div className="w-2 h-2 rounded-full bg-emerald-600 mt-2 flex-shrink-0" />
+                                    <p><strong>Financial Calculators:</strong> Plan for mortgages, retirement, compound interest, and debt payoff with our suite of calculators</p>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <div className="w-2 h-2 rounded-full bg-emerald-600 mt-2 flex-shrink-0" />
+                                    <p><strong>AI-Powered Advisor:</strong> Get personalized financial insights and recommendations tailored to your goals</p>
+                                </div>
+                                <div className="flex items-start gap-3">
+                                    <div className="w-2 h-2 rounded-full bg-emerald-600 mt-2 flex-shrink-0" />
+                                    <p><strong>Multi-Currency Support:</strong> Manage finances across different currencies with real-time exchange rates</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-xl p-8 shadow-sm">
+                            <div className="flex items-center gap-3 mb-4">
+                                <Heart className="h-6 w-6 text-emerald-600" />
+                                <h2 className="text-2xl font-semibold text-slate-900">Our Values</h2>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-600">
+                                <div>
+                                    <h3 className="font-semibold text-slate-900 mb-2">Transparency</h3>
+                                    <p className="text-sm">We believe in clear, honest communication about your finances and our services.</p>
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold text-slate-900 mb-2">Security</h3>
+                                    <p className="text-sm">Your financial data is protected with industry-leading security measures.</p>
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold text-slate-900 mb-2">Simplicity</h3>
+                                    <p className="text-sm">Complex financial concepts made easy to understand and act upon.</p>
+                                </div>
+                                <div>
+                                    <h3 className="font-semibold text-slate-900 mb-2">Empowerment</h3>
+                                    <p className="text-sm">We give you the tools and knowledge to make informed financial decisions.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="bg-emerald-50 rounded-xl p-8">
+                            <h2 className="text-2xl font-semibold text-slate-900 mb-4">Get Started Today</h2>
+                            <p className="text-slate-600 mb-4">
+                                Join thousands of users who have taken control of their financial future with FinBananas. 
+                                Whether you're just starting your financial journey or looking to optimize your existing strategy, 
+                                we're here to help every step of the way.
+                            </p>
+                            <Button className="bg-emerald-600 hover:bg-emerald-700">
+                                <Link to={createPageUrl("Calculator")}>Try Our Calculators</Link>
+                            </Button>
+                        </div>
+                    </div>
+                </motion.div>
+            </div>
+        </div>
+    );
+}
