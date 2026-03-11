@@ -1,28 +1,24 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
 
 export default function MortgageCalculator() {
     const { baseCurrency } = useBaseCurrency();
-    const [inputs, setInputs] = useState({
-        annualIncome: "",
-        monthlyDebts: "",
-        downPayment: "",
-        interestRate: "3.5",
-        loanTerm: "30"
-    });
-    const [result, setResult] = useState(null);
+    const [annualIncome, setAnnualIncome] = useState(80000);
+    const [monthlyDebts, setMonthlyDebts] = useState(500);
+    const [downPayment, setDownPayment] = useState(50000);
+    const [interestRate, setInterestRate] = useState(3.5);
+    const [loanTerm, setLoanTerm] = useState(30);
 
-    const calculate = () => {
-        const income = parseFloat(inputs.annualIncome) || 0;
-        const debts = parseFloat(inputs.monthlyDebts) || 0;
-        const down = parseFloat(inputs.downPayment) || 0;
-        const rate = parseFloat(inputs.interestRate) / 100 / 12;
-        const months = parseFloat(inputs.loanTerm) * 12;
+    const result = useMemo(() => {
+        const income = annualIncome || 0;
+        const debts = monthlyDebts || 0;
+        const down = downPayment || 0;
+        const rate = interestRate / 100 / 12;
+        const months = loanTerm * 12;
 
         // 40% rule: monthly payment shouldn't exceed 40% of gross monthly income
         const maxMonthlyPayment = (income / 12) * 0.40 - debts;
@@ -32,13 +28,13 @@ export default function MortgageCalculator() {
         
         const maxHomePrice = maxLoan + down;
 
-        setResult({
+        return {
             maxHomePrice: Math.round(maxHomePrice),
             maxLoan: Math.round(maxLoan),
             monthlyPayment: Math.round(maxMonthlyPayment),
             downPayment: down
-        });
-    };
+        };
+    }, [annualIncome, monthlyDebts, downPayment, interestRate, loanTerm]);
 
     return (
         <Card>
@@ -51,27 +47,24 @@ export default function MortgageCalculator() {
                         <Label>Annual Income ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={inputs.annualIncome}
-                            onChange={(e) => setInputs({...inputs, annualIncome: e.target.value})}
-                            placeholder="80000"
+                            value={annualIncome}
+                            onChange={(e) => setAnnualIncome(Number(e.target.value))}
                         />
                     </div>
                     <div>
                         <Label>Monthly Debts ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={inputs.monthlyDebts}
-                            onChange={(e) => setInputs({...inputs, monthlyDebts: e.target.value})}
-                            placeholder="500"
+                            value={monthlyDebts}
+                            onChange={(e) => setMonthlyDebts(Number(e.target.value))}
                         />
                     </div>
                     <div>
                         <Label>Down Payment ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={inputs.downPayment}
-                            onChange={(e) => setInputs({...inputs, downPayment: e.target.value})}
-                            placeholder="50000"
+                            value={downPayment}
+                            onChange={(e) => setDownPayment(Number(e.target.value))}
                         />
                     </div>
                     <div>
@@ -79,23 +72,19 @@ export default function MortgageCalculator() {
                         <Input
                             type="number"
                             step="0.1"
-                            value={inputs.interestRate}
-                            onChange={(e) => setInputs({...inputs, interestRate: e.target.value})}
+                            value={interestRate}
+                            onChange={(e) => setInterestRate(Number(e.target.value))}
                         />
                     </div>
                     <div>
                         <Label>Loan Term (years)</Label>
                         <Input
                             type="number"
-                            value={inputs.loanTerm}
-                            onChange={(e) => setInputs({...inputs, loanTerm: e.target.value})}
+                            value={loanTerm}
+                            onChange={(e) => setLoanTerm(Number(e.target.value))}
                         />
                     </div>
                 </div>
-
-                <Button onClick={calculate} className="w-full bg-emerald-600 hover:bg-emerald-700">
-                    Calculate Affordability
-                </Button>
 
                 {result && (
                     <div className="mt-6 space-y-4">

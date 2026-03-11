@@ -1,26 +1,22 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 
 export default function MortgageRepaymentCalculator() {
     const { baseCurrency } = useBaseCurrency();
-    const [inputs, setInputs] = useState({
-        loanAmount: "",
-        interestRate: "3.5",
-        loanTerm: "30"
-    });
-    const [result, setResult] = useState(null);
+    const [loanAmount, setLoanAmount] = useState(300000);
+    const [interestRate, setInterestRate] = useState(3.5);
+    const [loanTerm, setLoanTerm] = useState(30);
 
-    const calculate = () => {
-        const P = parseFloat(inputs.loanAmount) || 0;
-        const r = parseFloat(inputs.interestRate) / 100 / 12;
-        const n = parseFloat(inputs.loanTerm) * 12;
-        const years = parseFloat(inputs.loanTerm);
+    const result = useMemo(() => {
+        const P = loanAmount || 0;
+        const r = interestRate / 100 / 12;
+        const n = loanTerm * 12;
+        const years = loanTerm;
 
         // Monthly payment formula: M = P[r(1+r)^n]/[(1+r)^n-1]
         const monthlyPayment = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
@@ -52,14 +48,14 @@ export default function MortgageRepaymentCalculator() {
             });
         }
 
-        setResult({
+        return {
             monthlyPayment: Math.round(monthlyPayment),
             totalPayment: Math.round(totalPayment),
             totalInterest: Math.round(totalInterest),
             principalAmount: P,
             chartData
-        });
-    };
+        };
+    }, [loanAmount, interestRate, loanTerm]);
 
     return (
         <Card>
@@ -72,9 +68,8 @@ export default function MortgageRepaymentCalculator() {
                         <Label>Loan Amount ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={inputs.loanAmount}
-                            onChange={(e) => setInputs({...inputs, loanAmount: e.target.value})}
-                            placeholder="300000"
+                            value={loanAmount}
+                            onChange={(e) => setLoanAmount(Number(e.target.value))}
                         />
                     </div>
                     <div>
@@ -82,23 +77,19 @@ export default function MortgageRepaymentCalculator() {
                         <Input
                             type="number"
                             step="0.1"
-                            value={inputs.interestRate}
-                            onChange={(e) => setInputs({...inputs, interestRate: e.target.value})}
+                            value={interestRate}
+                            onChange={(e) => setInterestRate(Number(e.target.value))}
                         />
                     </div>
                     <div>
                         <Label>Loan Term (years)</Label>
                         <Input
                             type="number"
-                            value={inputs.loanTerm}
-                            onChange={(e) => setInputs({...inputs, loanTerm: e.target.value})}
+                            value={loanTerm}
+                            onChange={(e) => setLoanTerm(Number(e.target.value))}
                         />
                     </div>
                 </div>
-
-                <Button onClick={calculate} className="w-full bg-emerald-600 hover:bg-emerald-700">
-                    Calculate Monthly Payment
-                </Button>
 
                 {result && (
                     <div className="mt-6 space-y-4">

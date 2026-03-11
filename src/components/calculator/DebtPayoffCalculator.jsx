@@ -1,28 +1,23 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
 
 export default function DebtPayoffCalculator() {
     const { baseCurrency } = useBaseCurrency();
-    const [inputs, setInputs] = useState({
-        totalDebt: "",
-        interestRate: "15",
-        monthlyPayment: ""
-    });
-    const [result, setResult] = useState(null);
+    const [totalDebt, setTotalDebt] = useState(10000);
+    const [interestRate, setInterestRate] = useState(15);
+    const [monthlyPayment, setMonthlyPayment] = useState(300);
 
-    const calculate = () => {
-        const debt = parseFloat(inputs.totalDebt) || 0;
-        const rate = parseFloat(inputs.interestRate) / 100 / 12;
-        const payment = parseFloat(inputs.monthlyPayment) || 0;
+    const result = useMemo(() => {
+        const debt = totalDebt || 0;
+        const rate = interestRate / 100 / 12;
+        const payment = monthlyPayment || 0;
 
         if (payment <= debt * rate) {
-            setResult({ error: "Monthly payment must be greater than the monthly interest to pay off debt." });
-            return;
+            return { error: "Monthly payment must be greater than the monthly interest to pay off debt." };
         }
 
         let balance = debt;
@@ -41,15 +36,15 @@ export default function DebtPayoffCalculator() {
         const years = Math.floor(months / 12);
         const remainingMonths = months % 12;
 
-        setResult({
+        return {
             months,
             years,
             remainingMonths,
             totalPaid: Math.round(totalPaid),
             totalInterest: Math.round(totalInterest),
             error: null
-        });
-    };
+        };
+    }, [totalDebt, interestRate, monthlyPayment]);
 
     return (
         <Card>
@@ -62,9 +57,8 @@ export default function DebtPayoffCalculator() {
                         <Label>Total Debt ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={inputs.totalDebt}
-                            onChange={(e) => setInputs({...inputs, totalDebt: e.target.value})}
-                            placeholder="10000"
+                            value={totalDebt}
+                            onChange={(e) => setTotalDebt(Number(e.target.value))}
                         />
                     </div>
                     <div>
@@ -72,24 +66,19 @@ export default function DebtPayoffCalculator() {
                         <Input
                             type="number"
                             step="0.1"
-                            value={inputs.interestRate}
-                            onChange={(e) => setInputs({...inputs, interestRate: e.target.value})}
+                            value={interestRate}
+                            onChange={(e) => setInterestRate(Number(e.target.value))}
                         />
                     </div>
                     <div>
                         <Label>Monthly Payment ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={inputs.monthlyPayment}
-                            onChange={(e) => setInputs({...inputs, monthlyPayment: e.target.value})}
-                            placeholder="300"
+                            value={monthlyPayment}
+                            onChange={(e) => setMonthlyPayment(Number(e.target.value))}
                         />
                     </div>
                 </div>
-
-                <Button onClick={calculate} className="w-full bg-emerald-600 hover:bg-emerald-700">
-                    Calculate Payoff Time
-                </Button>
 
                 {result && (
                     <div className="mt-6 space-y-4">

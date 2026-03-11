@@ -1,28 +1,24 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 export default function CompoundInterestCalculator() {
     const { baseCurrency } = useBaseCurrency();
-    const [inputs, setInputs] = useState({
-        principal: "",
-        monthlyContribution: "",
-        years: "10",
-        annualRate: "7"
-    });
-    const [result, setResult] = useState(null);
+    const [principal, setPrincipal] = useState(10000);
+    const [monthlyContribution, setMonthlyContribution] = useState(500);
+    const [years, setYears] = useState(10);
+    const [annualRate, setAnnualRate] = useState(7);
 
-    const calculate = () => {
-        const P = parseFloat(inputs.principal) || 0;
-        const PMT = parseFloat(inputs.monthlyContribution) || 0;
-        const years = parseFloat(inputs.years) || 1;
-        const r = parseFloat(inputs.annualRate) / 100 / 12;
-        const n = years * 12;
+    const result = useMemo(() => {
+        const P = principal || 0;
+        const PMT = monthlyContribution || 0;
+        const y = years || 1;
+        const r = annualRate / 100 / 12;
+        const n = y * 12;
 
         let balance = P;
         const chartData = [{ year: 0, value: P }];
@@ -42,13 +38,13 @@ export default function CompoundInterestCalculator() {
 
         const totalInterest = balance - totalContributions;
 
-        setResult({
+        return {
             finalBalance: Math.round(balance),
             totalContributions: Math.round(totalContributions),
             totalInterest: Math.round(totalInterest),
             chartData
-        });
-    };
+        };
+    }, [principal, monthlyContribution, years, annualRate]);
 
     return (
         <Card>
@@ -61,26 +57,24 @@ export default function CompoundInterestCalculator() {
                         <Label>Initial Investment ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={inputs.principal}
-                            onChange={(e) => setInputs({...inputs, principal: e.target.value})}
-                            placeholder="10000"
+                            value={principal}
+                            onChange={(e) => setPrincipal(Number(e.target.value))}
                         />
                     </div>
                     <div>
                         <Label>Monthly Contribution ({baseCurrency})</Label>
                         <Input
                             type="number"
-                            value={inputs.monthlyContribution}
-                            onChange={(e) => setInputs({...inputs, monthlyContribution: e.target.value})}
-                            placeholder="500"
+                            value={monthlyContribution}
+                            onChange={(e) => setMonthlyContribution(Number(e.target.value))}
                         />
                     </div>
                     <div>
                         <Label>Time Period (years)</Label>
                         <Input
                             type="number"
-                            value={inputs.years}
-                            onChange={(e) => setInputs({...inputs, years: e.target.value})}
+                            value={years}
+                            onChange={(e) => setYears(Number(e.target.value))}
                         />
                     </div>
                     <div>
@@ -88,15 +82,11 @@ export default function CompoundInterestCalculator() {
                         <Input
                             type="number"
                             step="0.1"
-                            value={inputs.annualRate}
-                            onChange={(e) => setInputs({...inputs, annualRate: e.target.value})}
+                            value={annualRate}
+                            onChange={(e) => setAnnualRate(Number(e.target.value))}
                         />
                     </div>
                 </div>
-
-                <Button onClick={calculate} className="w-full bg-emerald-600 hover:bg-emerald-700">
-                    Calculate Growth
-                </Button>
 
                 {result && (
                     <div className="mt-6 space-y-4">
