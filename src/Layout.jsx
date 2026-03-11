@@ -128,9 +128,13 @@ export default function Layout({ children, currentPageName }) {
             if (!user) {
                 navigate(createPageUrl("Calculator"));
             } else {
-                // Registered users: find first allowed page
-                const firstAllowed = navigation.find(n => isPageAllowed(n.page, n.requiresAuth));
-                if (firstAllowed) navigate(createPageUrl(firstAllowed.page));
+                // Registered users: redirect to Dashboard first, or find first allowed page
+                if (isPageAllowed("Dashboard", true)) {
+                    navigate(createPageUrl("Dashboard"));
+                } else {
+                    const firstAllowed = navigation.find(n => isPageAllowed(n.page, n.requiresAuth));
+                    if (firstAllowed) navigate(createPageUrl(firstAllowed.page));
+                }
             }
         }
     }, [user, accessRecords, currentPageName, isAdmin]);
