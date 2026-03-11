@@ -158,7 +158,7 @@ export default function Layout({ children, currentPageName }) {
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden">
             {/* Desktop Sidebar */}
-            <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-56 md:flex-col">
+            <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-56 md:flex-col z-50">
                 <div className="flex flex-col flex-grow bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 pt-6 pb-4">
                     <div className="flex items-center flex-shrink-0 px-6 mb-8">
                         <div className="flex items-center gap-3">
@@ -339,28 +339,29 @@ export default function Layout({ children, currentPageName }) {
             {/* Main Content */}
             <main
                 ref={scrollContainerRef}
-                className="md:pl-56 md:pt-0 md:pb-0 overflow-y-auto"
+                className="fixed inset-0 overflow-y-auto"
                 style={{
-                    position: 'fixed',
                     top: 'calc(env(safe-area-inset-top) + 56px)',
                     bottom: 'calc(env(safe-area-inset-bottom) + 64px)',
-                    left: 0,
-                    right: 0,
+                    paddingLeft: 'max(env(safe-area-inset-left), 0px)',
+                    paddingRight: 'max(env(safe-area-inset-right), 0px)',
                 }}
             >
-                <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
-                    <motion.div
-                        key={currentPageName}
-                        custom={directionRef.current}
-                        initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
-                        animate={{ x: 0, opacity: 1, pointerEvents: 'auto' }}
-                        exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1, pointerEvents: 'none' } : { opacity: 0, pointerEvents: 'none' }}
-                        transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                        style={{ willChange: 'transform', position: 'relative', zIndex: 1 }}
-                    >
-                        {children}
-                    </motion.div>
-                </AnimatePresence>
+                <div className="md:pl-56">
+                    <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
+                        <motion.div
+                            key={currentPageName}
+                            custom={directionRef.current}
+                            initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
+                            animate={{ x: 0, opacity: 1, pointerEvents: 'auto' }}
+                            exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1, pointerEvents: 'none' } : { opacity: 0, pointerEvents: 'none' }}
+                            transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                            style={{ willChange: 'transform', position: 'relative', zIndex: 1 }}
+                        >
+                            {children}
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
                 <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
                     © {new Date().getFullYear()} FinBananas.com. All rights reserved.
                 </footer>
