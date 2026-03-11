@@ -24,8 +24,8 @@ export default function MortgageCalculator() {
         const rate = parseFloat(inputs.interestRate) / 100 / 12;
         const months = parseFloat(inputs.loanTerm) * 12;
 
-        // 28% rule: monthly payment shouldn't exceed 28% of gross monthly income
-        const maxMonthlyPayment = (income / 12) * 0.28 - debts;
+        // 40% rule: monthly payment shouldn't exceed 40% of gross monthly income
+        const maxMonthlyPayment = (income / 12) * 0.40 - debts;
         
         // Calculate max loan amount using mortgage formula
         const maxLoan = maxMonthlyPayment * ((Math.pow(1 + rate, months) - 1) / (rate * Math.pow(1 + rate, months)));
@@ -126,7 +126,7 @@ export default function MortgageCalculator() {
                             </div>
                         </div>
                         <p className="text-xs text-slate-500 mt-4">
-                            *Based on the 28% rule: monthly housing costs should not exceed 28% of gross monthly income.
+                            *Based on the 40% rule: monthly housing costs should not exceed 40% of gross monthly income.
                         </p>
                     </div>
                 )}
