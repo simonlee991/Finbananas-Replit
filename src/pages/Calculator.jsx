@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Calculator as CalcIcon, Home, TrendingUp, CreditCard, DollarSign, Car, Flame } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -11,6 +11,51 @@ import FIRECalculator from "@/components/calculator/FIRECalculator";
 
 export default function Calculator() {
     const [activeCalc, setActiveCalc] = useState("mortgage");
+
+    // Add structured data for SEO
+    useEffect(() => {
+        const structuredData = {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "FinBananas Financial Calculators",
+            "applicationCategory": "FinanceApplication",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "description": "Free online financial calculators including mortgage affordability, mortgage repayment, car loan, debt payoff, compound interest, and FIRE (Financial Independence Retire Early) calculators.",
+            "featureList": [
+                "Mortgage Affordability Calculator",
+                "Mortgage Repayment Calculator",
+                "Car Loan Calculator",
+                "Debt Payoff Calculator",
+                "Compound Interest Calculator",
+                "FIRE Calculator"
+            ],
+            "screenshot": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png"
+        };
+
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.text = JSON.stringify(structuredData);
+        document.head.appendChild(script);
+
+        // Update page title and meta description
+        document.title = "Free Financial Calculators - Mortgage, Car Loan, FIRE & More | FinBananas";
+        
+        let metaDescription = document.querySelector('meta[name="description"]');
+        if (!metaDescription) {
+            metaDescription = document.createElement('meta');
+            metaDescription.name = "description";
+            document.head.appendChild(metaDescription);
+        }
+        metaDescription.content = "Free online financial calculators for mortgage affordability, mortgage repayment, car loans, debt payoff, compound interest, and FIRE calculations. Plan your financial future today.";
+
+        return () => {
+            document.head.removeChild(script);
+        };
+    }, []);
 
     const calculators = [
         { id: "mortgage", name: "Mortgage Affordability", icon: Home },
