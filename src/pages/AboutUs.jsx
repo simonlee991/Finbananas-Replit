@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
@@ -6,6 +6,10 @@ import { Users, Target, Heart, ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function AboutUs() {
+    useEffect(() => {
+        document.title = "About Us - FinBananas | Your Trusted Financial Companion";
+    }, []);
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-slate-50 p-6">
             <div className="max-w-4xl mx-auto">

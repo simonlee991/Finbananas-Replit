@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
@@ -7,6 +7,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import AdvisorChat from "@/components/advisor/AdvisorChat";
 
 export default function Advisor() {
+    useEffect(() => {
+        document.title = "Financial Advisor - FinBananas | AI-Powered Guidance";
+    }, []);
+
     const { data: transactions = [], isLoading: loadingTx } = useQuery({
         queryKey: ['transactions'],
         queryFn: () => base44.entities.Transaction.list('-date', 100)

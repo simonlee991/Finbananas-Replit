@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Shield, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
 export default function PrivacyPolicy() {
+    useEffect(() => {
+        document.title = "Privacy Policy - FinBananas | Your Data Security Matters";
+    }, []);
+
     return (
         <div className="min-h-screen bg-slate-50 p-4 md:p-8">
             <div className="max-w-4xl mx-auto">

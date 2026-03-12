@@ -16,6 +16,10 @@ import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConv
 export default function Investments() {
     const { baseCurrency } = useBaseCurrency();
     const [activeTab, setActiveTab] = useState("portfolio");
+
+    useEffect(() => {
+        document.title = "Investments - FinBananas | Portfolio Tracker & Recommendations";
+    }, []);
     const [showForm, setShowForm] = useState(false);
     const [editingInvestment, setEditingInvestment] = useState(null);
     const [baseEquivalents, setBaseEquivalents] = useState({});

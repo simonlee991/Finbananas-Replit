@@ -19,8 +19,8 @@ Disallow: /Advisor
 Disallow: /Settings
 Disallow: /AdminConfig
 
-# Sitemap location (optional - create sitemap.xml later)
-# Sitemap: https://www.finbananas.com/sitemap.xml
+# Sitemap location
+Sitemap: https://www.finbananas.com/sitemap.xml
 
 # Crawl-delay for courtesy
 Crawl-delay: 1

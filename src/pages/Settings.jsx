@@ -24,6 +24,10 @@ import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 export default function Settings() {
     const [selectedCurrency, setSelectedCurrency] = useState("SGD");
     const [isDeleting, setIsDeleting] = useState(false);
+
+    useEffect(() => {
+        document.title = "Settings - FinBananas | Account & Preferences";
+    }, []);
     const [deleteStep, setDeleteStep] = useState(1);
     const [displayName, setDisplayName] = useState("");
     const [dateOfBirth, setDateOfBirth] = useState("");

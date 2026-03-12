@@ -15,6 +15,10 @@ import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 export default function Transactions() {
     const { baseCurrency } = useBaseCurrency();
     const [showForm, setShowForm] = useState(false);
+
+    useEffect(() => {
+        document.title = "Transactions - FinBananas | Track Income & Expenses";
+    }, []);
     const [editingTx, setEditingTx] = useState(null);
     const [filter, setFilter] = useState("all");
     const [baseEquivalents, setBaseEquivalents] = useState({});

@@ -16,6 +16,10 @@ export default function Dashboard() {
     const queryClient = useQueryClient();
     const { baseCurrency, isLoading: currencyLoading } = useBaseCurrency();
 
+    useEffect(() => {
+        document.title = "Dashboard - FinBananas | Personal Finance Management";
+    }, []);
+
     const handleRefresh = useCallback(async () => {
         await queryClient.invalidateQueries();
     }, [queryClient]);
@@ -286,7 +290,7 @@ export default function Dashboard() {
                                 transition={{ delay: 0.4 }}
                                 className="bg-white rounded-2xl p-6 border border-slate-100"
                             >
-                                <h3 className="font-semibold text-slate-900 mb-4">Total Assets</h3>
+                                <h2 className="font-semibold text-slate-900 mb-4">Total Assets</h2>
                                 <p className="text-3xl font-bold text-emerald-600 mb-4">
                                     {formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
@@ -309,7 +313,7 @@ export default function Dashboard() {
                                 transition={{ delay: 0.5 }}
                                 className="bg-white rounded-2xl p-6 border border-slate-100"
                             >
-                                <h3 className="font-semibold text-slate-900 mb-4">Total Liabilities</h3>
+                                <h2 className="font-semibold text-slate-900 mb-4">Total Liabilities</h2>
                                 <p className="text-3xl font-bold text-amber-600 mb-4">
                                     {formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}
                                 </p>

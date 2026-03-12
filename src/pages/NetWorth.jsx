@@ -17,6 +17,10 @@ import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 export default function NetWorth() {
     const { baseCurrency } = useBaseCurrency();
     const [activeTab, setActiveTab] = useState("assets");
+
+    useEffect(() => {
+        document.title = "Net Worth - FinBananas | Assets & Liabilities Tracker";
+    }, []);
     const [showForm, setShowForm] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
     const [baseEquivalents, setBaseEquivalents] = useState({});
