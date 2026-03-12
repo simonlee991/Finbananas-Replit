@@ -45,7 +45,13 @@ ${formData.message}
                 `.trim()
             });
 
-            toast.success("Feedback submitted successfully!");
+            const typeLabels = {
+                feedback: "Feedback",
+                bug: "Bug Report",
+                feature: "Feature Request",
+                question: "Question"
+            };
+            toast.success(`Your ${typeLabels[formData.type]} has been sent to admin.`);
             setFormData({ type: "feedback", subject: "", message: "" });
             onOpenChange(false);
         } catch (error) {
