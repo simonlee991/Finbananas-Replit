@@ -2,11 +2,12 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User } from "lucide-react";
+import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import FeedbackForm from "@/components/settings/FeedbackForm";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -27,6 +28,7 @@ export default function Settings() {
     const [displayName, setDisplayName] = useState("");
     const [dateOfBirth, setDateOfBirth] = useState("");
     const [profileSaved, setProfileSaved] = useState(false);
+    const [feedbackOpen, setFeedbackOpen] = useState(false);
     const queryClient = useQueryClient();
 
     const { data: user, isLoading: userLoading } = useQuery({
@@ -318,6 +320,31 @@ export default function Settings() {
                     </motion.div>
                 )}
 
+                {/* Feedback Section */}
+                {!isLoading && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
+                        className="bg-white rounded-2xl p-6 border border-slate-100 mt-6"
+                    >
+                        <div className="flex items-center gap-3 mb-4">
+                            <MessageSquare className="h-5 w-5 text-slate-600" />
+                            <div>
+                                <h2 className="text-lg font-semibold text-slate-900">Feedback & Support</h2>
+                                <p className="text-sm text-slate-500">Share your thoughts or report issues</p>
+                            </div>
+                        </div>
+                        <Button
+                            onClick={() => setFeedbackOpen(true)}
+                            className="bg-emerald-500 hover:bg-emerald-600"
+                        >
+                            <MessageSquare className="h-4 w-4 mr-2" />
+                            Submit Feedback
+                        </Button>
+                    </motion.div>
+                )}
+
                 {/* Account Deletion */}
                 {!isLoading && (
                     <motion.div
@@ -397,6 +424,8 @@ export default function Settings() {
                         </AlertDialog>
                     </motion.div>
                 )}
+
+                <FeedbackForm open={feedbackOpen} onOpenChange={setFeedbackOpen} />
             </div>
         </div>
     );
