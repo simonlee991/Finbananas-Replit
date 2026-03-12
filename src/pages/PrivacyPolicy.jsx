@@ -7,6 +7,31 @@ import { createPageUrl } from "@/utils";
 export default function PrivacyPolicy() {
     useEffect(() => {
         document.title = "Privacy Policy - FinBananas | Your Data Security Matters";
+        
+        const schemaScript = document.createElement('script');
+        schemaScript.type = 'application/ld+json';
+        schemaScript.text = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "Privacy Policy",
+            "description": "FinBananas Privacy Policy - Learn how we protect your financial data with industry-leading security measures.",
+            "url": "https://www.finbananas.com/PrivacyPolicy",
+            "publisher": {
+                "@type": "Organization",
+                "name": "FinBananas",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png"
+                }
+            },
+            "datePublished": "2026-03-10",
+            "dateModified": "2026-03-10"
+        });
+        document.head.appendChild(schemaScript);
+
+        return () => {
+            document.head.removeChild(schemaScript);
+        };
     }, []);
 
     return (

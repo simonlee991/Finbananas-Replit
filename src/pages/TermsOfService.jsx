@@ -7,6 +7,31 @@ import { createPageUrl } from "@/utils";
 export default function TermsOfService() {
     useEffect(() => {
         document.title = "Terms of Service - FinBananas | User Agreement";
+        
+        const schemaScript = document.createElement('script');
+        schemaScript.type = 'application/ld+json';
+        schemaScript.text = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "Terms of Service",
+            "description": "FinBananas Terms of Service - User agreement and terms for using our personal finance management platform.",
+            "url": "https://www.finbananas.com/TermsOfService",
+            "publisher": {
+                "@type": "Organization",
+                "name": "FinBananas",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png"
+                }
+            },
+            "datePublished": "2026-03-10",
+            "dateModified": "2026-03-10"
+        });
+        document.head.appendChild(schemaScript);
+
+        return () => {
+            document.head.removeChild(schemaScript);
+        };
     }, []);
 
     return (

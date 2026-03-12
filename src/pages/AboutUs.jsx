@@ -8,6 +8,42 @@ import { Button } from "@/components/ui/button";
 export default function AboutUs() {
     useEffect(() => {
         document.title = "About Us - FinBananas | Your Trusted Financial Companion";
+        
+        const schemaScript = document.createElement('script');
+        schemaScript.type = 'application/ld+json';
+        schemaScript.text = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "mainEntity": {
+                "@type": "Organization",
+                "name": "FinBananas",
+                "description": "Your trusted financial companion, designed to help individuals take control of their financial future with comprehensive financial management tools.",
+                "url": "https://www.finbananas.com",
+                "logo": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png",
+                "foundingDate": "2026",
+                "slogan": "Your Trusted Financial Companion",
+                "areaServed": "Worldwide",
+                "offers": {
+                    "@type": "Offer",
+                    "category": "Financial Management Software",
+                    "itemOffered": {
+                        "@type": "SoftwareApplication",
+                        "name": "FinBananas Platform",
+                        "applicationCategory": "FinanceApplication",
+                        "offers": {
+                            "@type": "Offer",
+                            "price": "0",
+                            "priceCurrency": "USD"
+                        }
+                    }
+                }
+            }
+        });
+        document.head.appendChild(schemaScript);
+
+        return () => {
+            document.head.removeChild(schemaScript);
+        };
     }, []);
 
     return (
