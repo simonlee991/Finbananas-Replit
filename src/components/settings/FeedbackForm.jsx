@@ -31,7 +31,7 @@ export default function FeedbackForm({ open, onOpenChange }) {
             const user = await base44.auth.me();
             
             await base44.integrations.Core.SendEmail({
-                to: "your-email@example.com", // Replace with your email
+                to: "leeshunhua@gmail.com",
                 subject: `[${formData.type.toUpperCase()}] ${formData.subject}`,
                 body: `
 From: ${user?.email || "Anonymous User"}
