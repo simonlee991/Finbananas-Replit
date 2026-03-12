@@ -7,7 +7,6 @@ import { Wallet, TrendingUp, TrendingDown, PiggyBank, Target, AlertTriangle } fr
 import { Skeleton } from "@/components/ui/skeleton";
 import StatCard from "@/components/dashboard/StatCard";
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
-import DonateButton from "@/components/dashboard/DonateButton";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
 import { convertCurrency, formatCurrency, usingFallbackRates } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
@@ -209,7 +208,6 @@ export default function Dashboard() {
                             Your Financial Overview as of {format(now, "d MMMM yyyy")}
                         </p>
                     </div>
-                    <DonateButton />
                 </motion.div>
 
                 {(isLoading || isConverting) ? (
