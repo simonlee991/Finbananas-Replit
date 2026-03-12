@@ -51,9 +51,14 @@ ${formData.message}
                 feature: "Feature Request",
                 question: "Question"
             };
-            toast.success(`Your ${typeLabels[formData.type]} has been sent to admin.`);
+            
             setFormData({ type: "feedback", subject: "", message: "" });
             onOpenChange(false);
+            
+            // Show toast after dialog closes
+            setTimeout(() => {
+                toast.success(`Your ${typeLabels[formData.type]} has been sent to admin.`);
+            }, 100);
         } catch (error) {
             toast.error("Failed to submit feedback. Please try again.");
             console.error(error);
