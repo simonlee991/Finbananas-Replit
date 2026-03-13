@@ -37,13 +37,6 @@ export default function PrivacyPolicy() {
     return (
         <div className="min-h-screen bg-slate-50 p-4 md:p-8">
             <div className="max-w-4xl mx-auto">
-                <Link 
-                    to={createPageUrl("Dashboard")} 
-                    className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-6"
-                >
-                    <ArrowLeft className="h-4 w-4" />
-                    Back to Dashboard
-                </Link>
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
