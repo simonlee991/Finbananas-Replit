@@ -1,10 +1,11 @@
 import React, { useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Clock, Calendar } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, ChevronRight } from "lucide-react";
 import { format } from "date-fns";
 import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
@@ -59,6 +60,35 @@ export default function ArticleView() {
                 return metaTag;
             });
             
+            // Breadcrumb schema
+            const breadcrumbScript = document.createElement('script');
+            breadcrumbScript.type = 'application/ld+json';
+            breadcrumbScript.text = JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://www.finbananas.com"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Articles",
+                        "item": "https://www.finbananas.com/Articles"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": article.title,
+                        "item": `https://www.finbananas.com/Article/${article.slug}`
+                    }
+                ]
+            });
+            document.head.appendChild(breadcrumbScript);
+
             const schemaScript = document.createElement('script');
             schemaScript.type = 'application/ld+json';
             schemaScript.text = JSON.stringify({
@@ -86,6 +116,7 @@ export default function ArticleView() {
 
             return () => {
                 document.head.removeChild(schemaScript);
+                document.head.removeChild(breadcrumbScript);
             };
         }
     }, [article]);
@@ -149,20 +180,25 @@ export default function ArticleView() {
                 animate={{ opacity: 1 }}
                 className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8"
             >
-                <Button
-                    variant="ghost"
-                    onClick={() => navigate(-1)}
-                    className="mb-6"
-                >
-                    <ArrowLeft className="h-4 w-4 mr-2" />
-                    Back to Articles
-                </Button>
+                {/* Breadcrumb Navigation */}
+                <nav className="flex items-center gap-2 text-sm text-slate-600 mb-6" aria-label="Breadcrumb">
+                    <Link to={createPageUrl("Dashboard")} className="hover:text-emerald-600 transition-colors">
+                        Home
+                    </Link>
+                    <ChevronRight className="h-4 w-4 text-slate-400" />
+                    <Link to={createPageUrl("Articles")} className="hover:text-emerald-600 transition-colors">
+                        Articles
+                    </Link>
+                    <ChevronRight className="h-4 w-4 text-slate-400" />
+                    <span className="text-slate-900 font-medium line-clamp-1">{article.title}</span>
+                </nav>
 
                 <article className="bg-white rounded-xl shadow-sm overflow-hidden">
                     {article.cover_image && (
                         <img
                             src={article.cover_image}
                             alt={article.title}
+                            loading="lazy"
                             className="w-full h-96 object-cover"
                         />
                     )}
