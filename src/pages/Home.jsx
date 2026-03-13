@@ -306,14 +306,12 @@ export default function Home() {
                             Join thousands of users who have transformed their financial future with FinBananas
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Button 
-                                size="lg" 
-                                className="bg-white text-emerald-700 hover:bg-slate-50 text-lg px-8"
-                                onClick={() => base44.auth.redirectToLogin()}
-                            >
-                                Try Our Free Calculators
-                                <ArrowRight className="ml-2 h-5 w-5" />
-                            </Button>
+                            <Link to="/Calculator">
+                                <Button size="lg" className="bg-white text-emerald-700 hover:bg-slate-50 text-lg px-8">
+                                    Try Our Free Calculators
+                                    <ArrowRight className="ml-2 h-5 w-5" />
+                                </Button>
+                            </Link>
                             <Link to="/AboutUs">
                                 <Button size="lg" className="bg-white text-emerald-700 hover:bg-slate-50 text-lg px-8">
                                     Learn More About Us
