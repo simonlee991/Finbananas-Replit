@@ -156,8 +156,14 @@ export default function ArticleView() {
                             )}
                         </div>
 
-                        <div className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-p:text-slate-700 prose-a:text-emerald-600 prose-strong:text-slate-900">
-                            <ReactMarkdown>{article.content}</ReactMarkdown>
+                        <div className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-p:text-slate-700 prose-a:text-emerald-600 prose-strong:text-slate-900 prose-p:text-justify">
+                            <ReactMarkdown
+                                components={{
+                                    p: ({ children }) => <p className="whitespace-pre-wrap">{children}</p>
+                                }}
+                            >
+                                {article.content}
+                            </ReactMarkdown>
                         </div>
                     </div>
                 </article>
