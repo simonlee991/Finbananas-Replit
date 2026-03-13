@@ -6,6 +6,8 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import Articles from './pages/Articles';
+import ArticleView from './pages/ArticleView';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -57,6 +59,16 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
+      <Route path="/Articles" element={
+        <LayoutWrapper currentPageName="Articles">
+          <Articles />
+        </LayoutWrapper>
+      } />
+      <Route path="/Article/:slug" element={
+        <LayoutWrapper currentPageName="ArticleView">
+          <ArticleView />
+        </LayoutWrapper>
+      } />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

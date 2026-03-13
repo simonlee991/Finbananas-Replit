@@ -212,6 +212,12 @@ export default function Layout({ children, currentPageName }) {
                     <div className="px-4 mt-auto space-y-2">
                         <div className="flex flex-col gap-1 px-2 mb-3">
                             <Link
+                                to={createPageUrl("Articles")}
+                                className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
+                            >
+                                Articles
+                            </Link>
+                            <Link
                                 to={createPageUrl("AboutUs")}
                                 className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
                             >
