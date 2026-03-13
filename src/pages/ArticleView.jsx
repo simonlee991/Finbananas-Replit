@@ -156,10 +156,27 @@ export default function ArticleView() {
                             )}
                         </div>
 
-                        <div className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-p:text-slate-700 prose-a:text-emerald-600 prose-strong:text-slate-900 prose-p:text-justify">
+                        <div className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-p:text-slate-700 prose-a:text-emerald-600 prose-strong:text-slate-900 prose-p:text-justify prose-headings:font-bold">
                             <ReactMarkdown
                                 components={{
-                                    p: ({ children }) => <p className="whitespace-pre-wrap">{children}</p>
+                                    p: ({ children }) => <p className="whitespace-pre-line mb-4">{children}</p>,
+                                    h1: ({ children }) => <h1 className="text-3xl font-bold mt-8 mb-4">{children}</h1>,
+                                    h2: ({ children }) => <h2 className="text-2xl font-bold mt-6 mb-3">{children}</h2>,
+                                    h3: ({ children }) => <h3 className="text-xl font-bold mt-5 mb-2">{children}</h3>,
+                                    h4: ({ children }) => <h4 className="text-lg font-bold mt-4 mb-2">{children}</h4>,
+                                    h5: ({ children }) => <h5 className="text-base font-bold mt-3 mb-2">{children}</h5>,
+                                    h6: ({ children }) => <h6 className="text-sm font-bold mt-3 mb-2">{children}</h6>,
+                                    ul: ({ children }) => <ul className="list-disc list-inside mb-4 space-y-1">{children}</ul>,
+                                    ol: ({ children }) => <ol className="list-decimal list-inside mb-4 space-y-1">{children}</ol>,
+                                    li: ({ children }) => <li className="ml-4">{children}</li>,
+                                    blockquote: ({ children }) => <blockquote className="border-l-4 border-slate-300 pl-4 italic my-4">{children}</blockquote>,
+                                    code: ({ inline, children }) => 
+                                        inline 
+                                            ? <code className="bg-slate-100 px-1.5 py-0.5 rounded text-sm">{children}</code>
+                                            : <code className="block bg-slate-100 p-4 rounded my-4 overflow-x-auto">{children}</code>,
+                                    strong: ({ children }) => <strong className="font-bold">{children}</strong>,
+                                    em: ({ children }) => <em className="italic">{children}</em>,
+                                    br: () => <br />
                                 }}
                             >
                                 {article.content}
