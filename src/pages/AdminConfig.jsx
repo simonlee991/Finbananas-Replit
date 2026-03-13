@@ -6,6 +6,7 @@ import { ShieldCheck } from "lucide-react";
 import InvestmentProductManager from "@/components/settings/InvestmentProductManager";
 import PageAccessManager from "@/components/settings/PageAccessManager";
 import UserExportButton from "@/components/admin/UserExportButton";
+import ArticleManager from "@/components/admin/ArticleManager";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function AdminConfig() {
@@ -54,7 +55,7 @@ export default function AdminConfig() {
                         </div>
                         <h1 className="text-3xl font-bold text-slate-900">Admin Configuration</h1>
                     </div>
-                    <p className="text-slate-500">Manage investment products and page access control</p>
+                    <p className="text-slate-500">Manage articles, investment products and page access control</p>
                 </motion.div>
 
                 <motion.div
@@ -64,6 +65,15 @@ export default function AdminConfig() {
                     className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
                 >
                     <UserExportButton />
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.12 }}
+                    className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
+                >
+                    <ArticleManager />
                 </motion.div>
 
                 <motion.div
