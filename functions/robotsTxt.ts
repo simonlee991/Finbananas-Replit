@@ -5,6 +5,7 @@ Deno.serve(async (req) => {
     const robotsTxt = `# robots.txt for FinBananas
 User-agent: *
 Allow: /
+Allow: /Home
 Allow: /Calculator
 Allow: /Articles
 Allow: /Article/
