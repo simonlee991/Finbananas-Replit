@@ -12,8 +12,7 @@ import {
     Settings as SettingsIcon,
     ShieldCheck,
     LogOut,
-    ChevronLeft,
-    FileText
+    ChevronLeft
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
@@ -26,7 +25,6 @@ const navigation = [
     { name: "Investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
     { name: "Calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
     { name: "Advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
-    { name: "Articles", page: "Articles", icon: FileText, desktopOnly: true },
     { name: "Settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
     { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
@@ -170,7 +168,7 @@ export default function Layout({ children, currentPageName }) {
                     </div>
                     
                     <nav className="flex-1 px-4 space-y-1">
-                        {visibleNavItems.filter(item => (!item.adminOnly || isAdmin) && !item.desktopOnly).map((item) => {
+                        {visibleNavItems.filter(item => !item.adminOnly || isAdmin).map((item) => {
                             const isActive = currentPageName === item.page;
                             const allowed = isPageAllowed(item.page, item.requiresAuth);
                             if (!allowed) {
@@ -213,6 +211,12 @@ export default function Layout({ children, currentPageName }) {
 
                     <div className="px-4 mt-auto space-y-2">
                         <div className="flex flex-col gap-1 px-2 mb-3">
+                            <Link
+                                to={createPageUrl("Articles")}
+                                className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
+                            >
+                                Articles
+                            </Link>
                             <Link
                                 to={createPageUrl("AboutUs")}
                                 className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
