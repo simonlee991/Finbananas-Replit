@@ -13,6 +13,39 @@ export default function Articles() {
     useEffect(() => {
         document.title = "Financial Articles & Insights - FinBananas";
         
+        // Meta description
+        let metaDescription = document.querySelector('meta[name="description"]');
+        if (!metaDescription) {
+            metaDescription = document.createElement('meta');
+            metaDescription.name = "description";
+            document.head.appendChild(metaDescription);
+        }
+        metaDescription.content = "Expert financial advice, tips, and insights to help you make better money decisions. Read articles on budgeting, investing, retirement planning, and debt management.";
+
+        // Open Graph tags
+        const ogTags = [
+            { property: 'og:type', content: 'website' },
+            { property: 'og:url', content: 'https://www.finbananas.com/Articles' },
+            { property: 'og:title', content: 'Financial Articles & Insights - FinBananas' },
+            { property: 'og:description', content: 'Expert financial advice, tips, and insights to help you make better money decisions.' },
+            { property: 'og:image', content: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png' },
+            { property: 'twitter:card', content: 'summary_large_image' },
+            { property: 'twitter:title', content: 'Financial Articles & Insights - FinBananas' },
+            { property: 'twitter:description', content: 'Expert financial advice, tips, and insights to help you make better money decisions.' },
+            { property: 'twitter:image', content: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png' }
+        ];
+
+        const createdOgTags = ogTags.map(tag => {
+            let metaTag = document.querySelector(`meta[property="${tag.property}"]`);
+            if (!metaTag) {
+                metaTag = document.createElement('meta');
+                metaTag.setAttribute('property', tag.property);
+                document.head.appendChild(metaTag);
+            }
+            metaTag.content = tag.content;
+            return metaTag;
+        });
+        
         const schemaScript = document.createElement('script');
         schemaScript.type = 'application/ld+json';
         schemaScript.text = JSON.stringify({

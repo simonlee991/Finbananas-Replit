@@ -9,6 +9,39 @@ export default function AboutUs() {
     useEffect(() => {
         document.title = "About Us - FinBananas | Your Trusted Financial Companion";
         
+        // Meta description
+        let metaDescription = document.querySelector('meta[name="description"]');
+        if (!metaDescription) {
+            metaDescription = document.createElement('meta');
+            metaDescription.name = "description";
+            document.head.appendChild(metaDescription);
+        }
+        metaDescription.content = "FinBananas is your trusted financial companion, designed to help individuals take control of their financial future with comprehensive financial management tools.";
+
+        // Open Graph tags
+        const ogTags = [
+            { property: 'og:type', content: 'website' },
+            { property: 'og:url', content: 'https://www.finbananas.com/AboutUs' },
+            { property: 'og:title', content: 'About Us - FinBananas | Your Trusted Financial Companion' },
+            { property: 'og:description', content: 'FinBananas is your trusted financial companion, designed to help individuals take control of their financial future.' },
+            { property: 'og:image', content: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png' },
+            { property: 'twitter:card', content: 'summary_large_image' },
+            { property: 'twitter:title', content: 'About Us - FinBananas | Your Trusted Financial Companion' },
+            { property: 'twitter:description', content: 'FinBananas is your trusted financial companion, designed to help individuals take control of their financial future.' },
+            { property: 'twitter:image', content: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png' }
+        ];
+
+        const createdOgTags = ogTags.map(tag => {
+            let metaTag = document.querySelector(`meta[property="${tag.property}"]`);
+            if (!metaTag) {
+                metaTag = document.createElement('meta');
+                metaTag.setAttribute('property', tag.property);
+                document.head.appendChild(metaTag);
+            }
+            metaTag.content = tag.content;
+            return metaTag;
+        });
+        
         const schemaScript = document.createElement('script');
         schemaScript.type = 'application/ld+json';
         schemaScript.text = JSON.stringify({

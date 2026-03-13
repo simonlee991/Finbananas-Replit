@@ -24,6 +24,41 @@ export default function ArticleView() {
         if (article) {
             document.title = `${article.title} - FinBananas`;
             
+            // Meta description
+            let metaDescription = document.querySelector('meta[name="description"]');
+            if (!metaDescription) {
+                metaDescription = document.createElement('meta');
+                metaDescription.name = "description";
+                document.head.appendChild(metaDescription);
+            }
+            metaDescription.content = article.excerpt;
+
+            // Open Graph tags
+            const ogTags = [
+                { property: 'og:type', content: 'article' },
+                { property: 'og:url', content: `https://www.finbananas.com/Article/${article.slug}` },
+                { property: 'og:title', content: article.title },
+                { property: 'og:description', content: article.excerpt },
+                { property: 'og:image', content: article.cover_image || 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png' },
+                { property: 'article:published_time', content: article.published_date },
+                { property: 'article:modified_time', content: article.updated_date },
+                { property: 'twitter:card', content: 'summary_large_image' },
+                { property: 'twitter:title', content: article.title },
+                { property: 'twitter:description', content: article.excerpt },
+                { property: 'twitter:image', content: article.cover_image || 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png' }
+            ];
+
+            const createdOgTags = ogTags.map(tag => {
+                let metaTag = document.querySelector(`meta[property="${tag.property}"]`);
+                if (!metaTag) {
+                    metaTag = document.createElement('meta');
+                    metaTag.setAttribute('property', tag.property);
+                    document.head.appendChild(metaTag);
+                }
+                metaTag.content = tag.content;
+                return metaTag;
+            });
+            
             const schemaScript = document.createElement('script');
             schemaScript.type = 'application/ld+json';
             schemaScript.text = JSON.stringify({
