@@ -310,7 +310,7 @@ export default function Home() {
                                 </Button>
                             </Link>
                             <Link to="/AboutUs">
-                                <Button size="lg" variant="outline" className="border-white text-white hover:bg-emerald-800 text-lg px-8">
+                                <Button size="lg" className="bg-white text-emerald-700 hover:bg-slate-50 text-lg px-8">
                                     Learn More About Us
                                 </Button>
                             </Link>
