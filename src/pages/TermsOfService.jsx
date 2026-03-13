@@ -8,6 +8,15 @@ export default function TermsOfService() {
     useEffect(() => {
         document.title = "Terms of Service - FinBananas | User Agreement";
         
+        // Add canonical URL
+        let canonicalLink = document.querySelector('link[rel="canonical"]');
+        if (!canonicalLink) {
+            canonicalLink = document.createElement('link');
+            canonicalLink.rel = "canonical";
+            document.head.appendChild(canonicalLink);
+        }
+        canonicalLink.href = "https://www.finbananas.com/TermsOfService";
+        
         const schemaScript = document.createElement('script');
         schemaScript.type = 'application/ld+json';
         schemaScript.text = JSON.stringify({

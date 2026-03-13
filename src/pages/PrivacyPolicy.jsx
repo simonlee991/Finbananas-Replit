@@ -8,6 +8,15 @@ export default function PrivacyPolicy() {
     useEffect(() => {
         document.title = "Privacy Policy - FinBananas | Your Data Security Matters";
         
+        // Add canonical URL
+        let canonicalLink = document.querySelector('link[rel="canonical"]');
+        if (!canonicalLink) {
+            canonicalLink = document.createElement('link');
+            canonicalLink.rel = "canonical";
+            document.head.appendChild(canonicalLink);
+        }
+        canonicalLink.href = "https://www.finbananas.com/PrivacyPolicy";
+        
         const schemaScript = document.createElement('script');
         schemaScript.type = 'application/ld+json';
         schemaScript.text = JSON.stringify({

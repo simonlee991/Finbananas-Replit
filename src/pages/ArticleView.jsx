@@ -34,6 +34,15 @@ export default function ArticleView() {
             }
             metaDescription.content = article.excerpt;
 
+            // Add canonical URL
+            let canonicalLink = document.querySelector('link[rel="canonical"]');
+            if (!canonicalLink) {
+                canonicalLink = document.createElement('link');
+                canonicalLink.rel = "canonical";
+                document.head.appendChild(canonicalLink);
+            }
+            canonicalLink.href = `https://www.finbananas.com/Article/${article.slug}`;
+
             // Open Graph tags
             const ogTags = [
                 { property: 'og:type', content: 'article' },
@@ -251,11 +260,27 @@ export default function ArticleView() {
                                 }}
                             >
                                 {article.content}
-                            </ReactMarkdown>
-                        </div>
-                    </div>
-                </article>
-            </motion.div>
-        </div>
-    );
-}
+                                </ReactMarkdown>
+                                </div>
+
+                                {/* Related Links */}
+                                <div className="mt-8 pt-8 border-t">
+                                <h3 className="text-lg font-semibold text-slate-900 mb-4">Explore More</h3>
+                                <div className="flex flex-wrap gap-3">
+                                <Link to="/Articles" className="text-emerald-600 hover:text-emerald-700 underline">
+                                   ← Back to All Articles
+                                </Link>
+                                <Link to="/Calculator" className="text-emerald-600 hover:text-emerald-700 underline">
+                                   🧮 Try Our Financial Calculators
+                                </Link>
+                                <Link to="/AboutUs" className="text-slate-600 hover:text-slate-700 underline">
+                                   About FinBananas
+                                </Link>
+                                </div>
+                                </div>
+                                </div>
+                                </article>
+                                </motion.div>
+                                </div>
+                                );
+                                }
