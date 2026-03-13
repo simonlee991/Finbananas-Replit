@@ -82,13 +82,6 @@ export default function AboutUs() {
     return (
         <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-slate-50 p-6">
             <div className="max-w-4xl mx-auto">
-                <Link to={createPageUrl("Dashboard")}>
-                    <Button variant="ghost" className="mb-6 -ml-2">
-                        <ChevronLeft className="h-4 w-4 mr-1" />
-                        Back to Dashboard
-                    </Button>
-                </Link>
-
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
