@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, TrendingUp, Calculator, PieChart, Sparkles, Shield, Globe } from "lucide-react";
+import { base44 } from "@/api/base44Client";
 
 export default function Home() {
     useEffect(() => {
@@ -131,12 +132,14 @@ export default function Home() {
                             manage investments, and achieve your financial goals.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                            <Link to="/Calculator">
-                                <Button size="lg" className="bg-emerald-600 hover:bg-emerald-700 text-lg px-8">
-                                    Get Started Free
-                                    <ArrowRight className="ml-2 h-5 w-5" />
-                                </Button>
-                            </Link>
+                            <Button 
+                                size="lg" 
+                                className="bg-emerald-600 hover:bg-emerald-700 text-lg px-8"
+                                onClick={() => base44.auth.redirectToLogin()}
+                            >
+                                Get Started Free
+                                <ArrowRight className="ml-2 h-5 w-5" />
+                            </Button>
                             <Link to="/Articles">
                                 <Button size="lg" variant="outline" className="text-lg px-8">
                                     Read Financial Articles
@@ -303,12 +306,14 @@ export default function Home() {
                             Join thousands of users who have transformed their financial future with FinBananas
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link to="/Calculator">
-                                <Button size="lg" className="bg-white text-emerald-700 hover:bg-slate-50 text-lg px-8">
-                                    Try Our Free Calculators
-                                    <ArrowRight className="ml-2 h-5 w-5" />
-                                </Button>
-                            </Link>
+                            <Button 
+                                size="lg" 
+                                className="bg-white text-emerald-700 hover:bg-slate-50 text-lg px-8"
+                                onClick={() => base44.auth.redirectToLogin()}
+                            >
+                                Try Our Free Calculators
+                                <ArrowRight className="ml-2 h-5 w-5" />
+                            </Button>
                             <Link to="/AboutUs">
                                 <Button size="lg" className="bg-white text-emerald-700 hover:bg-slate-50 text-lg px-8">
                                     Learn More About Us
