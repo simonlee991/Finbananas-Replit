@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Calculator as CalcIcon, Home, TrendingUp, CreditCard, DollarSign, Car, Flame } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -52,6 +53,15 @@ export default function Calculator() {
         }
         metaDescription.content = "Free online financial calculators for mortgage affordability, mortgage repayment, car loans, debt payoff, compound interest, and FIRE calculations. Plan your financial future today.";
 
+        // Add canonical URL
+        let canonicalLink = document.querySelector('link[rel="canonical"]');
+        if (!canonicalLink) {
+            canonicalLink = document.createElement('link');
+            canonicalLink.rel = "canonical";
+            document.head.appendChild(canonicalLink);
+        }
+        canonicalLink.href = "https://www.finbananas.com/Calculator";
+
         return () => {
             document.head.removeChild(script);
         };
@@ -79,6 +89,14 @@ export default function Calculator() {
                         <h1 className="text-2xl md:text-3xl font-bold text-slate-900">Financial Calculators</h1>
                     </div>
                     <p className="text-sm md:text-base text-slate-500">Plan your financial future with powerful calculators</p>
+                    <div className="mt-4 flex flex-wrap gap-3 text-sm">
+                        <Link to="/Articles" className="text-emerald-600 hover:text-emerald-700 underline">
+                            📚 Read Financial Articles
+                        </Link>
+                        <Link to="/AboutUs" className="text-slate-600 hover:text-slate-700 underline">
+                            About FinBananas
+                        </Link>
+                    </div>
                 </motion.div>
 
                 <motion.div

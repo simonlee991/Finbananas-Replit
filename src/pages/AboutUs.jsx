@@ -18,6 +18,15 @@ export default function AboutUs() {
         }
         metaDescription.content = "FinBananas is your trusted financial companion, designed to help individuals take control of their financial future with comprehensive financial management tools.";
 
+        // Add canonical URL
+        let canonicalLink = document.querySelector('link[rel="canonical"]');
+        if (!canonicalLink) {
+            canonicalLink = document.createElement('link');
+            canonicalLink.rel = "canonical";
+            document.head.appendChild(canonicalLink);
+        }
+        canonicalLink.href = "https://www.finbananas.com/AboutUs";
+
         // Open Graph tags
         const ogTags = [
             { property: 'og:type', content: 'website' },
@@ -172,9 +181,14 @@ export default function AboutUs() {
                                 Whether you're just starting your financial journey or looking to optimize your existing strategy, 
                                 we're here to help every step of the way.
                             </p>
-                            <Button className="bg-emerald-600 hover:bg-emerald-700">
-                                <Link to={createPageUrl("Calculator")}>Try Our Calculators</Link>
-                            </Button>
+                            <div className="flex flex-wrap gap-3">
+                                <Button className="bg-emerald-600 hover:bg-emerald-700">
+                                    <Link to={createPageUrl("Calculator")}>Try Our Calculators</Link>
+                                </Button>
+                                <Button variant="outline">
+                                    <Link to={createPageUrl("Articles")}>Read Financial Articles</Link>
+                                </Button>
+                            </div>
                         </div>
                     </div>
                 </motion.div>

@@ -22,6 +22,15 @@ export default function Articles() {
         }
         metaDescription.content = "Expert financial advice, tips, and insights to help you make better money decisions. Read articles on budgeting, investing, retirement planning, and debt management.";
 
+        // Add canonical URL
+        let canonicalLink = document.querySelector('link[rel="canonical"]');
+        if (!canonicalLink) {
+            canonicalLink = document.createElement('link');
+            canonicalLink.rel = "canonical";
+            document.head.appendChild(canonicalLink);
+        }
+        canonicalLink.href = "https://www.finbananas.com/Articles";
+
         // Open Graph tags
         const ogTags = [
             { property: 'og:type', content: 'website' },
@@ -99,9 +108,17 @@ export default function Articles() {
                     className="text-center mb-12"
                 >
                     <h1 className="text-4xl font-bold text-slate-900 mb-4">Financial Articles & Insights</h1>
-                    <p className="text-lg text-slate-600">
+                    <p className="text-lg text-slate-600 mb-4">
                         Expert advice and tips to help you master your finances
                     </p>
+                    <div className="flex flex-wrap gap-3 justify-center text-sm">
+                        <Link to="/Calculator" className="text-emerald-600 hover:text-emerald-700 underline">
+                            🧮 Try Our Financial Calculators
+                        </Link>
+                        <Link to="/AboutUs" className="text-slate-600 hover:text-slate-700 underline">
+                            About Us
+                        </Link>
+                    </div>
                 </motion.div>
 
                 {isLoading ? (
