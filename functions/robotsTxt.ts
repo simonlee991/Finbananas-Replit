@@ -6,6 +6,8 @@ Deno.serve(async (req) => {
 User-agent: *
 Allow: /
 Allow: /Calculator
+Allow: /Articles
+Allow: /Article/
 Allow: /AboutUs
 Allow: /PrivacyPolicy
 Allow: /TermsOfService
