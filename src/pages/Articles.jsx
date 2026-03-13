@@ -115,36 +115,11 @@ export default function Articles() {
                                                 />
                                             </div>
                                         )}
-                                        <CardHeader className="pb-3">
-                                            <Badge className={`w-fit mb-3 ${categoryColors[article.category]}`}>
-                                                {categoryLabels[article.category]}
-                                            </Badge>
+                                        <CardHeader>
                                             <CardTitle className="group-hover:text-emerald-600 transition-colors line-clamp-2 text-lg leading-tight">
                                                 {article.title}
                                             </CardTitle>
                                         </CardHeader>
-                                        <CardContent className="pb-4">
-                                            <p className="text-slate-600 text-sm leading-relaxed line-clamp-2">{article.excerpt}</p>
-                                        </CardContent>
-                                        <CardFooter className="pt-4 border-t border-slate-100">
-                                            <div className="flex items-center justify-between w-full text-xs text-slate-500">
-                                                <div className="flex items-center gap-3">
-                                                    {article.published_date && (
-                                                        <div className="flex items-center gap-1.5">
-                                                            <Calendar className="h-3.5 w-3.5" />
-                                                            <span>{format(new Date(article.published_date), 'MMM d, yyyy')}</span>
-                                                        </div>
-                                                    )}
-                                                    {article.read_time && (
-                                                        <div className="flex items-center gap-1.5">
-                                                            <Clock className="h-3.5 w-3.5" />
-                                                            <span>{article.read_time} min read</span>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                                <ArrowRight className="h-4 w-4 text-emerald-600 group-hover:translate-x-1 transition-transform" />
-                                            </div>
-                                        </CardFooter>
                                     </Card>
                                 </Link>
                             </motion.div>
