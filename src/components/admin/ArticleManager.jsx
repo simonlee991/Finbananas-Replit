@@ -262,7 +262,7 @@ export default function ArticleManager() {
                             </div>
                         </CardHeader>
                         <CardContent>
-                            <p className="text-slate-600">{article.excerpt}</p>
+                            <p className="text-slate-600 whitespace-pre-wrap">{article.excerpt}</p>
                         </CardContent>
                     </Card>
                 ))}
