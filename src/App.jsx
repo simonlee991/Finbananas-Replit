@@ -49,6 +49,11 @@ const AuthenticatedApp = () => {
           <Home />
         </LayoutWrapper>
       } />
+      <Route path="/Home" element={
+        <LayoutWrapper currentPageName="Home">
+          <Home />
+        </LayoutWrapper>
+      } />
       {Object.entries(Pages).map(([path, Page]) => (
         <Route
           key={path}
