@@ -300,7 +300,14 @@ export default function Dashboard() {
                                         </div>
                                     ))}
                                     {assets.length > 3 && (
-                                        <p className="text-xs text-slate-400">+{assets.length - 3} more assets</p>
+                                        <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            onClick={() => setShowAssetsDialog(true)}
+                                            className="w-full mt-2 text-xs text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
+                                        >
+                                            Show all {assets.length} assets
+                                        </Button>
                                     )}
                                 </div>
                             </motion.div>
@@ -323,7 +330,14 @@ export default function Dashboard() {
                                         </div>
                                     ))}
                                     {liabilities.length > 3 && (
-                                        <p className="text-xs text-slate-400">+{liabilities.length - 3} more debts</p>
+                                        <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            onClick={() => setShowLiabilitiesDialog(true)}
+                                            className="w-full mt-2 text-xs text-amber-600 hover:text-amber-700 hover:bg-amber-50"
+                                        >
+                                            Show all {liabilities.length} liabilities
+                                        </Button>
                                     )}
                                 </div>
                             </motion.div>
@@ -332,6 +346,56 @@ export default function Dashboard() {
                 )}
             </div>
             </div>
+
+            {/* Assets Dialog */}
+            <Dialog open={showAssetsDialog} onOpenChange={setShowAssetsDialog}>
+                <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
+                    <DialogHeader>
+                        <DialogTitle>All Assets</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-3 mt-4">
+                        {assets.map(asset => (
+                            <div key={asset.id} className="flex justify-between items-start p-3 bg-slate-50 rounded-lg">
+                                <div>
+                                    <p className="font-medium text-slate-900">{asset.name}</p>
+                                    <p className="text-xs text-slate-500 capitalize">{asset.type?.replace('_', ' ')}</p>
+                                </div>
+                                <div className="text-right">
+                                    <p className="font-semibold text-emerald-600">
+                                        {formatCurrency(asset.value, asset.currency || "SGD")}
+                                    </p>
+                                    <p className="text-xs text-slate-500">{asset.currency || "SGD"}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            {/* Liabilities Dialog */}
+            <Dialog open={showLiabilitiesDialog} onOpenChange={setShowLiabilitiesDialog}>
+                <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
+                    <DialogHeader>
+                        <DialogTitle>All Liabilities</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-3 mt-4">
+                        {liabilities.map(liability => (
+                            <div key={liability.id} className="flex justify-between items-start p-3 bg-slate-50 rounded-lg">
+                                <div>
+                                    <p className="font-medium text-slate-900">{liability.name}</p>
+                                    <p className="text-xs text-slate-500 capitalize">{liability.type?.replace('_', ' ')}</p>
+                                </div>
+                                <div className="text-right">
+                                    <p className="font-semibold text-amber-600">
+                                        {formatCurrency(liability.balance, liability.currency || "SGD")}
+                                    </p>
+                                    <p className="text-xs text-slate-500">{liability.currency || "SGD"}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </DialogContent>
+            </Dialog>
         </PullToRefresh>
     );
 }
