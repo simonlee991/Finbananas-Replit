@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { MobileSelect } from "@/components/ui/MobileSelect";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
+import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 
 const assetTypes = [
     { value: "cash", label: "Cash" },
@@ -31,12 +32,13 @@ const liabilityTypes = [
 export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel, initialData }) {
     const isAsset = mode === "asset";
     const types = isAsset ? assetTypes : liabilityTypes;
+    const { baseCurrency } = useBaseCurrency();
 
     const [formData, setFormData] = useState(initialData || {
         name: "",
         type: "",
         [isAsset ? "value" : "balance"]: "",
-        currency: "SGD",
+        currency: baseCurrency || "SGD",
         [isAsset ? "expected_growth_rate" : "interest_rate"]: "",
         ...(isAsset ? {} : { minimum_payment: "" }),
         notes: ""

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { MobileSelect } from "@/components/ui/MobileSelect";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
+import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 
 const incomeCategories = [
     { value: "salary", label: "Salary" },
@@ -32,11 +33,13 @@ const expenseCategories = [
 ];
 
 export default function TransactionForm({ onSubmit, onCancel, initialData }) {
+    const { baseCurrency } = useBaseCurrency();
+    
     const [formData, setFormData] = useState(initialData || {
         type: "expense",
         category: "",
         amount: "",
-        currency: "SGD",
+        currency: baseCurrency || "SGD",
         description: "",
         date: new Date().toISOString().split('T')[0],
         is_recurring: false,
