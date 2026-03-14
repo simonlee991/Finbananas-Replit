@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
 server: {
-    allowedHosts: ['https://organic-fin-wise-path.base44.app','ta-01kkph7m6ccjsj00wnr54brqgy-5173-as7cq2zun5e9zc4n6dkqkx1du.w.modal.host']
+    allowedHosts: ['organic-fin-wise-path.base44.app','ta-01kkph7m6ccjsj00wnr54brqgy-5173-as7cq2zun5e9zc4n6dkqkx1du.w.modal.host']
   },
   logLevel: 'error', // Suppress warnings, only show errors
   plugins: [
