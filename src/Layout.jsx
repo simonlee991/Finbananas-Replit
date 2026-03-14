@@ -342,40 +342,12 @@ export default function Layout({ children, currentPageName }) {
                 </div>
             </nav>
 
-            {/* Desktop Top Bar for Home/Admin pages */}
-            {(currentPageName === "Home" || currentPageName === "AdminConfig") && (
-                <div className="hidden md:block fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 pl-56">
-                    <div className="flex items-center justify-between px-6 py-3">
-                        <Link to="/" className="flex items-center gap-3">
-                            <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-9 h-9 rounded-xl" />
-                            <span className="text-lg font-bold text-slate-900 dark:text-white">FinBananas</span>
-                        </Link>
-                        {user ? (
-                            <Button
-                                variant="ghost"
-                                onClick={() => base44.auth.logout()}
-                                className="text-slate-500 hover:text-slate-900 dark:hover:text-white"
-                            >
-                                <LogOut className="h-4 w-4 mr-2" />
-                                Sign Out
-                            </Button>
-                        ) : (
-                            <Button
-                                variant="ghost"
-                                onClick={() => base44.auth.redirectToLogin()}
-                                className="text-emerald-600 hover:text-emerald-700"
-                            >
-                                Sign In
-                            </Button>
-                        )}
-                    </div>
-                </div>
-            )}
+
 
             {/* Main Content */}
             <main
                 ref={scrollContainerRef}
-                className={`md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto ${(currentPageName === "Home" || currentPageName === "AdminConfig") ? "md:pt-14" : ""}`}
+                className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
                 style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)' }}
             >
                 <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
