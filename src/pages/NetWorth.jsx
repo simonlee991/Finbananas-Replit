@@ -202,7 +202,7 @@ export default function NetWorth() {
     let projectedNetWorth = netWorth;
     const now = new Date();
     
-    for (let year = 0; year <= 10; year++) {
+    for (let year = 0; year <= 20; year++) {
         projectionData.push({
             year: format(new Date(now.getFullYear() + year, 0, 1), "yyyy"),
             value: Math.round(projectedNetWorth)
