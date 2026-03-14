@@ -37,17 +37,25 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
     // Generate colors - green shades for assets, red shades for liabilities
     const assetColors = [
         '#10b981', '#34d399', '#6ee7b7', '#a7f3d0', '#d1fae5',
-        '#059669', '#047857', '#065f46'
+        '#059669', '#047857', '#065f46', '#10b981', '#34d399',
+        '#6ee7b7', '#a7f3d0', '#059669', '#047857', '#065f46'
     ];
     const liabilityColors = [
         '#ef4444', '#f87171', '#fca5a5', '#fecaca', '#fee2e2',
-        '#dc2626', '#b91c1c', '#991b1b'
+        '#dc2626', '#b91c1c', '#991b1b', '#ef4444', '#f87171',
+        '#fca5a5', '#fecaca', '#dc2626', '#b91c1c', '#991b1b'
     ];
 
-    const COLORS = [
-        ...assetColors.slice(0, assetData.length),
-        ...liabilityColors.slice(0, liabilityData.length)
-    ];
+    const getColorForItem = (index, type) => {
+        const colors = type === 'asset' ? assetColors : liabilityColors;
+        return colors[index % colors.length];
+    };
+
+    const COLORS = data.map((item, index) => {
+        const itemsOfType = data.filter(d => d.type === item.type);
+        const indexInType = itemsOfType.findIndex(d => d.name === item.name);
+        return getColorForItem(indexInType, item.type);
+    });
 
     const copyrightRef = useRef(null);
     const downloadTitleRef = useRef(null);
