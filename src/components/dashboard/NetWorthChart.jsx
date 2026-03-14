@@ -64,7 +64,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
             <div className="flex items-center justify-between mb-6">
                 <div>
                     <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{title}</h3>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">10-year projection based on current trajectory</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">20-year projection based on current trajectory</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button
@@ -83,8 +83,8 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
             </div>
 
             <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-950/20 dark:to-indigo-950/20 border border-purple-100 dark:border-purple-900">
-                <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
-                    <div className="flex-1 w-full sm:w-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-4 items-end">
+                    <div>
                         <Label htmlFor="fireTarget" className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
                             <Target className="h-4 w-4 text-purple-600" />
                             F.I.R.E Target ({currencySymbol})
@@ -102,7 +102,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            className="px-4 py-3 rounded-lg bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 shadow-sm"
+                            className="px-4 py-3 rounded-lg bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 shadow-sm whitespace-nowrap"
                         >
                             <div className="text-xs text-slate-500 dark:text-slate-400">Time to F.I.R.E</div>
                             <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
@@ -112,8 +112,8 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                         </motion.div>
                     )}
                     {fireTarget && yearsToFire === null && (
-                        <div className="px-4 py-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
-                            <p className="text-xs text-amber-700 dark:text-amber-400">Target not reached within 10 years</p>
+                        <div className="px-4 py-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 whitespace-nowrap">
+                            <p className="text-xs text-amber-700 dark:text-amber-400">Target not reached within 20 years</p>
                         </div>
                     )}
                 </div>
