@@ -5,6 +5,8 @@ import PullToRefresh from "@/components/mobile/PullToRefresh";
 import { motion } from "framer-motion";
 import { Wallet, TrendingUp, TrendingDown, PiggyBank, Target, AlertTriangle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import StatCard from "@/components/dashboard/StatCard";
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
@@ -14,6 +16,8 @@ import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 export default function Dashboard() {
     const queryClient = useQueryClient();
     const { baseCurrency, isLoading: currencyLoading } = useBaseCurrency();
+    const [showAssetsDialog, setShowAssetsDialog] = useState(false);
+    const [showLiabilitiesDialog, setShowLiabilitiesDialog] = useState(false);
 
     useEffect(() => {
         document.title = "Dashboard - FinBananas | Personal Finance Management";
