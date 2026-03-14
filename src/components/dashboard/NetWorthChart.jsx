@@ -1,14 +1,16 @@
-import React, { useRef } from "react";
+import React, { useRef, useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { TrendingUp, Download } from "lucide-react";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceLine } from "recharts";
+import { TrendingUp, Download, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import html2canvas from "html2canvas";
 
 const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", currencySymbol = "$" }) => {
     const chartRef = useRef(null);
-
     const copyrightRef = useRef(null);
+    const [fireTarget, setFireTarget] = useState("");
 
     const handleDownload = async () => {
         if (!chartRef.current) return;
@@ -30,6 +32,27 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
         if (value >= 1000) return `${currencySymbol}${(value / 1000).toFixed(0)}K`;
         return `${currencySymbol}${value}`;
     };
+
+    const { intersectionYear, yearsToFire } = useMemo(() => {
+        const target = parseFloat(fireTarget);
+        if (!target || isNaN(target) || !data || data.length === 0) {
+            return { intersectionYear: null, yearsToFire: null };
+        }
+
+        // Find the year where net worth crosses the FIRE target
+        for (let i = 0; i < data.length; i++) {
+            if (data[i].value >= target) {
+                const currentYear = new Date().getFullYear();
+                const targetYear = data[i].year;
+                return {
+                    intersectionYear: targetYear,
+                    yearsToFire: targetYear - currentYear
+                };
+            }
+        }
+
+        return { intersectionYear: null, yearsToFire: null };
+    }, [fireTarget, data]);
 
     return (
         <motion.div
@@ -56,6 +79,43 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                     <div className="p-2 rounded-lg bg-emerald-50">
                         <TrendingUp className="h-5 w-5 text-emerald-600" />
                     </div>
+                </div>
+            </div>
+
+            <div className="mb-6 p-4 rounded-xl bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-950/20 dark:to-indigo-950/20 border border-purple-100 dark:border-purple-900">
+                <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
+                    <div className="flex-1 w-full sm:w-auto">
+                        <Label htmlFor="fireTarget" className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                            <Target className="h-4 w-4 text-purple-600" />
+                            F.I.R.E Target ({currencySymbol})
+                        </Label>
+                        <Input
+                            id="fireTarget"
+                            type="number"
+                            placeholder="e.g., 1000000"
+                            value={fireTarget}
+                            onChange={(e) => setFireTarget(e.target.value)}
+                            className="bg-white dark:bg-slate-900 border-purple-200 dark:border-purple-800 focus:ring-purple-500"
+                        />
+                    </div>
+                    {yearsToFire !== null && (
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="px-4 py-3 rounded-lg bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 shadow-sm"
+                        >
+                            <div className="text-xs text-slate-500 dark:text-slate-400">Time to F.I.R.E</div>
+                            <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                                {yearsToFire} {yearsToFire === 1 ? 'year' : 'years'}
+                            </div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">Target year: {intersectionYear}</div>
+                        </motion.div>
+                    )}
+                    {fireTarget && yearsToFire === null && (
+                        <div className="px-4 py-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                            <p className="text-xs text-amber-700 dark:text-amber-400">Target not reached within 10 years</p>
+                        </div>
+                    )}
                 </div>
             </div>
             
@@ -102,6 +162,21 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                             strokeWidth={2}
                             fill="url(#netWorthGradient)"
                         />
+                        {fireTarget && !isNaN(parseFloat(fireTarget)) && (
+                            <ReferenceLine
+                                y={parseFloat(fireTarget)}
+                                stroke="#9333ea"
+                                strokeWidth={2}
+                                strokeDasharray="5 5"
+                                label={{
+                                    value: `F.I.R.E: ${formatCurrency(parseFloat(fireTarget))}`,
+                                    position: 'right',
+                                    fill: '#9333ea',
+                                    fontSize: 12,
+                                    fontWeight: 600
+                                }}
+                            />
+                        )}
                     </AreaChart>
                     </ResponsiveContainer>
                 </div>
