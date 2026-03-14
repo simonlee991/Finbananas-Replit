@@ -2,10 +2,17 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, TrendingUp, Calculator, PieChart, Sparkles, Shield, Globe } from "lucide-react";
+import { ArrowRight, TrendingUp, Calculator, PieChart, Sparkles, Shield, Globe, LogOut } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
 
 export default function Home() {
+    const { data: user } = useQuery({
+        queryKey: ['currentUser'],
+        queryFn: () => base44.auth.me(),
+        retry: false
+    });
+
     useEffect(() => {
         document.title = "FinBananas - Your Trusted Financial Companion | Personal Finance Made Simple";
         
@@ -115,8 +122,39 @@ export default function Home() {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-slate-50">
+            {/* Mobile Top Bar */}
+            <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+                <div className="flex items-center justify-between px-4 py-3">
+                    <Link to="/" className="flex items-center gap-3">
+                        <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-9 h-9 rounded-xl" />
+                        <span className="text-lg font-bold text-slate-900">FinBananas</span>
+                    </Link>
+                    {user ? (
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => base44.auth.logout()}
+                            className="text-slate-500 hover:text-slate-900"
+                            title="Sign Out"
+                        >
+                            <LogOut className="h-5 w-5" />
+                        </Button>
+                    ) : (
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => base44.auth.redirectToLogin()}
+                            className="text-emerald-600 hover:text-emerald-700"
+                            title="Sign In"
+                        >
+                            Sign In
+                        </Button>
+                    )}
+                </div>
+            </div>
+
             {/* Hero Section */}
-            <section className="relative px-6 py-20 md:py-32">
+            <section className="relative px-6 py-20 md:py-32" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px + 5rem)' }}>
                 <div className="max-w-6xl mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
