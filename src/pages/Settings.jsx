@@ -2,9 +2,8 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare, LogOut } from "lucide-react";
+import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -149,39 +148,8 @@ export default function Settings() {
     const isAdmin = user?.role === 'admin';
 
     return (
-        <div className="min-h-screen bg-slate-50">
-            {/* Mobile Top Bar */}
-            <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
-                <div className="flex items-center justify-between px-4 py-3">
-                    <Link to="/" className="flex items-center gap-3">
-                        <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-9 h-9 rounded-xl" />
-                        <span className="text-lg font-bold text-slate-900">FinBananas</span>
-                    </Link>
-                    {user ? (
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => base44.auth.logout()}
-                            className="text-slate-500 hover:text-slate-900"
-                            title="Sign Out"
-                        >
-                            <LogOut className="h-5 w-5" />
-                        </Button>
-                    ) : (
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => base44.auth.redirectToLogin()}
-                            className="text-emerald-600 hover:text-emerald-700"
-                            title="Sign In"
-                        >
-                            Sign In
-                        </Button>
-                    )}
-                </div>
-            </div>
-
-            <div className="max-w-4xl mx-auto p-6 lg:p-8 md:pt-6" style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px + 1.5rem)' }}>
+        <div className="min-h-screen bg-slate-50 p-6 lg:p-8">
+            <div className="max-w-4xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
