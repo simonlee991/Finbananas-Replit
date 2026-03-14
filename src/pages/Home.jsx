@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, TrendingUp, Calculator, PieChart, Sparkles, Shield, Globe } from "lucide-react";
+import { ArrowRight, Calculator, PieChart, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 export default function Home() {
@@ -87,11 +87,6 @@ export default function Home() {
             description: "Monitor your assets and liabilities in real-time. Get a complete picture of your financial health at a glance."
         },
         {
-            icon: TrendingUp,
-            title: "Manage Investments",
-            description: "Track your portfolio performance, discover new opportunities, and make informed investment decisions."
-        },
-        {
             icon: Calculator,
             title: "Financial Calculators",
             description: "Plan for mortgages, retirement, and debt payoff with our suite of powerful, easy-to-use calculators."
@@ -100,16 +95,6 @@ export default function Home() {
             icon: Sparkles,
             title: "AI-Powered Insights",
             description: "Get personalized financial advice and recommendations tailored to your unique goals and situation."
-        },
-        {
-            icon: Globe,
-            title: "Multi-Currency Support",
-            description: "Manage finances across different currencies with real-time exchange rates and automatic conversion."
-        },
-        {
-            icon: Shield,
-            title: "Bank-Level Security",
-            description: "Your financial data is protected with industry-leading encryption and security measures."
         }
     ];
 
