@@ -101,20 +101,27 @@ export default function Transactions() {
         async function convertTransactions() {
             if (!transactions.length || !baseCurrency) return;
             
+            // Convert all transactions in parallel
+            const converted = await Promise.all(
+                transactions.map(async (tx) => ({
+                    id: tx.id,
+                    type: tx.type,
+                    baseAmount: await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency)
+                }))
+            );
+
             const equivalents = {};
             let incomeBase = 0;
             let expenseBase = 0;
 
-            for (const tx of transactions) {
-                const baseAmount = await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency);
-                equivalents[tx.id] = baseAmount;
-                
-                if (tx.type === "income") {
+            converted.forEach(({ id, type, baseAmount }) => {
+                equivalents[id] = baseAmount;
+                if (type === "income") {
                     incomeBase += baseAmount;
                 } else {
                     expenseBase += baseAmount;
                 }
-            }
+            });
 
             setBaseEquivalents(equivalents);
             setTotalsBase({ income: incomeBase, expense: expenseBase });
