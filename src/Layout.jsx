@@ -133,6 +133,10 @@ export default function Layout({ children, currentPageName }) {
         if (isAdmin) return;
         if (!user && accessRecords.length === 0) return;
         
+        // Public pages that don't require access control
+        const publicPages = ["Articles", "ArticleView", "AboutUs", "PrivacyPolicy", "TermsOfService"];
+        if (publicPages.includes(currentPageName)) return;
+        
         const currentNav = navigation.find(n => n.page === currentPageName);
         const requiresAuth = currentNav?.requiresAuth ?? false;
         
