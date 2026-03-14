@@ -178,13 +178,13 @@ export default function Dashboard() {
             .map(([name, value]) => ({ name, value }))
             .sort((a, b) => b.value - a.value);
 
-        // Net worth projection (20 years)
+        // Net worth projection (15 years)
         const avgGrowthRate = 0.07;
         const monthlySavings = monthlyIncome - monthlyExpenses;
         const projectionData = [];
         let projectedNetWorth = netWorth;
         
-        for (let year = 0; year <= 20; year++) {
+        for (let year = 0; year <= 15; year++) {
             projectionData.push({
                 year: format(new Date(now.getFullYear() + year, 0, 1), "yyyy"),
                 value: Math.round(projectedNetWorth)
