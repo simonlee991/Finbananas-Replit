@@ -9,8 +9,8 @@ import { formatCurrency } from "@/components/utils/CurrencyConverter";
 
 export default function RentalYieldCalculator() {
     const { baseCurrency } = useBaseCurrency();
-    const [propertyPrice, setPropertyPrice] = useState("");
-    const [monthlyRent, setMonthlyRent] = useState("");
+    const [propertyPrice, setPropertyPrice] = useState("500000");
+    const [monthlyRent, setMonthlyRent] = useState("2500");
 
     const price = parseFloat(propertyPrice) || 0;
     const rent = parseFloat(monthlyRent) || 0;
