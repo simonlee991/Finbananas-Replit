@@ -160,8 +160,8 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                 </div>
             </div>
             
-            <div ref={chartRef} className="bg-card dark:bg-slate-900 p-4">
-                <div className="h-72 relative">
+            <div ref={chartRef} className="bg-card dark:bg-slate-900 p-4 relative">
+                <div className="h-72">
                     <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={data} margin={{ top: 10, right: 50, left: 0, bottom: 0 }}>
                         <defs>
@@ -214,46 +214,44 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                     </AreaChart>
                     </ResponsiveContainer>
                 </div>
-                    {fireTarget && !isNaN(parseFloat(fireTarget)) && data && data.length > 0 && (() => {
-                        const maxValue = Math.max(...data.map(d => d.value));
-                        const minValue = Math.min(...data.map(d => d.value));
-                        const targetValue = parseFloat(fireTarget);
-                        const range = maxValue - minValue;
-                        const chartHeight = 288; // h-72 = 18rem = 288px
-                        const topMargin = 10;
-                        const bottomMargin = 0;
-                        const actualChartHeight = chartHeight - topMargin - bottomMargin;
-                        const yPercentage = ((maxValue - targetValue) / range);
-                        const yPosition = topMargin + (yPercentage * actualChartHeight);
-                        
-                        return (
+                {fireTarget && !isNaN(parseFloat(fireTarget)) && data && data.length > 0 && (() => {
+                    const maxValue = Math.max(...data.map(d => d.value));
+                    const minValue = Math.min(...data.map(d => d.value));
+                    const targetValue = parseFloat(fireTarget);
+                    const range = maxValue - minValue;
+                    const chartHeight = 288; // h-72 = 18rem = 288px
+                    const topMargin = 10;
+                    const yPercentage = ((maxValue - targetValue) / range);
+                    const yPosition = topMargin + (yPercentage * chartHeight);
+                    
+                    return (
+                        <motion.div
+                            initial={{ scale: 0, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 0.5, delay: 0.3 }}
+                            className="absolute pointer-events-none z-10"
+                            style={{
+                                right: '30px',
+                                top: `${yPosition}px`,
+                                transform: 'translateY(-50%)'
+                            }}
+                        >
                             <motion.div
-                                initial={{ scale: 0, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                transition={{ duration: 0.5, delay: 0.3 }}
-                                className="absolute pointer-events-none"
-                                style={{
-                                    right: '35px',
-                                    top: `${yPosition}px`,
-                                    transform: 'translateY(-50%)'
+                                animate={{
+                                    scale: [1, 1.2, 1],
+                                    rotate: [0, 5, -5, 0]
+                                }}
+                                transition={{
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut"
                                 }}
                             >
-                                <motion.div
-                                    animate={{
-                                        scale: [1, 1.2, 1],
-                                        rotate: [0, 5, -5, 0]
-                                    }}
-                                    transition={{
-                                        duration: 2,
-                                        repeat: Infinity,
-                                        ease: "easeInOut"
-                                    }}
-                                >
-                                    <Flame className="h-6 w-6 text-orange-500 drop-shadow-lg" fill="currentColor" />
-                                </motion.div>
+                                <Flame className="h-7 w-7 text-orange-500 drop-shadow-lg" fill="currentColor" />
                             </motion.div>
-                        );
-                    })()}
+                        </motion.div>
+                    );
+                })()}
                 <div ref={copyrightRef} style={{ display: 'none' }} className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
             </div>
             <p className="mt-4 text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
