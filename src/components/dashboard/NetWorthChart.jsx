@@ -209,44 +209,48 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                                 stroke="#9333ea"
                                 strokeWidth={2}
                                 strokeDasharray="5 5"
-                                label={{
-                                    value: `F.I.R.E: ${formatCurrency(parseFloat(fireTarget))}`,
-                                    position: 'right',
-                                    fill: '#9333ea',
-                                    fontSize: 12,
-                                    fontWeight: 600
-                                }}
                             />
                         )}
                     </AreaChart>
                     </ResponsiveContainer>
                 </div>
-                {fireTarget && !isNaN(parseFloat(fireTarget)) && data && data.length > 0 && (
-                    <motion.div
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.3 }}
-                        className="absolute"
-                        style={{
-                            right: '40px',
-                            top: `calc(${((Math.max(...data.map(d => d.value)) - parseFloat(fireTarget)) / (Math.max(...data.map(d => d.value)) - Math.min(...data.map(d => d.value)))) * 100}% + 40px)`
-                        }}
-                    >
+                {fireTarget && !isNaN(parseFloat(fireTarget)) && data && data.length > 0 && (() => {
+                    const maxValue = Math.max(...data.map(d => d.value));
+                    const minValue = Math.min(...data.map(d => d.value));
+                    const targetValue = parseFloat(fireTarget);
+                    const range = maxValue - minValue;
+                    const chartHeight = 288; // h-72 = 18rem = 288px
+                    const topMargin = 10;
+                    const yPosition = topMargin + ((maxValue - targetValue) / range) * chartHeight;
+                    
+                    return (
                         <motion.div
-                            animate={{
-                                scale: [1, 1.2, 1],
-                                rotate: [0, 5, -5, 0]
-                            }}
-                            transition={{
-                                duration: 2,
-                                repeat: Infinity,
-                                ease: "easeInOut"
+                            initial={{ scale: 0, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 0.5, delay: 0.3 }}
+                            className="absolute pointer-events-none"
+                            style={{
+                                right: '30px',
+                                top: `${yPosition}px`,
+                                transform: 'translateY(-50%)'
                             }}
                         >
-                            <Flame className="h-6 w-6 text-orange-500 drop-shadow-lg" fill="currentColor" />
+                            <motion.div
+                                animate={{
+                                    scale: [1, 1.2, 1],
+                                    rotate: [0, 5, -5, 0]
+                                }}
+                                transition={{
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut"
+                                }}
+                            >
+                                <Flame className="h-6 w-6 text-orange-500 drop-shadow-lg" fill="currentColor" />
+                            </motion.div>
                         </motion.div>
-                    </motion.div>
-                )}
+                    );
+                })()}
                 <div ref={copyrightRef} style={{ display: 'none' }} className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
             </div>
             <p className="mt-4 text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
