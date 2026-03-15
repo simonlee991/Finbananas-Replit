@@ -1,7 +1,7 @@
 import React, { useRef, useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceLine } from "recharts";
-import { TrendingUp, Download, Target, Flame } from "lucide-react";
+import { TrendingUp, Download, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -214,44 +214,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                     </AreaChart>
                     </ResponsiveContainer>
                 </div>
-                {fireTarget && !isNaN(parseFloat(fireTarget)) && data && data.length > 0 && (() => {
-                    const maxValue = Math.max(...data.map(d => d.value));
-                    const minValue = Math.min(...data.map(d => d.value));
-                    const targetValue = parseFloat(fireTarget);
-                    const range = maxValue - minValue;
-                    const chartHeight = 288; // h-72 = 18rem = 288px
-                    const topMargin = 10;
-                    const yPercentage = ((maxValue - targetValue) / range);
-                    const yPosition = topMargin + (yPercentage * chartHeight);
-                    
-                    return (
-                        <motion.div
-                            initial={{ scale: 0, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            transition={{ duration: 0.5, delay: 0.3 }}
-                            className="absolute pointer-events-none z-10"
-                            style={{
-                                right: '30px',
-                                top: `${yPosition}px`,
-                                transform: 'translateY(-50%)'
-                            }}
-                        >
-                            <motion.div
-                                animate={{
-                                    scale: [1, 1.2, 1],
-                                    rotate: [0, 5, -5, 0]
-                                }}
-                                transition={{
-                                    duration: 2,
-                                    repeat: Infinity,
-                                    ease: "easeInOut"
-                                }}
-                            >
-                                <Flame className="h-7 w-7 text-orange-500 drop-shadow-lg" fill="currentColor" />
-                            </motion.div>
-                        </motion.div>
-                    );
-                })()}
+
                 <div ref={copyrightRef} style={{ display: 'none' }} className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
             </div>
             <p className="mt-4 text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
