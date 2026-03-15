@@ -4,8 +4,11 @@ import { Home, TrendingUp } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
+import { formatCurrency } from "@/components/utils/CurrencyConverter";
 
 export default function RentalYieldCalculator() {
+    const { baseCurrency } = useBaseCurrency();
     const [propertyPrice, setPropertyPrice] = useState("");
     const [monthlyRent, setMonthlyRent] = useState("");
 
@@ -27,7 +30,7 @@ export default function RentalYieldCalculator() {
                 <div className="grid gap-6">
                     <div>
                         <Label htmlFor="propertyPrice" className="text-slate-700 font-medium mb-2 block">
-                            Property Net Price ($)
+                            Property Net Price ({baseCurrency})
                         </Label>
                         <Input
                             id="propertyPrice"
@@ -41,7 +44,7 @@ export default function RentalYieldCalculator() {
 
                     <div>
                         <Label htmlFor="monthlyRent" className="text-slate-700 font-medium mb-2 block">
-                            Monthly Rental ($)
+                            Monthly Rental ({baseCurrency})
                         </Label>
                         <Input
                             id="monthlyRent"
@@ -68,7 +71,7 @@ export default function RentalYieldCalculator() {
                                 <div className="flex justify-between items-center py-3 border-b border-emerald-200">
                                     <span className="text-slate-600">Annual Rental Income</span>
                                     <span className="text-lg font-semibold text-slate-900">
-                                        ${annualRent.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                        {formatCurrency(annualRent, baseCurrency)}
                                     </span>
                                 </div>
                                 
