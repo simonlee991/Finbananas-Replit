@@ -1,7 +1,7 @@
 import React, { useRef, useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceLine } from "recharts";
-import { TrendingUp, Download, Target } from "lucide-react";
+import { TrendingUp, Download, Target, Flame } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -160,10 +160,10 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                 </div>
             </div>
             
-            <div ref={chartRef} className="bg-card dark:bg-slate-900 p-4">
+            <div ref={chartRef} className="bg-card dark:bg-slate-900 p-4 relative">
                 <div className="h-72">
                     <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                    <AreaChart data={data} margin={{ top: 10, right: 50, left: 0, bottom: 0 }}>
                         <defs>
                             <linearGradient id="netWorthGradient" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="5%" stopColor="#10b981" stopOpacity={0.2} />
@@ -221,6 +221,32 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                     </AreaChart>
                     </ResponsiveContainer>
                 </div>
+                {fireTarget && !isNaN(parseFloat(fireTarget)) && data && data.length > 0 && (
+                    <motion.div
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.5, delay: 0.3 }}
+                        className="absolute"
+                        style={{
+                            right: '40px',
+                            top: `calc(${((Math.max(...data.map(d => d.value)) - parseFloat(fireTarget)) / (Math.max(...data.map(d => d.value)) - Math.min(...data.map(d => d.value)))) * 100}% + 40px)`
+                        }}
+                    >
+                        <motion.div
+                            animate={{
+                                scale: [1, 1.2, 1],
+                                rotate: [0, 5, -5, 0]
+                            }}
+                            transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }}
+                        >
+                            <Flame className="h-6 w-6 text-orange-500 drop-shadow-lg" fill="currentColor" />
+                        </motion.div>
+                    </motion.div>
+                )}
                 <div ref={copyrightRef} style={{ display: 'none' }} className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
             </div>
             <p className="mt-4 text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
