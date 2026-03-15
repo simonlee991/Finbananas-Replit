@@ -67,7 +67,7 @@ export default function FIRECalculator() {
                 <CardTitle>FIRE Calculator</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
                     Calculate when you can achieve Financial Independence and Retire Early based on your savings and investment strategy.
-                    <span className="block mt-1 text-slate-600">💡 Example: You have $100,000 saved, save $30,000/year, and want to retire with $1,000,000 generating 4% annual income.</span>
+                    <span className="block mt-1 text-slate-600">💡 Example: You have {formatCurrency(100000, baseCurrency).replace('.00', '')} saved, save {formatCurrency(30000, baseCurrency).replace('.00', '')}/year, and want to retire with {formatCurrency(1000000, baseCurrency).replace('.00', '')} generating 4% annual income.</span>
                 </p>
             </CardHeader>
             <CardContent className="space-y-6">

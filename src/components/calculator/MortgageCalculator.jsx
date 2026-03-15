@@ -42,7 +42,7 @@ export default function MortgageCalculator() {
                 <CardTitle>Mortgage Affordability Calculator</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
                     Determine how much house you can afford based on your income and debts. 
-                    <span className="block mt-1 text-slate-600">💡 Example: You earn $80,000/year with $500/month in debt and have $50,000 saved for a down payment.</span>
+                    <span className="block mt-1 text-slate-600">💡 Example: You earn {formatCurrency(80000, baseCurrency).replace('.00', '')}/year with {formatCurrency(500, baseCurrency).replace('.00', '')}/month in debt and have {formatCurrency(50000, baseCurrency).replace('.00', '')} saved for a down payment.</span>
                 </p>
             </CardHeader>
             <CardContent className="space-y-6">

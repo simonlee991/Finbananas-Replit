@@ -63,7 +63,7 @@ export default function MortgageRepaymentCalculator() {
                 <CardTitle>Mortgage Repayment Calculator</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
                     Calculate your monthly mortgage payment and see how much you'll pay in principal vs. interest over time.
-                    <span className="block mt-1 text-slate-600">💡 Example: You're buying a home with a $300,000 loan at 3.5% interest for 30 years.</span>
+                    <span className="block mt-1 text-slate-600">💡 Example: You're buying a home with a {formatCurrency(300000, baseCurrency).replace('.00', '')} loan at 3.5% interest for 30 years.</span>
                 </p>
             </CardHeader>
             <CardContent className="space-y-6">

@@ -52,7 +52,7 @@ export default function DebtPayoffCalculator() {
                 <CardTitle>Debt Payoff Calculator</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
                     Find out how long it will take to pay off your debt and how much interest you'll pay.
-                    <span className="block mt-1 text-slate-600">💡 Example: You have $10,000 in credit card debt at 15% APR and can pay $300/month.</span>
+                    <span className="block mt-1 text-slate-600">💡 Example: You have {formatCurrency(10000, baseCurrency).replace('.00', '')} in credit card debt at 15% APR and can pay {formatCurrency(300, baseCurrency).replace('.00', '')}/month.</span>
                 </p>
             </CardHeader>
             <CardContent className="space-y-6">

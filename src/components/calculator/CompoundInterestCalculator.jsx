@@ -52,7 +52,7 @@ export default function CompoundInterestCalculator() {
                 <CardTitle>Compound Interest Calculator</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
                     See how your investments can grow over time with the power of compound interest.
-                    <span className="block mt-1 text-slate-600">💡 Example: You invest $10,000 initially, add $500/month, and earn 7% annual returns over 10 years.</span>
+                    <span className="block mt-1 text-slate-600">💡 Example: You invest {formatCurrency(10000, baseCurrency).replace('.00', '')} initially, add {formatCurrency(500, baseCurrency).replace('.00', '')}/month, and earn 7% annual returns over 10 years.</span>
                 </p>
             </CardHeader>
             <CardContent className="space-y-6">
