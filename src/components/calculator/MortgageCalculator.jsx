@@ -40,6 +40,10 @@ export default function MortgageCalculator() {
         <Card>
             <CardHeader>
                 <CardTitle>Mortgage Affordability Calculator</CardTitle>
+                <p className="text-sm text-slate-500 mt-2">
+                    Determine how much house you can afford based on your income and debts. 
+                    <span className="block mt-1 text-slate-600">💡 Example: You earn $80,000/year with $500/month in debt and have $50,000 saved for a down payment.</span>
+                </p>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

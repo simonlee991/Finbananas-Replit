@@ -25,6 +25,10 @@ export default function RentalYieldCalculator() {
                     <Home className="h-5 w-5 text-emerald-600" />
                     Rental Yield Calculator
                 </CardTitle>
+                <p className="text-sm text-slate-500 mt-2">
+                    Evaluate the return on investment for rental properties by calculating gross rental yield.
+                    <span className="block mt-1 text-slate-600">💡 Example: You're considering a $500,000 property that rents for $2,500/month.</span>
+                </p>
             </CardHeader>
             <CardContent className="p-6">
                 <div className="grid gap-6">
