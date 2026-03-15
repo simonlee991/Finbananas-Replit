@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Calculator as CalcIcon, Home, TrendingUp, CreditCard, DollarSign, Car, Flame } from "lucide-react";
+import { Calculator as CalcIcon, Home, TrendingUp, CreditCard, DollarSign, Building2, Flame } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import MortgageCalculator from "@/components/calculator/MortgageCalculator";
 import MortgageRepaymentCalculator from "@/components/calculator/MortgageRepaymentCalculator";
 import CompoundInterestCalculator from "@/components/calculator/CompoundInterestCalculator";
 import DebtPayoffCalculator from "@/components/calculator/DebtPayoffCalculator";
-import CarLoanCalculator from "@/components/calculator/CarLoanCalculator";
+import RentalYieldCalculator from "@/components/calculator/RentalYieldCalculator";
 import FIRECalculator from "@/components/calculator/FIRECalculator";
 
 export default function Calculator() {
@@ -25,11 +25,11 @@ export default function Calculator() {
                 "price": "0",
                 "priceCurrency": "USD"
             },
-            "description": "Free online financial calculators including mortgage affordability, mortgage repayment, car loan, debt payoff, compound interest, and FIRE (Financial Independence Retire Early) calculators.",
+            "description": "Free online financial calculators including mortgage affordability, mortgage repayment, rental yield, debt payoff, compound interest, and FIRE (Financial Independence Retire Early) calculators.",
             "featureList": [
                 "Mortgage Affordability Calculator",
                 "Mortgage Repayment Calculator",
-                "Car Loan Calculator",
+                "Rental Yield Calculator",
                 "Debt Payoff Calculator",
                 "Compound Interest Calculator",
                 "FIRE Calculator"
@@ -51,7 +51,7 @@ export default function Calculator() {
             metaDescription.name = "description";
             document.head.appendChild(metaDescription);
         }
-        metaDescription.content = "Free online financial calculators for mortgage affordability, mortgage repayment, car loans, debt payoff, compound interest, and FIRE calculations. Plan your financial future today.";
+        metaDescription.content = "Free online financial calculators for mortgage affordability, mortgage repayment, rental yield, debt payoff, compound interest, and FIRE calculations. Plan your financial future today.";
 
         // Add canonical URL
         let canonicalLink = document.querySelector('link[rel="canonical"]');
@@ -70,7 +70,7 @@ export default function Calculator() {
     const calculators = [
         { id: "mortgage", name: "Mortgage Affordability", icon: Home },
         { id: "repayment", name: "Mortgage Repayment", icon: DollarSign },
-        { id: "carloan", name: "Car Loan", icon: Car },
+        { id: "rental", name: "Rental Yield", icon: Building2 },
         { id: "debt", name: "Debt Payoff", icon: CreditCard },
         { id: "compound", name: "Compound Interest", icon: TrendingUp },
         { id: "fire", name: "FIRE", icon: Flame }
@@ -133,7 +133,7 @@ export default function Calculator() {
                     {activeCalc === "repayment" && <MortgageRepaymentCalculator />}
                     {activeCalc === "compound" && <CompoundInterestCalculator />}
                     {activeCalc === "debt" && <DebtPayoffCalculator />}
-                    {activeCalc === "carloan" && <CarLoanCalculator />}
+                    {activeCalc === "rental" && <RentalYieldCalculator />}
                     {activeCalc === "fire" && <FIRECalculator />}
                 </motion.div>
             </div>
