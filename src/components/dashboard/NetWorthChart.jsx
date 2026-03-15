@@ -1,4 +1,4 @@
-import React, { useRef, useState, useMemo } from "react";
+import React, { useRef, useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceLine } from "recharts";
 import { TrendingUp, Download, Target } from "lucide-react";
@@ -6,11 +6,52 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import html2canvas from "html2canvas";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", currencySymbol = "$" }) => {
     const chartRef = useRef(null);
     const copyrightRef = useRef(null);
     const [fireTarget, setFireTarget] = useState("");
+    const queryClient = useQueryClient();
+
+    const { data: userSettings } = useQuery({
+        queryKey: ['userSettings'],
+        queryFn: async () => {
+            const settings = await base44.entities.UserSettings.list();
+            return settings[0] || null;
+        }
+    });
+
+    const updateSettingsMutation = useMutation({
+        mutationFn: async (fireTargetValue) => {
+            if (userSettings?.id) {
+                await base44.entities.UserSettings.update(userSettings.id, {
+                    fire_target: fireTargetValue
+                });
+            } else {
+                await base44.entities.UserSettings.create({
+                    fire_target: fireTargetValue
+                });
+            }
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['userSettings'] });
+        }
+    });
+
+    useEffect(() => {
+        if (userSettings?.fire_target) {
+            setFireTarget(userSettings.fire_target.toString());
+        }
+    }, [userSettings]);
+
+    const handleFireTargetChange = (value) => {
+        setFireTarget(value);
+        if (value && !isNaN(parseFloat(value))) {
+            updateSettingsMutation.mutate(parseFloat(value));
+        }
+    };
 
     const handleDownload = async () => {
         if (!chartRef.current) return;
@@ -94,7 +135,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                             type="number"
                             placeholder="e.g., 1000000"
                             value={fireTarget}
-                            onChange={(e) => setFireTarget(e.target.value)}
+                            onChange={(e) => handleFireTargetChange(e.target.value)}
                             className="bg-white dark:bg-slate-900 border-purple-200 dark:border-purple-800 focus:ring-purple-500"
                         />
                     </div>
