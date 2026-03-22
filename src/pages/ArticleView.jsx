@@ -19,8 +19,6 @@ function ShareButtons({ article }) {
     const shareUrl = `${functionBase}/api/f/articleShare?slug=${article.slug}`;
     const encodedUrl = encodeURIComponent(shareUrl);
     const text = encodeURIComponent(article.title);
-    const text = encodeURIComponent(article.title);
-    const encodedUrl = encodeURIComponent(url);
 
     const handleCopy = () => {
         navigator.clipboard.writeText(articleUrl);
