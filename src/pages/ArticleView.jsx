@@ -19,7 +19,6 @@ function ShareButtons({ article }) {
     const shareUrl = `${functionBase}/api/f/articleShare?slug=${article.slug}`;
     const encodedUrl = encodeURIComponent(shareUrl);
     const text = encodeURIComponent(article.title);
-    const url = articleUrl;
     const text = encodeURIComponent(article.title);
     const encodedUrl = encodeURIComponent(url);
 
