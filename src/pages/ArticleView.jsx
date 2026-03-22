@@ -15,8 +15,10 @@ import { motion } from "framer-motion";
 function ShareButtons({ article }) {
     const [copied, setCopied] = useState(false);
     const articleUrl = `https://www.finbananas.com/Article/${article.slug}`;
-    const functionBase = appParams.appBaseUrl || 'https://www.finbananas.com';
-    const shareUrl = `${functionBase}/api/f/articleShare?slug=${article.slug}`;
+    const functionBase = import.meta.env.VITE_BASE44_APP_BASE_URL || appParams.appBaseUrl;
+    const shareUrl = functionBase
+        ? `${functionBase}/api/f/articleShare?slug=${article.slug}`
+        : articleUrl;
     const encodedUrl = encodeURIComponent(shareUrl);
     const text = encodeURIComponent(article.title);
 
