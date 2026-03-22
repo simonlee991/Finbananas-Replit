@@ -7,20 +7,24 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Clock, Calendar, ChevronRight, Link2, Check } from "lucide-react";
 import { useState } from "react";
+import { appParams } from "@/lib/app-params";
 import { format } from "date-fns";
 import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
 
 function ShareButtons({ article }) {
     const [copied, setCopied] = useState(false);
-    const shareUrl = `https://www.finbananas.com/Article/${article.slug}`;
-    const ogUrl = encodeURIComponent(`${import.meta.env.VITE_API_URL || ''}/api/f/articleShare?slug=${article.slug}`);
-    const url = shareUrl;
+    const articleUrl = `https://www.finbananas.com/Article/${article.slug}`;
+    const functionBase = appParams.appBaseUrl || 'https://www.finbananas.com';
+    const shareUrl = `${functionBase}/api/f/articleShare?slug=${article.slug}`;
+    const encodedUrl = encodeURIComponent(shareUrl);
+    const text = encodeURIComponent(article.title);
+    const url = articleUrl;
     const text = encodeURIComponent(article.title);
     const encodedUrl = encodeURIComponent(url);
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(url);
+        navigator.clipboard.writeText(articleUrl);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
