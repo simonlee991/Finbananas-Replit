@@ -15,13 +15,13 @@ import { motion } from "framer-motion";
 function ShareButtons({ article }) {
     const [copied, setCopied] = useState(false);
     const articleUrl = `https://www.finbananas.com/Article/${article.slug}`;
-    // Use the Base44 backend API URL (appBaseUrl) so social crawlers
-    // hit the actual function endpoint, not the React SPA
-    const appBaseUrl = appParams.appBaseUrl || import.meta.env.VITE_BASE44_APP_BASE_URL || 'https://69a002fd07319414f5436caf.base44.app';
+    // The backend function at Base44 serves proper OG meta tags for social crawlers.
+    // This must always point to the Base44 domain — never the React SPA domain.
+    const backendBase = 'https://69a002fd07319414f5436caf.base44.app';
     const imageParam = article.cover_image ? `&image=${encodeURIComponent(article.cover_image)}` : '';
     const titleParam = `&title=${encodeURIComponent(article.title)}`;
     const descParam = article.excerpt ? `&desc=${encodeURIComponent(article.excerpt)}` : '';
-    const shareUrl = `${appBaseUrl}/api/f/articleShare?slug=${article.slug}${imageParam}${titleParam}${descParam}`;
+    const shareUrl = `${backendBase}/api/f/articleShare?slug=${article.slug}${imageParam}${titleParam}${descParam}`;
     const encodedUrl = encodeURIComponent(shareUrl);
     const text = encodeURIComponent(article.title);
 
