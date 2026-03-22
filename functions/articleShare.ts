@@ -42,7 +42,6 @@ Deno.serve(async (req) => {
         const description = escapeHtml(article.excerpt || '');
         const imageUrl = escapeHtml(image);
         const safeArticleUrl = escapeHtml(articleUrl);
-        const safeArticleUrl = escapeHtml(articleUrl);
 
         const html = `<!DOCTYPE html>
 <html>
