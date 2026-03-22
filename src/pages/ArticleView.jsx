@@ -15,9 +15,11 @@ import { motion } from "framer-motion";
 function ShareButtons({ article }) {
     const [copied, setCopied] = useState(false);
     const articleUrl = `https://www.finbananas.com/Article/${article.slug}`;
-    // appBaseUrl is the Base44 backend domain where functions are actually hosted
-    const shareUrl = appParams.appBaseUrl
-        ? `${appParams.appBaseUrl}/api/f/articleShare?slug=${article.slug}`
+    // Use the Base44 backend API URL (appBaseUrl) so social crawlers
+    // hit the actual function endpoint, not the React SPA
+    const appBaseUrl = appParams.appBaseUrl || import.meta.env.VITE_BASE44_APP_BASE_URL;
+    const shareUrl = appBaseUrl
+        ? `${appBaseUrl}/api/f/articleShare?slug=${article.slug}`
         : `https://www.finbananas.com/Article/${article.slug}`;
     const encodedUrl = encodeURIComponent(shareUrl);
     const text = encodeURIComponent(article.title);
