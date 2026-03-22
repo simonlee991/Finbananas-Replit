@@ -37,9 +37,10 @@ Deno.serve(async (req) => {
         // Allow overriding image/title via query params (passed directly from the frontend)
         const imageOverride = url.searchParams.get('image');
         const titleOverride = url.searchParams.get('title');
+        const descOverride = url.searchParams.get('desc');
         const image = imageOverride || article.cover_image || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png";
         const title = escapeHtml(titleOverride || article.title);
-        const description = escapeHtml(article.excerpt || '');
+        const description = escapeHtml(descOverride || article.excerpt || '');
         const imageUrl = escapeHtml(image);
         const safeArticleUrl = escapeHtml(articleUrl);
 
