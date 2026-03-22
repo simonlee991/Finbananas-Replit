@@ -17,12 +17,11 @@ function ShareButtons({ article }) {
     const articleUrl = `https://www.finbananas.com/Article/${article.slug}`;
     // Use the Base44 backend API URL (appBaseUrl) so social crawlers
     // hit the actual function endpoint, not the React SPA
-    const appBaseUrl = appParams.appBaseUrl || import.meta.env.VITE_BASE44_APP_BASE_URL;
+    const appBaseUrl = appParams.appBaseUrl || import.meta.env.VITE_BASE44_APP_BASE_URL || 'https://69a002fd07319414f5436caf.base44.app';
     const imageParam = article.cover_image ? `&image=${encodeURIComponent(article.cover_image)}` : '';
     const titleParam = `&title=${encodeURIComponent(article.title)}`;
-    const shareUrl = appBaseUrl
-        ? `${appBaseUrl}/api/f/articleShare?slug=${article.slug}${imageParam}${titleParam}`
-        : `https://www.finbananas.com/Article/${article.slug}`;
+    const descParam = article.excerpt ? `&desc=${encodeURIComponent(article.excerpt)}` : '';
+    const shareUrl = `${appBaseUrl}/api/f/articleShare?slug=${article.slug}${imageParam}${titleParam}${descParam}`;
     const encodedUrl = encodeURIComponent(shareUrl);
     const text = encodeURIComponent(article.title);
 
