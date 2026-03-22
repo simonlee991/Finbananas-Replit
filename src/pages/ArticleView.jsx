@@ -5,7 +5,8 @@ import { base44 } from "@/api/base44Client";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Clock, Calendar, ChevronRight } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, ChevronRight, Link2, Check } from "lucide-react";
+import { useState } from "react";
 import { format } from "date-fns";
 import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
@@ -221,19 +222,22 @@ export default function ArticleView() {
                             {article.title}
                         </h1>
                         
-                        <div className="flex items-center gap-6 text-sm text-slate-500 mb-8 pb-8 border-b">
-                            {article.published_date && (
-                                <div className="flex items-center gap-2">
-                                    <Calendar className="h-4 w-4" />
-                                    {format(new Date(article.published_date), 'MMMM d, yyyy')}
-                                </div>
-                            )}
-                            {article.read_time && (
-                                <div className="flex items-center gap-2">
-                                    <Clock className="h-4 w-4" />
-                                    {article.read_time} min read
-                                </div>
-                            )}
+                        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-8 border-b">
+                            <div className="flex items-center gap-6 text-sm text-slate-500">
+                                {article.published_date && (
+                                    <div className="flex items-center gap-2">
+                                        <Calendar className="h-4 w-4" />
+                                        {format(new Date(article.published_date), 'MMMM d, yyyy')}
+                                    </div>
+                                )}
+                                {article.read_time && (
+                                    <div className="flex items-center gap-2">
+                                        <Clock className="h-4 w-4" />
+                                        {article.read_time} min read
+                                    </div>
+                                )}
+                            </div>
+                            <ShareButtons article={article} />
                         </div>
 
                         <div className="prose prose-slate max-w-none prose-headings:text-slate-900 prose-p:text-slate-700 prose-a:text-emerald-600 prose-strong:text-slate-900 prose-p:text-justify prose-headings:font-bold">
