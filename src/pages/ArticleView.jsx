@@ -15,7 +15,10 @@ import { motion } from "framer-motion";
 function ShareButtons({ article }) {
     const [copied, setCopied] = useState(false);
     const articleUrl = `https://www.finbananas.com/Article/${article.slug}`;
-    const shareUrl = `https://www.finbananas.com/functions/articleShare?slug=${article.slug}`;
+    // appBaseUrl is the Base44 backend domain where functions are actually hosted
+    const shareUrl = appParams.appBaseUrl
+        ? `${appParams.appBaseUrl}/api/f/articleShare?slug=${article.slug}`
+        : `https://www.finbananas.com/Article/${article.slug}`;
     const encodedUrl = encodeURIComponent(shareUrl);
     const text = encodeURIComponent(article.title);
 
