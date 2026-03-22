@@ -7,26 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Clock, Calendar, ChevronRight, Link2, Check } from "lucide-react";
 import { useState } from "react";
-import { appParams } from "@/lib/app-params";
 import { format } from "date-fns";
 import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
 
 function ShareButtons({ article }) {
     const [copied, setCopied] = useState(false);
-    const articleUrl = `https://www.finbananas.com/Article/${article.slug}`;
-    // The backend function at Base44 serves proper OG meta tags for social crawlers.
-    // This must always point to the Base44 domain — never the React SPA domain.
-    const backendBase = 'https://69a002fd07319414f5436caf.base44.app';
-    const imageParam = article.cover_image ? `&image=${encodeURIComponent(article.cover_image)}` : '';
-    const titleParam = `&title=${encodeURIComponent(article.title)}`;
-    const descParam = article.excerpt ? `&desc=${encodeURIComponent(article.excerpt)}` : '';
-    const shareUrl = `${backendBase}/api/f/articleShare?slug=${article.slug}${imageParam}${titleParam}${descParam}`;
-    const encodedUrl = encodeURIComponent(shareUrl);
+    const url = `https://www.finbananas.com/Article/${article.slug}`;
     const text = encodeURIComponent(article.title);
+    const encodedUrl = encodeURIComponent(url);
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(articleUrl);
+        navigator.clipboard.writeText(url);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
