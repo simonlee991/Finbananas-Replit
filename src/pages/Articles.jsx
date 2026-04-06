@@ -82,12 +82,12 @@ export default function Articles() {
   });
 
   const categoryColors = {
-    financial_planning: "bg-blue-100 text-blue-700",
-    investing: "bg-green-100 text-green-700",
-    budgeting: "bg-purple-100 text-purple-700",
-    retirement: "bg-amber-100 text-amber-700",
-    debt_management: "bg-red-100 text-red-700",
-    general: "bg-slate-100 text-slate-700"
+      financial_planning: "bg-blue-100 text-blue-800",
+      investing: "bg-emerald-100 text-emerald-800",
+      budgeting: "bg-purple-100 text-purple-800",
+      retirement: "bg-amber-100 text-amber-800",
+      debt_management: "bg-red-100 text-red-800",
+      general: "bg-slate-100 text-slate-700"
   };
 
   const categoryLabels = {
@@ -99,32 +99,36 @@ export default function Articles() {
     general: "General"
   };
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-emerald-50 py-12 px-4 sm:px-6 lg:px-8">
+    return (
+        <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8" style={{ background: 'linear-gradient(160deg, #f8f4e8 0%, #fdf9f0 50%, #f0f4ff 100%)' }}>
+            <div className="w-full h-2 mb-8" style={{ background: 'repeating-linear-gradient(90deg, #cc0001 0px, #cc0001 20px, #010066 20px, #010066 40px, #ffd700 40px, #ffd700 60px)' }} />
             <div className="max-w-7xl mx-auto">
                 <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12">
-          
-                    <h1 className="text-4xl font-bold text-slate-900 mb-4">Financial Articles & Insights</h1>
-                    
-
-          
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-center mb-12"
+                >
+                    <div className="inline-flex items-center gap-2 mb-4 px-4 py-1 rounded-full text-sm font-semibold" style={{ background: '#ffd700', color: '#010066' }}>
+                        🇲🇾 Artikel Kewangan
+                    </div>
+                    <h1 className="text-4xl font-bold mb-4" style={{ color: '#010066' }}>Financial Articles & Insights</h1>
+                    <p className="text-lg mb-4" style={{ color: '#4a4a6a' }}>
+                        Expert advice and tips to help you master your finances
+                    </p>
                     <div className="flex flex-wrap gap-3 justify-center text-sm">
-                        <Link to="/Calculator" className="text-emerald-600 hover:text-emerald-700 underline">
+                        <Link to="/Calculator" className="hover:underline font-medium" style={{ color: '#010066' }}>
                             🧮 Try Our Financial Calculators
                         </Link>
-                        <Link to="/AboutUs" className="text-slate-600 hover:text-slate-700 underline">
+                        <Link to="/AboutUs" className="hover:underline font-medium" style={{ color: '#cc0001' }}>
                             About Us
                         </Link>
                     </div>
                 </motion.div>
 
-                {isLoading ?
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                        {[1, 2, 3, 4, 5, 6].map((i) =>
-          <Card key={i} className="animate-pulse">
+                {isLoading ? (
+                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        {[1, 2, 3, 4, 5, 6].map(i => (
+                            <Card key={i} className="animate-pulse">
                                 <div className="h-48 bg-slate-200 rounded-t-lg" />
                                 <CardHeader>
                                     <div className="h-4 bg-slate-200 rounded w-20 mb-2" />
@@ -135,42 +139,42 @@ export default function Articles() {
                                     <div className="h-4 bg-slate-200 rounded w-3/4" />
                                 </CardContent>
                             </Card>
-          )}
-                    </div> :
-        articles.length === 0 ?
-        <div className="text-center py-12">
+                        ))}
+                    </div>
+                ) : articles.length === 0 ? (
+                    <div className="text-center py-12">
                         <p className="text-slate-500 text-lg">No articles published yet. Check back soon!</p>
-                    </div> :
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          
-                        {articles.map((article, index) =>
-          <motion.div
-            key={article.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}>
-            
+                    </div>
+                ) : (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+                    >
+                        {articles.map((article, index) => (
+                            <motion.div
+                                key={article.id}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: index * 0.1 }}
+                            >
                                 <Link to={createPageUrl(`Article/${article.slug}`)}>
-                                    <Card className="h-full hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden">
-                                        {article.cover_image &&
-                <div className="h-48 overflow-hidden">
+                                    <Card className="h-full hover:shadow-xl transition-all duration-300 cursor-pointer group overflow-hidden border-t-2" style={{ borderTopColor: '#010066' }}>
+                                        {article.cover_image && (
+                                            <div className="h-48 overflow-hidden">
                                                 <img
-                    src={article.cover_image}
-                    alt={article.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                  
+                                                    src={article.cover_image}
+                                                    alt={article.title}
+                                                    loading="lazy"
+                                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                                />
                                             </div>
-                }
+                                        )}
                                         <CardHeader className="pb-3">
                                             <Badge className={`w-fit mb-3 ${categoryColors[article.category]}`}>
                                                 {categoryLabels[article.category]}
                                             </Badge>
-                                            <CardTitle className="group-hover:text-emerald-600 transition-colors line-clamp-2 text-lg leading-tight">
+                                            <CardTitle className="transition-colors line-clamp-2 text-lg leading-tight group-hover:text-blue-900">
                                                 {article.title}
                                             </CardTitle>
                                         </CardHeader>
@@ -180,29 +184,29 @@ export default function Articles() {
                                         <CardFooter className="pt-4 border-t border-slate-100">
                                             <div className="flex items-center justify-between w-full text-xs text-slate-500">
                                                 <div className="flex items-center gap-3">
-                                                    {article.published_date &&
-                      <div className="flex items-center gap-1.5">
+                                                    {article.published_date && (
+                                                        <div className="flex items-center gap-1.5">
                                                             <Calendar className="h-3.5 w-3.5" />
                                                             <span>{format(new Date(article.published_date), 'MMM d, yyyy')}</span>
                                                         </div>
-                      }
-                                                    {article.read_time &&
-                      <div className="flex items-center gap-1.5">
+                                                    )}
+                                                    {article.read_time && (
+                                                        <div className="flex items-center gap-1.5">
                                                             <Clock className="h-3.5 w-3.5" />
                                                             <span>{article.read_time} min read</span>
                                                         </div>
-                      }
+                                                    )}
                                                 </div>
-                                                <ArrowRight className="h-4 w-4 text-emerald-600 group-hover:translate-x-1 transition-transform" />
+                                                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" style={{ color: '#cc0001' }} />
                                             </div>
                                         </CardFooter>
                                     </Card>
                                 </Link>
                             </motion.div>
-          )}
+                        ))}
                     </motion.div>
-        }
+                )}
             </div>
-        </div>);
-
+        </div>
+    );
 }
