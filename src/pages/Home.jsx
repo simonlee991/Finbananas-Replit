@@ -144,12 +144,6 @@ export default function Home() {
                         animate={{ opacity: 1, y: 0 }}
                         className="text-center"
                     >
-                        {/* Malaysian crescent & star motif */}
-                        <div className="flex items-center justify-center gap-3 mb-6">
-                            <span className="text-4xl">🌙</span>
-                            <span className="text-2xl font-bold tracking-widest uppercase" style={{ color: '#010066', letterSpacing: '0.3em' }}>Malaysia Boleh</span>
-                            <span className="text-4xl">⭐</span>
-                        </div>
 
                         <h1 className="text-4xl md:text-6xl font-bold mb-6" style={{ color: '#010066' }}>
                             Your Trusted Financial
