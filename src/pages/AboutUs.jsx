@@ -186,7 +186,7 @@ export default function AboutUs() {
                                 <Button className="font-bold" style={{ background: '#ffd700', color: '#010066' }}>
                                     <Link to={createPageUrl("Calculator")}>Try Our Calculators</Link>
                                 </Button>
-                                <Button variant="outline" className="text-white border-white hover:bg-white hover:text-blue-900">
+                                <Button variant="outline" style={{ color: '#ffd700', borderColor: '#ffd700' }} className="hover:bg-yellow-400 hover:text-blue-900">
                                     <Link to={createPageUrl("Articles")}>Read Financial Articles</Link>
                                 </Button>
                             </div>
