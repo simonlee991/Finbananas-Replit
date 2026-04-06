@@ -100,15 +100,19 @@ export default function Articles() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 to-emerald-50 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
+        <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8" style={{ background: 'linear-gradient(160deg, #f8f4e8 0%, #fdf9f0 50%, #f0f4ff 100%)' }}>
+            <div className="w-full h-2 mb-8" style={{ background: 'repeating-linear-gradient(90deg, #cc0001 0px, #cc0001 20px, #010066 20px, #010066 40px, #ffd700 40px, #ffd700 60px)' }} />
+        <div className="max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="text-center mb-12"
                 >
-                    <h1 className="text-4xl font-bold text-slate-900 mb-4">Financial Articles & Insights</h1>
-                    <p className="text-lg text-slate-600 mb-4">
+                    <div className="inline-flex items-center gap-2 mb-4 px-4 py-1 rounded-full text-sm font-semibold" style={{ background: '#ffd700', color: '#010066' }}>
+                        🇲🇾 Artikel Kewangan
+                    </div>
+                    <h1 className="text-4xl font-bold mb-4" style={{ color: '#010066' }}>Financial Articles & Insights</h1>
+                    <p className="text-lg mb-4" style={{ color: '#4a4a6a' }}>
                         Expert advice and tips to help you master your finances
                     </p>
                     <div className="flex flex-wrap gap-3 justify-center text-sm">

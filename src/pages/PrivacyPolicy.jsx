@@ -44,31 +44,31 @@ export default function PrivacyPolicy() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-slate-50 p-4 md:p-8">
+        <div className="min-h-screen p-4 md:p-8" style={{ background: 'linear-gradient(160deg, #f8f4e8 0%, #fdf9f0 50%, #f0f4ff 100%)' }}>
+            <div className="w-full h-2 mb-6" style={{ background: 'repeating-linear-gradient(90deg, #cc0001 0px, #cc0001 20px, #010066 20px, #010066 40px, #ffd700 40px, #ffd700 60px)' }} />
             <div className="max-w-4xl mx-auto">
-
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white rounded-xl shadow-sm p-6 md:p-8"
+                    className="bg-white rounded-xl shadow-sm p-6 md:p-8 border-t-4" style={{ borderTopColor: '#010066' }}
                 >
                     <div className="flex items-center gap-3 mb-6">
-                        <Shield className="h-8 w-8 text-emerald-600" />
-                        <h1 className="text-3xl font-bold text-slate-900">Privacy Policy</h1>
+                        <Shield className="h-8 w-8" style={{ color: '#010066' }} />
+                        <h1 className="text-3xl font-bold" style={{ color: '#010066' }}>Privacy Policy</h1>
                     </div>
                     
                     <p className="text-sm text-slate-500 mb-8">Last updated: March 10, 2026</p>
 
                     <div className="prose prose-slate max-w-none space-y-6">
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">1. Information We Collect</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>1. Information We Collect</h2>
                             <p className="text-slate-600 leading-relaxed">
                                 We collect information you provide directly to us when you create an account, including your name, email address, and financial data you choose to input into our application. This information is necessary to provide you with our financial management services.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">2. How We Use Your Information</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>2. How We Use Your Information</h2>
                             <p className="text-slate-600 leading-relaxed mb-3">
                                 We use the information we collect to:
                             </p>
@@ -82,21 +82,21 @@ export default function PrivacyPolicy() {
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">3. Data Security</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>3. Data Security</h2>
                             <p className="text-slate-600 leading-relaxed">
                                 We implement industry-standard security measures to protect your personal and financial information. Your data is encrypted both in transit and at rest. We regularly review and update our security practices to ensure the highest level of protection.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">4. Data Sharing</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>4. Data Sharing</h2>
                             <p className="text-slate-600 leading-relaxed">
                                 We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following circumstances: with your consent, to comply with legal obligations, or to protect our rights and safety.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">5. Your Rights</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>5. Your Rights</h2>
                             <p className="text-slate-600 leading-relaxed mb-3">
                                 You have the right to:
                             </p>
@@ -110,28 +110,28 @@ export default function PrivacyPolicy() {
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">6. Cookies and Tracking</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>6. Cookies and Tracking</h2>
                             <p className="text-slate-600 leading-relaxed">
                                 We use cookies and similar tracking technologies to enhance your experience, analyze usage, and maintain session security. You can control cookie preferences through your browser settings.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">7. Children's Privacy</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>7. Children's Privacy</h2>
                             <p className="text-slate-600 leading-relaxed">
                                 Our services are not intended for individuals under the age of 18. We do not knowingly collect personal information from children.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">8. Changes to This Policy</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>8. Changes to This Policy</h2>
                             <p className="text-slate-600 leading-relaxed">
                                 We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-slate-900 mb-3">9. Contact Us</h2>
+                            <h2 className="text-xl font-semibold mb-3" style={{ color: '#010066' }}>9. Contact Us</h2>
                             <p className="text-slate-600 leading-relaxed">
                                 If you have any questions about this Privacy Policy, please contact us through the app's support channels.
                             </p>
