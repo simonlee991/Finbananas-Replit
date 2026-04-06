@@ -106,7 +106,7 @@ export default function AboutUs() {
                     <div className="space-y-6">
                         <div className="bg-white rounded-xl p-8 shadow-sm border-l-4" style={{ borderLeftColor: '#010066' }}>
                             <h2 className="text-2xl font-semibold mb-4" style={{ color: '#010066' }}>Who We Are</h2>
-                            <p className="text-slate-600 leading-relaxed">FinBananas is , designed to help individuals take control of their financial future. We believe that everyone deserves access to powerful financial planning tools, regardless of their background or experience level. 
+                            <p className="text-slate-600 leading-relaxed">FinBananas is founded by Simon Lee, a Malaysian who had struggled to keep track of one's financial portfolio. Over the years of tracking income, expenses, and net worth in excelsheet, Simon created FinBananas. This allow users to take control of their financial future. Simon strongly believes that everyone deserves access to powerful financial planning tools, regardless of their background or experience level. 
 
 
               </p>
