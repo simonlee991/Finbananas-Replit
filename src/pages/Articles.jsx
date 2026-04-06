@@ -108,9 +108,6 @@ export default function Articles() {
                     animate={{ opacity: 1, y: 0 }}
                     className="text-center mb-12"
                 >
-                    <div className="inline-flex items-center gap-2 mb-4 px-4 py-1 rounded-full text-sm font-semibold" style={{ background: '#ffd700', color: '#010066' }}>
-                        🇲🇾 Artikel Kewangan
-                    </div>
                     <h1 className="text-4xl font-bold mb-4" style={{ color: '#010066' }}>Financial Articles & Insights</h1>
                     <p className="text-lg mb-4" style={{ color: '#4a4a6a' }}>
                         Expert advice and tips to help you master your finances
