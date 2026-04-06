@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useCallback } from "react";
+import { useLanguage } from "@/lib/LanguageContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPageUrl } from "@/utils";
@@ -18,26 +19,26 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 
-const navigation = [
-    { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
-    { name: "Transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
-    { name: "Net Worth", page: "NetWorth", icon: Scale, requiresAuth: true },
-    { name: "Investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
-    { name: "Calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
-    { name: "Advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
-    { name: "Settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
-    { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
+const navKeys = [
+    { key: "nav_dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
+    { key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
+    { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
+    { key: "nav_investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
+    { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
+    { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
+    { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
+    { key: "nav_admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
-const bottomTabs = [
-    { name: "Dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
-    { name: "Transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
-    { name: "Net Worth", page: "NetWorth", icon: Scale, requiresAuth: true },
-    { name: "Investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
-    { name: "Calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
-    { name: "Advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
-    { name: "Settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
-    { name: "Admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
+const bottomTabKeys = [
+    { key: "nav_dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
+    { key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
+    { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
+    { key: "nav_investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
+    { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
+    { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
+    { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
+    { key: "nav_admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
 const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Calculator", "Advisor", "Settings"];
@@ -48,12 +49,9 @@ const scrollPositions = {};
 const isMobile = () => typeof window !== 'undefined' && window.innerWidth < 768;
 
 export default function Layout({ children, currentPageName }) {
-    const location = useLocation();
-    const navigate = useNavigate();
-    const scrollContainerRef = useRef(null);
-    const prevPageRef = useRef(currentPageName);
-    const directionRef = useRef(1); // 1 = forward (right-to-left), -1 = back (left-to-right)
-    const prevUserRef = useRef(null);
+    const { t } = useLanguage();
+    const navigation = navKeys.map(item => ({ ...item, name: t(item.key) }));
+    const bottomTabs = bottomTabKeys.map(item => ({ ...item, name: t(item.key) }));
 
     const { data: user } = useQuery({
         queryKey: ['currentUser'],
@@ -156,8 +154,7 @@ export default function Layout({ children, currentPageName }) {
         }
     }, [user, accessRecords, currentPageName, isAdmin]);
 
-    const visibleNavItems = navigation;
-    const visibleBottomTabs = bottomTabs;
+
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
@@ -172,7 +169,7 @@ export default function Layout({ children, currentPageName }) {
                     </div>
                     
                     <nav className="flex-1 px-4 space-y-1">
-                        {visibleNavItems.filter(item => !item.adminOnly || isAdmin).map((item) => {
+                        {navigation.filter(item => !item.adminOnly || isAdmin).map((item) => {
                             const isActive = currentPageName === item.page;
                             const allowed = isPageAllowed(item.page, item.requiresAuth);
                             if (!allowed) {
@@ -219,25 +216,25 @@ export default function Layout({ children, currentPageName }) {
                                 to={createPageUrl("Articles")}
                                 className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
                             >
-                                Articles
+                                {t('nav_articles')}
                             </Link>
                             <Link
                                 to={createPageUrl("AboutUs")}
                                 className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
                             >
-                                About Us
+                                {t('nav_about')}
                             </Link>
                             <Link
                                 to={createPageUrl("PrivacyPolicy")}
                                 className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
                             >
-                                Privacy Policy
+                                {t('nav_privacy')}
                             </Link>
                             <Link
                                 to={createPageUrl("TermsOfService")}
                                 className="text-xs text-slate-500 hover:text-slate-700 transition-colors"
                             >
-                                Terms of Service
+                                {t('nav_terms')}
                             </Link>
                         </div>
                         {user ? (
@@ -247,7 +244,7 @@ export default function Layout({ children, currentPageName }) {
                                 className="w-full justify-start text-slate-500 hover:text-slate-900"
                             >
                                 <LogOut className="h-4 w-4 mr-3" />
-                                Sign Out
+                                {t('nav_signout')}
                             </Button>
                         ) : (
                             <Button
@@ -256,7 +253,7 @@ export default function Layout({ children, currentPageName }) {
                                 className="w-full justify-start text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                             >
                                 <LogOut className="h-4 w-4 mr-3" />
-                                Sign In
+                                {t('nav_signin')}
                             </Button>
                         )}
                     </div>
@@ -281,7 +278,7 @@ export default function Layout({ children, currentPageName }) {
                             className="flex items-center gap-1 text-slate-700 dark:text-slate-200 -ml-2 px-2"
                         >
                             <ChevronLeft className="h-5 w-5" />
-                            <span className="font-medium">Back</span>
+                            <span className="font-medium">{t('nav_back')}</span>
                         </Button>
                     )}
                     {user ? (
@@ -311,7 +308,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Mobile Bottom Tab Bar */}
             <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar">
                 <div className="flex">
-                    {visibleBottomTabs.filter(item => !item.adminOnly || isAdmin).map((item) => {
+                    {bottomTabs.filter(item => !item.adminOnly || isAdmin).map((item) => {
                         const isActive = currentPageName === item.page;
                         const allowed = isPageAllowed(item.page, item.requiresAuth);
                         if (!allowed) {
@@ -339,7 +336,7 @@ export default function Layout({ children, currentPageName }) {
                                 style={{ minHeight: 56 }}
                             >
                                 <item.icon className="h-6 w-6" />
-                                <span className="hidden sm:block text-[10px] font-medium">{item.name}</span>
+                                <span className="text-[10px] font-medium">{item.name}</span>
                             </Link>
                         );
                     })}
@@ -368,7 +365,7 @@ export default function Layout({ children, currentPageName }) {
                     </motion.div>
                 </AnimatePresence>
                 <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-                    © {new Date().getFullYear()} FinBananas.com. All rights reserved.
+                    © {new Date().getFullYear()} FinBananas.com. {t('footer')}
                 </footer>
             </main>
         </div>

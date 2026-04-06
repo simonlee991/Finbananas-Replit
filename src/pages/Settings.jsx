@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare } from "lucide-react";
+import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare, Languages } from "lucide-react";
+import { useLanguage } from "@/lib/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,6 +23,7 @@ import {
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 
 export default function Settings() {
+    const { language, setLanguage, t } = useLanguage();
     const [selectedCurrency, setSelectedCurrency] = useState("SGD");
     const [isDeleting, setIsDeleting] = useState(false);
 
@@ -159,9 +161,9 @@ export default function Settings() {
                         <div className="p-2 rounded-xl bg-slate-900">
                             <SettingsIcon className="h-6 w-6 text-white" />
                         </div>
-                        <h1 className="text-3xl font-bold text-slate-900">Settings</h1>
+                        <h1 className="text-3xl font-bold text-slate-900">{t('settings_title')}</h1>
                     </div>
-                    <p className="text-slate-500">Manage your preferences</p>
+                    <p className="text-slate-500">{t('settings_subtitle')}</p>
                 </motion.div>
 
                 {/* Profile Section */}
@@ -180,23 +182,23 @@ export default function Settings() {
                         <div className="flex items-center gap-3 mb-6">
                             <User className="h-5 w-5 text-slate-600" />
                             <div>
-                                <h2 className="text-lg font-semibold text-slate-900">Profile</h2>
-                                <p className="text-sm text-slate-500">Your personal information</p>
+                                <h2 className="text-lg font-semibold text-slate-900">{t('settings_profile')}</h2>
+                                <p className="text-sm text-slate-500">{t('settings_profile_sub')}</p>
                             </div>
                         </div>
                         <div className="space-y-4">
                             <div>
-                                <Label htmlFor="display_name" className="text-sm font-medium text-slate-700">Name</Label>
+                                <Label htmlFor="display_name" className="text-sm font-medium text-slate-700">{t('settings_name')}</Label>
                                 <Input
                                     id="display_name"
                                     value={displayName}
                                     onChange={(e) => setDisplayName(e.target.value)}
-                                    placeholder="Enter your name"
+                                    placeholder={t('settings_name_placeholder')}
                                     className="mt-1"
                                 />
                             </div>
                             <div>
-                                <Label htmlFor="date_of_birth" className="text-sm font-medium text-slate-700">Date of Birth</Label>
+                                <Label htmlFor="date_of_birth" className="text-sm font-medium text-slate-700">{t('settings_dob')}</Label>
                                 <Input
                                     id="date_of_birth"
                                     type="date"
@@ -212,11 +214,11 @@ export default function Settings() {
                                     className="bg-emerald-500 hover:bg-emerald-600"
                                 >
                                     {updateProfile.isPending ? (
-                                        <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Saving...</>
+                                        <><Loader2 className="h-4 w-4 mr-2 animate-spin" />{t('settings_saving')}</>
                                     ) : profileSaved ? (
-                                        <><Check className="h-4 w-4 mr-2" />Saved!</>
+                                        <><Check className="h-4 w-4 mr-2" />{t('settings_saved')}</>
                                     ) : (
-                                        <><Check className="h-4 w-4 mr-2" />Save Profile</>
+                                        <><Check className="h-4 w-4 mr-2" />{t('settings_save_profile')}</>
                                     )}
                                 </Button>
                             )}
@@ -242,10 +244,8 @@ export default function Settings() {
                         <div className="flex items-center gap-3 mb-6">
                             <DollarSign className="h-5 w-5 text-slate-600" />
                             <div>
-                                <h2 className="text-lg font-semibold text-slate-900">Base Currency</h2>
-                                <p className="text-sm text-slate-500">
-                                    All amounts will be converted and calculated in this currency
-                                </p>
+                                <h2 className="text-lg font-semibold text-slate-900">{t('settings_currency')}</h2>
+                                <p className="text-sm text-slate-500">{t('settings_currency_sub')}</p>
                             </div>
                         </div>
 
@@ -278,9 +278,7 @@ export default function Settings() {
                                 animate={{ opacity: 1, y: 0 }}
                                 className="flex items-center justify-between p-4 bg-blue-50 border border-blue-100 rounded-xl"
                             >
-                                <p className="text-sm text-blue-800">
-                                    You have unsaved changes. Click save to apply your new base currency.
-                                </p>
+                                <p className="text-sm text-blue-800">{t('settings_unsaved')}</p>
                                 <Button
                                     onClick={handleSaveCurrency}
                                     disabled={isSaving}
@@ -289,12 +287,12 @@ export default function Settings() {
                                     {isSaving ? (
                                         <>
                                             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                            Saving...
+                                            {t('settings_saving')}
                                         </>
                                     ) : (
                                         <>
                                             <Check className="h-4 w-4 mr-2" />
-                                            Save Changes
+                                            {t('settings_save')}
                                         </>
                                     )}
                                 </Button>
@@ -305,21 +303,52 @@ export default function Settings() {
                             <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
                                 <div className="flex items-center gap-2 text-emerald-800">
                                     <Check className="h-4 w-4" />
-                                    <p className="text-sm font-medium">
-                                        Your base currency is set to {selectedCurrency}
-                                    </p>
+                                    <p className="text-sm font-medium">{t('settings_currency_set')} {selectedCurrency}</p>
                                 </div>
                             </div>
                         )}
 
                         <div className="mt-6 p-4 bg-slate-50 rounded-xl">
-                            <h3 className="font-medium text-slate-900 mb-2">How it works:</h3>
+                            <h3 className="font-medium text-slate-900 mb-2">{t('settings_how_works')}</h3>
                             <ul className="text-sm text-slate-600 space-y-1">
-                                <li>• All dashboard totals and calculations will use your base currency</li>
-                                <li>• You can still add transactions and assets in any currency</li>
-                                <li>• Exchange rates are automatically fetched and updated hourly</li>
-                                <li>• Items in other currencies will show their base currency equivalent</li>
+                                <li>• {t('settings_how1')}</li>
+                                <li>• {t('settings_how2')}</li>
+                                <li>• {t('settings_how3')}</li>
+                                <li>• {t('settings_how4')}</li>
                             </ul>
+                        </div>
+                    </motion.div>
+                )}
+
+                {/* Language Section */}
+                {!isLoading && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.15 }}
+                        className="bg-white rounded-2xl p-6 border border-slate-100 mt-6"
+                    >
+                        <div className="flex items-center gap-3 mb-6">
+                            <Languages className="h-5 w-5 text-slate-600" />
+                            <div>
+                                <h2 className="text-lg font-semibold text-slate-900">{t('settings_language')}</h2>
+                                <p className="text-sm text-slate-500">{t('settings_language_sub')}</p>
+                            </div>
+                        </div>
+                        <div className="flex gap-3">
+                            {['EN', 'BM'].map(lang => (
+                                <button
+                                    key={lang}
+                                    onClick={() => setLanguage(lang)}
+                                    className={`px-6 py-3 rounded-xl border-2 font-semibold transition-all ${
+                                        language === lang
+                                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                                            : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                                    }`}
+                                >
+                                    {lang === 'EN' ? '🇬🇧 English' : '🇲🇾 Bahasa Melayu'}
+                                </button>
+                            ))}
                         </div>
                     </motion.div>
                 )}
@@ -335,8 +364,8 @@ export default function Settings() {
                         <div className="flex items-center gap-3 mb-4">
                             <MessageSquare className="h-5 w-5 text-slate-600" />
                             <div>
-                                <h2 className="text-lg font-semibold text-slate-900">Feedback & Support</h2>
-                                <p className="text-sm text-slate-500">Share your thoughts or report issues</p>
+                                <h2 className="text-lg font-semibold text-slate-900">{t('settings_feedback')}</h2>
+                                <p className="text-sm text-slate-500">{t('settings_feedback_sub')}</p>
                             </div>
                         </div>
                         <Button
@@ -344,7 +373,7 @@ export default function Settings() {
                             className="bg-emerald-500 hover:bg-emerald-600"
                         >
                             <MessageSquare className="h-4 w-4 mr-2" />
-                            Submit Feedback
+                            {t('settings_submit_feedback')}
                         </Button>
                     </motion.div>
                 )}
@@ -360,8 +389,8 @@ export default function Settings() {
                         <div className="flex items-center gap-3 mb-4">
                             <Trash2 className="h-5 w-5 text-red-500" />
                             <div>
-                                <h2 className="text-lg font-semibold text-slate-900">Delete Account</h2>
-                                <p className="text-sm text-slate-500">Permanently remove your account and all data</p>
+                                <h2 className="text-lg font-semibold text-slate-900">{t('settings_delete')}</h2>
+                                <p className="text-sm text-slate-500">{t('settings_delete_sub')}</p>
                             </div>
                         </div>
 
@@ -372,7 +401,7 @@ export default function Settings() {
                                     className="border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300"
                                 >
                                     <Trash2 className="h-4 w-4 mr-2" />
-                                    Delete My Account
+                                    {t('settings_delete_btn')}
                                 </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
