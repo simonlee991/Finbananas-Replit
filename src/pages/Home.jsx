@@ -166,7 +166,7 @@ export default function Home() {
                                 style={{ background: '#cc0001' }}
                                 onClick={() => base44.auth.redirectToLogin()}
                             >
-                                Mulakan Sekarang
+                                Start Now
                                 <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
                             <Link to="/Articles">
