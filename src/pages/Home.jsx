@@ -164,7 +164,7 @@ export default function Home() {
                                 <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
                             <Link to="/Articles">
-                                <Button size="lg" variant="outline" className="text-lg px-8 font-semibold border-2" style={{ borderColor: '#010066', color: '#010066', backgroundColor: 'white' }}>
+                                <Button size="lg" variant="outline" className="text-lg px-8 font-semibold border-2" style={{ borderColor: '#1e3a8a', color: '#1e3a8a', backgroundColor: 'white' }}>
                                     Read Financial Articles
                                 </Button>
                             </Link>
@@ -301,7 +301,7 @@ export default function Home() {
                                 </Button>
                             </Link>
                             <Link to="/AboutUs">
-                                <Button size="lg" variant="outline" className="text-lg px-8 text-white border-white hover:bg-white hover:text-blue-900">
+                                <Button size="lg" variant="outline" className="text-lg px-8 font-semibold border-2" style={{ borderColor: 'white', color: '#1e3a8a', backgroundColor: 'white' }}>
                                     Learn More About Us
                                 </Button>
                             </Link>
