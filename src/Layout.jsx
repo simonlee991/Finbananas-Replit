@@ -52,6 +52,12 @@ export default function Layout({ children, currentPageName }) {
     const { t } = useLanguage();
     const navigation = navKeys.map(item => ({ ...item, name: t(item.key) }));
     const bottomTabs = bottomTabKeys.map(item => ({ ...item, name: t(item.key) }));
+    const location = useLocation();
+    const navigate = useNavigate();
+    const scrollContainerRef = useRef(null);
+    const prevPageRef = useRef(currentPageName);
+    const directionRef = useRef(1);
+    const prevUserRef = useRef(null);
 
     const { data: user } = useQuery({
         queryKey: ['currentUser'],
