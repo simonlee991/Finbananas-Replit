@@ -164,7 +164,7 @@ export default function Home() {
                                 <ArrowRight className="ml-2 h-5 w-5" />
                             </Button>
                             <Link to="/Articles">
-                                <Button size="lg" variant="outline" className="text-lg px-8 font-semibold border-2" style={{ borderColor: '#1e3a8a', color: '#1e3a8a', backgroundColor: 'white' }}>
+                                <Button size="lg" className="text-lg px-8 font-semibold border-2 bg-white text-blue-900 border-blue-900 hover:bg-blue-50 hover:text-blue-900">
                                     Read Financial Articles
                                 </Button>
                             </Link>
