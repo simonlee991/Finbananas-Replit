@@ -116,36 +116,24 @@ Deno.serve(async (req) => {
 
     <p style="margin:0 0 20px;font-size:14px;color:#6b7280">Here's a snapshot of your finances for <strong>${currentMonth}</strong>:</p>
 
-    <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Net Worth</div>
-        <div style="font-size:22px;font-weight:700;color:${netWorthColor}">${fmt(netWorth)}</div>
-      </div>
-      <div style="font-size:28px">&#128176;</div>
+    <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px">
+      <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Net Worth</div>
+      <div style="font-size:22px;font-weight:700;color:${netWorthColor}">${fmt(netWorth)}</div>
     </div>
 
-    <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Income (All-Time)</div>
-        <div style="font-size:22px;font-weight:700;color:#059669">${fmt(totalIncome)}</div>
-      </div>
-      <div style="font-size:28px">&#128200;</div>
+    <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px">
+      <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Income</div>
+      <div style="font-size:22px;font-weight:700;color:#059669">${fmt(totalIncome)}</div>
     </div>
 
-    <div style="background:#fef2f2;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Expenses (All-Time)</div>
-        <div style="font-size:22px;font-weight:700;color:#dc2626">${fmt(totalExpenses)}</div>
-      </div>
-      <div style="font-size:28px">&#128201;</div>
+    <div style="background:#fef2f2;border-radius:10px;padding:16px 20px;margin-bottom:12px">
+      <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Expenses</div>
+      <div style="font-size:22px;font-weight:700;color:#dc2626">${fmt(totalExpenses)}</div>
     </div>
 
-    <div style="background:#eff6ff;border-radius:10px;padding:16px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Savings Rate (All-Time)</div>
-        <div style="font-size:22px;font-weight:700;color:${savingsColor}">${savingsRate}%</div>
-      </div>
-      <div style="font-size:28px">&#127381;</div>
+    <div style="background:#eff6ff;border-radius:10px;padding:16px 20px;margin-bottom:24px">
+      <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Savings Rate</div>
+      <div style="font-size:22px;font-weight:700;color:${savingsColor}">${savingsRate}%</div>
     </div>
 
     <p style="margin:0 0 20px;font-size:14px;color:#374151;line-height:1.6">Log in to review your full dashboard, update transactions, or make any changes needed.</p>
