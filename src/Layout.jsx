@@ -255,7 +255,7 @@ export default function Layout({ children, currentPageName }) {
                         ) : (
                             <Button
                                 variant="ghost"
-                                onClick={() => base44.auth.redirectToLogin()}
+                                onClick={() => base44.auth.redirectToLogin(window.location.href)}
                                 className="w-full justify-start text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                             >
                                 <LogOut className="h-4 w-4 mr-3" />
@@ -301,7 +301,7 @@ export default function Layout({ children, currentPageName }) {
                         <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => base44.auth.redirectToLogin()}
+                            onClick={() => base44.auth.redirectToLogin(window.location.href)}
                             className="text-emerald-600 hover:text-emerald-700"
                             title="Sign In"
                         >
