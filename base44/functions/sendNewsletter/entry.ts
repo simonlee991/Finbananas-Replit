@@ -31,70 +31,20 @@ Deno.serve(async (req) => {
                 base44.asServiceRole.entities.Liability.filter({ created_by: userEmail })
             ]);
 
-            // Monthly transactions (for savings summary only)
+            // Monthly income & expenses (same as Dashboard)
             const monthlyTransactions = transactions.filter(t => t.date >= startOfMonth && t.date <= todayStr);
-            const monthlyIncome = monthlyTransactions.filter(t => t.type === 'income').reduce((sum, t) => sum + (t.amount || 0), 0);
-            const monthlyExpenses = monthlyTransactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + (t.amount || 0), 0);
-            const monthlySavings = monthlyIncome - monthlyExpenses;
-            const savingsRate = monthlyIncome > 0 ? ((monthlySavings / monthlyIncome) * 100).toFixed(1) : 0;
+            const totalIncome = monthlyTransactions.filter(t => t.type === 'income').reduce((sum, t) => sum + (t.amount || 0), 0);
+            const totalExpenses = monthlyTransactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + (t.amount || 0), 0);
+            const savingsRate = totalIncome > 0 ? (((totalIncome - totalExpenses) / totalIncome) * 100).toFixed(1) : 0;
 
-            // All-time expense breakdown by category
-            const expenseByCategory = {};
-            transactions.filter(t => t.type === 'expense').forEach(t => {
-                const cat = t.category || 'other_expense';
-                expenseByCategory[cat] = (expenseByCategory[cat] || 0) + (t.amount || 0);
-            });
-            const allTimeExpenses = transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + (t.amount || 0), 0);
-            const sortedExpenses = Object.entries(expenseByCategory).sort((a, b) => b[1] - a[1]);
-
-            // Net worth (all-time assets & liabilities)
+            // Net worth
             const totalAssets = assets.reduce((sum, a) => sum + (a.value || 0), 0);
             const totalLiabilities = liabilities.reduce((sum, l) => sum + (l.balance || 0), 0);
             const netWorth = totalAssets - totalLiabilities;
 
-            // Projection
-            const avgGrowthRate = 0.05;
-            const project = (years) => (totalAssets * Math.pow(1 + avgGrowthRate, years)) - totalLiabilities;
-
-            const fmt = (n) => `${currency} ${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
-            const categoryLabel = (cat) => cat.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-            const COLORS = ['#1d4ed8','#059669','#d97706','#dc2626','#7c3aed','#0891b2','#be185d','#65a30d'];
-            const maxExpense = sortedExpenses.length > 0 ? sortedExpenses[0][1] : 1;
-
-            const expenseRows = sortedExpenses.length > 0
-                ? sortedExpenses.map(([cat, amt], i) => {
-                    const pct = Math.round((amt / maxExpense) * 100);
-                    const color = COLORS[i % COLORS.length];
-                    return `<tr>
-                        <td style="padding:4px 8px 4px 0;font-size:13px;color:#374151;white-space:nowrap;width:130px">${categoryLabel(cat)}</td>
-                        <td style="padding:4px 0;width:100%"><div style="background:#f3f4f6;border-radius:4px;overflow:hidden;height:16px"><div style="background:${color};width:${pct}%;height:16px;border-radius:4px"></div></div></td>
-                        <td style="padding:4px 0 4px 8px;font-size:13px;color:#111827;white-space:nowrap;text-align:right">${fmt(amt)}</td>
-                    </tr>`;
-                }).join('')
-                : `<tr><td colspan="3" style="color:#6b7280;font-size:13px;padding:8px 0">No expenses recorded yet.</td></tr>`;
-
-            const assetRows = assets.length > 0
-                ? assets.slice(0, 5).map((a, i) => {
-                    const pct = totalAssets > 0 ? Math.round((a.value / totalAssets) * 100) : 0;
-                    const color = COLORS[i % COLORS.length];
-                    return `<tr>
-                        <td style="padding:4px 8px 4px 0;font-size:13px;color:#374151;white-space:nowrap;width:130px">${a.name}</td>
-                        <td style="padding:4px 0;width:100%"><div style="background:#f3f4f6;border-radius:4px;overflow:hidden;height:16px"><div style="background:${color};width:${pct}%;height:16px;border-radius:4px"></div></div></td>
-                        <td style="padding:4px 0 4px 8px;font-size:13px;color:#111827;white-space:nowrap;text-align:right">${fmt(a.value)}</td>
-                    </tr>`;
-                }).join('')
-                : `<tr><td colspan="3" style="color:#6b7280;font-size:13px;padding:8px 0">No assets recorded yet.</td></tr>`;
-
+            const fmt = (n) => `${currency} ${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
             const netWorthColor = netWorth >= 0 ? '#059669' : '#dc2626';
-
-            const projectionRows = [1, 3, 5].map(y => {
-                const val = project(y);
-                const color = val >= 0 ? '#059669' : '#dc2626';
-                return `<tr>
-                    <td style="padding:8px 16px 8px 0;font-size:13px;color:#374151">In ${y} year${y > 1 ? 's' : ''}</td>
-                    <td style="padding:8px 0;font-size:14px;font-weight:600;color:${color};text-align:right">${fmt(val)}</td>
-                </tr>`;
-            }).join('');
+            const savingsColor = parseFloat(savingsRate) >= 20 ? '#059669' : parseFloat(savingsRate) >= 0 ? '#d97706' : '#dc2626';
 
             const subject = frequency === 'biweekly'
                 ? `FinBananas Bi-Weekly Summary \u2013 ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`
@@ -104,62 +54,59 @@ Deno.serve(async (req) => {
 <html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f9fafb;font-family:Arial,sans-serif">
-<div style="max-width:600px;margin:0 auto;padding:24px 16px">
+<div style="max-width:560px;margin:0 auto;padding:24px 16px">
 
+  <!-- Header -->
   <div style="background:#1e3a5f;border-radius:12px 12px 0 0;padding:24px 28px;text-align:center">
     <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700">&#127820; FinBananas</h1>
     <p style="margin:6px 0 0;color:#93c5fd;font-size:14px">${frequency === 'biweekly' ? 'Bi-Weekly' : 'Monthly'} Financial Summary &mdash; ${currentMonth}</p>
   </div>
 
+  <!-- Stats -->
   <div style="background:#ffffff;padding:28px;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 12px 12px">
 
-    <h2 style="margin:0 0 6px;font-size:16px;color:#111827">&#128202; Expense Breakdown</h2>
-    <p style="margin:0 0 16px;font-size:13px;color:#6b7280">All-time spending by category &mdash; see where your money has been going across your entire history.</p>
-    <table style="width:100%;border-collapse:collapse">${expenseRows}</table>
-    <div style="margin-top:12px;padding:10px 14px;background:#fef2f2;border-radius:8px;display:flex;justify-content:space-between">
-      <span style="font-size:13px;color:#374151">All-Time Total Expenses</span><span style="font-size:13px;font-weight:600;color:#dc2626">${fmt(allTimeExpenses)}</span>
-    </div>
-    <div style="margin-top:6px;padding:10px 14px;background:#eff6ff;border-radius:8px;display:flex;justify-content:space-between">
-      <span style="font-size:13px;color:#374151">This Month's Savings Rate</span><span style="font-size:13px;font-weight:600;color:#1d4ed8">${savingsRate}%</span>
-    </div>
+    <p style="margin:0 0 20px;font-size:14px;color:#6b7280">Here's a snapshot of your finances for <strong>${currentMonth}</strong>:</p>
 
-    <hr style="border:none;border-top:1px solid #f3f4f6;margin:24px 0">
-
-    <h2 style="margin:0 0 6px;font-size:16px;color:#111827">&#128176; Net Worth Snapshot</h2>
-    <p style="margin:0 0 16px;font-size:13px;color:#6b7280">Your current assets vs liabilities &mdash; a complete picture of your financial position today.</p>
-    <table style="width:100%;border-collapse:collapse">${assetRows}</table>
-    <div style="margin-top:12px;padding:12px 14px;background:#f9fafb;border-radius:8px">
-      <table style="width:100%;border-collapse:collapse">
-        <tr>
-          <td style="font-size:13px;color:#374151;padding:4px 0">Total Assets</td>
-          <td style="font-size:13px;font-weight:600;color:#059669;text-align:right">${fmt(totalAssets)}</td>
-        </tr>
-        <tr>
-          <td style="font-size:13px;color:#374151;padding:4px 0">Total Liabilities</td>
-          <td style="font-size:13px;font-weight:600;color:#dc2626;text-align:right">${fmt(totalLiabilities)}</td>
-        </tr>
-        <tr style="border-top:1px solid #e5e7eb">
-          <td style="font-size:14px;font-weight:700;color:#111827;padding:8px 0 4px">Net Worth</td>
-          <td style="font-size:14px;font-weight:700;color:${netWorthColor};text-align:right;padding:8px 0 4px">${fmt(netWorth)}</td>
-        </tr>
-      </table>
+    <!-- Net Worth -->
+    <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Net Worth</div>
+        <div style="font-size:22px;font-weight:700;color:${netWorthColor}">${fmt(netWorth)}</div>
+      </div>
+      <div style="font-size:28px">&#128176;</div>
     </div>
 
-    <hr style="border:none;border-top:1px solid #f3f4f6;margin:24px 0">
-
-    <h2 style="margin:0 0 6px;font-size:16px;color:#111827">&#128200; Net Worth Projection</h2>
-    <p style="margin:0 0 16px;font-size:13px;color:#6b7280">Estimated future net worth based on your current assets, assuming 5% annual growth going forward.</p>
-    <div style="background:#f9fafb;border-radius:8px;padding:12px 16px">
-      <table style="width:100%;border-collapse:collapse">${projectionRows}</table>
+    <!-- Income -->
+    <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Income (This Month)</div>
+        <div style="font-size:22px;font-weight:700;color:#059669">${fmt(totalIncome)}</div>
+      </div>
+      <div style="font-size:28px">&#128200;</div>
     </div>
-    <p style="font-size:11px;color:#9ca3af;margin:8px 0 0">* Assumes 5% average annual asset growth. For illustration purposes only.</p>
 
-    <hr style="border:none;border-top:1px solid #f3f4f6;margin:24px 0">
+    <!-- Expenses -->
+    <div style="background:#fef2f2;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Expenses (This Month)</div>
+        <div style="font-size:22px;font-weight:700;color:#dc2626">${fmt(totalExpenses)}</div>
+      </div>
+      <div style="font-size:28px">&#128201;</div>
+    </div>
 
-    <h2 style="margin:0 0 8px;font-size:16px;color:#111827">&#9989; Any Changes to Make?</h2>
-    <p style="margin:0 0 20px;font-size:14px;color:#374151;line-height:1.6">Your finances evolve &mdash; make sure your records stay accurate. Log in to update transactions, assets, liabilities, or goals.</p>
+    <!-- Savings Rate -->
+    <div style="background:#eff6ff;border-radius:10px;padding:16px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Savings Rate (This Month)</div>
+        <div style="font-size:22px;font-weight:700;color:${savingsColor}">${savingsRate}%</div>
+      </div>
+      <div style="font-size:28px">&#127381;</div>
+    </div>
+
+    <!-- CTA -->
+    <p style="margin:0 0 20px;font-size:14px;color:#374151;line-height:1.6">Log in to review your full dashboard, update transactions, or make any changes needed.</p>
     <div style="text-align:center">
-      <a href="https://www.finbananas.com" style="display:inline-block;background:#1e3a5f;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:600">Log In to FinBananas &#8594;</a>
+      <a href="https://www.finbananas.com" style="display:inline-block;background:#1e3a5f;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:600">View My Dashboard &#8594;</a>
     </div>
 
   </div>
