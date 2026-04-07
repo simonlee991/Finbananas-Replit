@@ -322,8 +322,8 @@ export default function Layout({ children, currentPageName }) {
                             return (
                                 <div
                                     key={item.name}
-                                    className="flex-1 flex flex-col items-center justify-center gap-0.5 select-none opacity-40 cursor-not-allowed"
-                                    style={{ minHeight: 56 }}
+                                    className="flex-1 flex flex-col items-center justify-center gap-1 select-none opacity-40 cursor-not-allowed py-2"
+                                    style={{ minHeight: 64 }}
                                 >
                                     <item.icon className="h-6 w-6 text-slate-400" />
                                     <span className="hidden sm:block text-[10px] font-medium text-amber-500">
@@ -336,13 +336,15 @@ export default function Layout({ children, currentPageName }) {
                             <Link
                                 key={item.name}
                                 to={createPageUrl(item.page)}
-                                className={`flex-1 flex flex-col items-center justify-center gap-0.5 select-none transition-colors ${
+                                className={`flex-1 flex flex-col items-center justify-center gap-1 select-none transition-colors py-2 ${
                                     isActive ? "text-emerald-600" : "text-slate-400"
                                 }`}
-                                style={{ minHeight: 56 }}
+                                style={{ minHeight: 64 }}
                             >
                                 <item.icon className="h-6 w-6" />
-                                {isActive && <span className="text-[10px] font-medium">{item.name}</span>}
+                                <span className={`text-[10px] font-medium transition-opacity ${
+                                    isActive ? "opacity-100" : "opacity-0 h-0 overflow-hidden"
+                                }`}>{item.name}</span>
                             </Link>
                         );
                     })}
