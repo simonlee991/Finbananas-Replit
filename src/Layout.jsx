@@ -108,24 +108,10 @@ export default function Layout({ children, currentPageName }) {
         return () => nav.removeEventListener('touchmove', blockTouch);
     }, []);
 
-    // Save scroll position when leaving a page, restore when returning
+    // Scroll to top on every page change
     useEffect(() => {
         const container = scrollContainerRef.current;
-        if (!container) return;
-
-        // Restore scroll for current page
-        const savedScroll = scrollPositions[currentPageName] ?? 0;
-        container.scrollTop = savedScroll;
-
-        // Save scroll on scroll events
-        const handleScroll = () => {
-            scrollPositions[currentPageName] = container.scrollTop;
-        };
-        container.addEventListener('scroll', handleScroll, { passive: true });
-
-        return () => {
-            container.removeEventListener('scroll', handleScroll);
-        };
+        if (container) container.scrollTop = 0;
     }, [currentPageName]);
 
     const isPageAllowed = (pageName, requiresAuth) => {
