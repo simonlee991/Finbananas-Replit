@@ -285,21 +285,20 @@ export default function Layout({ children, currentPageName }) {
                     )}
                     {user ? (
                         <Button
-                            variant="ghost"
-                            size="icon"
+                            variant="outline"
+                            size="sm"
                             onClick={() => base44.auth.logout()}
-                            className="text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                            className="flex items-center gap-1.5 text-slate-600 border-slate-300 hover:text-slate-900 px-3 py-2 h-10 min-w-[44px]"
                             title="Sign Out"
                         >
-                            <LogOut className="h-5 w-5" />
+                            <LogOut className="h-4 w-4" />
+                            <span className="text-xs font-medium">Sign Out</span>
                         </Button>
                     ) : (
                         <Button
-                            variant="ghost"
                             size="sm"
                             onClick={() => base44.auth.redirectToLogin(window.location.href)}
-                            className="text-emerald-600 hover:text-emerald-700"
-                            title="Sign In"
+                            className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 h-10 text-xs font-semibold"
                         >
                             Sign In
                         </Button>
