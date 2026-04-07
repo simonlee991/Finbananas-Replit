@@ -1,0 +1,90 @@
+{
+  "name": "Liability",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the liability"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "mortgage",
+        "car_loan",
+        "student_loan",
+        "credit_card",
+        "personal_loan",
+        "other"
+      ],
+      "description": "Type of liability"
+    },
+    "balance": {
+      "type": "number",
+      "description": "Current balance owed"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "SGD",
+        "USD",
+        "EUR",
+        "GBP",
+        "JPY",
+        "AUD",
+        "CAD",
+        "CHF",
+        "CNY",
+        "HKD",
+        "MYR",
+        "THB",
+        "IDR",
+        "PHP",
+        "VND",
+        "KRW",
+        "INR"
+      ],
+      "default": "SGD",
+      "description": "Currency of liability balance"
+    },
+    "interest_rate": {
+      "type": "number",
+      "description": "Annual interest rate percentage"
+    },
+    "minimum_payment": {
+      "type": "number",
+      "description": "Minimum monthly payment"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "balance"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

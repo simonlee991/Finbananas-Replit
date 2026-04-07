@@ -1,0 +1,88 @@
+{
+  "name": "Asset",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the asset"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "cash",
+        "savings",
+        "investments",
+        "retirement",
+        "real_estate",
+        "vehicle",
+        "crypto",
+        "other"
+      ],
+      "description": "Type of asset"
+    },
+    "value": {
+      "type": "number",
+      "description": "Current value"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "SGD",
+        "USD",
+        "EUR",
+        "GBP",
+        "JPY",
+        "AUD",
+        "CAD",
+        "CHF",
+        "CNY",
+        "HKD",
+        "MYR",
+        "THB",
+        "IDR",
+        "PHP",
+        "VND",
+        "KRW",
+        "INR"
+      ],
+      "default": "SGD",
+      "description": "Currency of asset value"
+    },
+    "expected_growth_rate": {
+      "type": "number",
+      "description": "Expected annual growth rate percentage"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "value"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

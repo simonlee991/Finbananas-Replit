@@ -6,6 +6,7 @@ Deno.serve(async (req) => {
 
         const payload = await req.json().catch(() => ({}));
         const frequency = payload.frequency || 'monthly';
+        const debugMode = payload.debug === true;
 
         const allSettingsRaw = await base44.asServiceRole.entities.UserSettings.list('-updated_date', 1000);
         const allSettings = allSettingsRaw.filter(s => s.newsletter_enabled === true && s.newsletter_frequency === frequency);
@@ -20,27 +21,57 @@ Deno.serve(async (req) => {
         const todayStr = now.toISOString().split('T')[0];
 
         let sent = 0;
+        const debugInfo = [];
 
         for (const setting of allSettings) {
             const userEmail = setting.created_by;
             const currency = setting.base_currency || 'SGD';
 
             const [transactions, assets, liabilities] = await Promise.all([
-                base44.asServiceRole.entities.Transaction.filter({ created_by: userEmail }),
-                base44.asServiceRole.entities.Asset.filter({ created_by: userEmail }),
-                base44.asServiceRole.entities.Liability.filter({ created_by: userEmail })
+                base44.asServiceRole.entities.Transaction.list('-date', 5000),
+                base44.asServiceRole.entities.Asset.list('-updated_date', 1000),
+                base44.asServiceRole.entities.Liability.list('-updated_date', 1000)
             ]);
 
-            // Monthly income & expenses (same as Dashboard)
-            const monthlyTransactions = transactions.filter(t => t.date >= startOfMonth && t.date <= todayStr);
+            // Filter by user
+            const userTransactions = transactions.filter(t => t.created_by === userEmail);
+            const userAssets = assets.filter(a => a.created_by === userEmail);
+            const userLiabilities = liabilities.filter(l => l.created_by === userEmail);
+
+            if (debugMode) {
+                debugInfo.push({
+                    userEmail,
+                    totalTransactions: userTransactions.length,
+                    totalAssets: userAssets.length,
+                    totalLiabilities: userLiabilities.length,
+                    startOfMonth,
+                    todayStr
+                });
+            }
+
+            // Monthly income & expenses
+            const monthlyTransactions = userTransactions.filter(t => t.date >= startOfMonth && t.date <= todayStr);
             const totalIncome = monthlyTransactions.filter(t => t.type === 'income').reduce((sum, t) => sum + (t.amount || 0), 0);
             const totalExpenses = monthlyTransactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + (t.amount || 0), 0);
             const savingsRate = totalIncome > 0 ? (((totalIncome - totalExpenses) / totalIncome) * 100).toFixed(1) : 0;
 
             // Net worth
-            const totalAssets = assets.reduce((sum, a) => sum + (a.value || 0), 0);
-            const totalLiabilities = liabilities.reduce((sum, l) => sum + (l.balance || 0), 0);
-            const netWorth = totalAssets - totalLiabilities;
+            const netWorthAssets = userAssets.reduce((sum, a) => sum + (a.value || 0), 0);
+            const netWorthLiabilities = userLiabilities.reduce((sum, l) => sum + (l.balance || 0), 0);
+            const netWorth = netWorthAssets - netWorthLiabilities;
+
+            if (debugMode) {
+                debugInfo[debugInfo.length - 1] = {
+                    ...debugInfo[debugInfo.length - 1],
+                    monthlyTx: monthlyTransactions.length,
+                    totalIncome,
+                    totalExpenses,
+                    netWorthAssets,
+                    netWorthLiabilities,
+                    netWorth
+                };
+                continue; // skip sending in debug mode
+            }
 
             const fmt = (n) => `${currency} ${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
             const netWorthColor = netWorth >= 0 ? '#059669' : '#dc2626';
@@ -56,18 +87,15 @@ Deno.serve(async (req) => {
 <body style="margin:0;padding:0;background:#f9fafb;font-family:Arial,sans-serif">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px">
 
-  <!-- Header -->
   <div style="background:#1e3a5f;border-radius:12px 12px 0 0;padding:24px 28px;text-align:center">
     <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700">&#127820; FinBananas</h1>
     <p style="margin:6px 0 0;color:#93c5fd;font-size:14px">${frequency === 'biweekly' ? 'Bi-Weekly' : 'Monthly'} Financial Summary &mdash; ${currentMonth}</p>
   </div>
 
-  <!-- Stats -->
   <div style="background:#ffffff;padding:28px;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 12px 12px">
 
     <p style="margin:0 0 20px;font-size:14px;color:#6b7280">Here's a snapshot of your finances for <strong>${currentMonth}</strong>:</p>
 
-    <!-- Net Worth -->
     <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
       <div>
         <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Net Worth</div>
@@ -76,7 +104,6 @@ Deno.serve(async (req) => {
       <div style="font-size:28px">&#128176;</div>
     </div>
 
-    <!-- Income -->
     <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
       <div>
         <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Income (This Month)</div>
@@ -85,7 +112,6 @@ Deno.serve(async (req) => {
       <div style="font-size:28px">&#128200;</div>
     </div>
 
-    <!-- Expenses -->
     <div style="background:#fef2f2;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
       <div>
         <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Expenses (This Month)</div>
@@ -94,7 +120,6 @@ Deno.serve(async (req) => {
       <div style="font-size:28px">&#128201;</div>
     </div>
 
-    <!-- Savings Rate -->
     <div style="background:#eff6ff;border-radius:10px;padding:16px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center">
       <div>
         <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Savings Rate (This Month)</div>
@@ -103,7 +128,6 @@ Deno.serve(async (req) => {
       <div style="font-size:28px">&#127381;</div>
     </div>
 
-    <!-- CTA -->
     <p style="margin:0 0 20px;font-size:14px;color:#374151;line-height:1.6">Log in to review your full dashboard, update transactions, or make any changes needed.</p>
     <div style="text-align:center">
       <a href="https://www.finbananas.com" style="display:inline-block;background:#1e3a5f;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:600">View My Dashboard &#8594;</a>
@@ -125,6 +149,10 @@ Deno.serve(async (req) => {
             });
 
             sent++;
+        }
+
+        if (debugMode) {
+            return Response.json({ debug: debugInfo });
         }
 
         return Response.json({ message: `Newsletter sent to ${sent} user(s)`, sent });
