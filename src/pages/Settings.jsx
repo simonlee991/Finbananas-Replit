@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare, Languages } from "lucide-react";
+import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare, Languages, Bell } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,6 +26,9 @@ export default function Settings() {
     const { language, setLanguage, t } = useLanguage();
     const [selectedCurrency, setSelectedCurrency] = useState("SGD");
     const [isDeleting, setIsDeleting] = useState(false);
+    const [newsletterEnabled, setNewsletterEnabled] = useState(false);
+    const [newsletterFrequency, setNewsletterFrequency] = useState('monthly');
+    const [newsletterSaved, setNewsletterSaved] = useState(false);
 
     useEffect(() => {
         document.title = "Settings - FinBananas | Account & Preferences";
@@ -82,10 +85,12 @@ export default function Settings() {
         }
     }, [user]);
 
-    // Set initial currency from settings
+    // Set initial currency and newsletter from settings
     useEffect(() => {
         if (settings.length > 0) {
             setSelectedCurrency(settings[0].base_currency || "SGD");
+            setNewsletterEnabled(settings[0].newsletter_enabled ?? false);
+            setNewsletterFrequency(settings[0].newsletter_frequency || 'monthly');
         }
     }, [settings]);
 
@@ -97,6 +102,20 @@ export default function Settings() {
     };
 
     const profileHasChanges = displayName !== (user?.display_name || "") || dateOfBirth !== (user?.date_of_birth || "");
+
+    const handleSaveNewsletter = async () => {
+        const data = {
+            newsletter_enabled: newsletterEnabled,
+            newsletter_frequency: newsletterFrequency
+        };
+        if (settings.length > 0) {
+            await updateSettings.mutateAsync({ id: settings[0].id, data });
+        } else {
+            await createSettings.mutateAsync({ ...data, base_currency: selectedCurrency, user_email: user?.email });
+        }
+        setNewsletterSaved(true);
+        setTimeout(() => setNewsletterSaved(false), 2000);
+    };
 
     const handleSaveCurrency = async () => {
         const settingsData = {
@@ -349,6 +368,75 @@ export default function Settings() {
                                     {lang === 'EN' ? '🇬🇧 English' : '🇲🇾 Bahasa Melayu'}
                                 </button>
                             ))}
+                        </div>
+                    </motion.div>
+                )}
+
+                {/* Newsletter Section */}
+                {!isLoading && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 }}
+                        className="bg-white rounded-2xl p-6 border border-slate-100 mt-6"
+                    >
+                        <div className="flex items-center gap-3 mb-6">
+                            <Bell className="h-5 w-5 text-slate-600" />
+                            <div>
+                                <h2 className="text-lg font-semibold text-slate-900">Newsletter</h2>
+                                <p className="text-sm text-slate-500">Receive your financial summary by email</p>
+                            </div>
+                        </div>
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                                <div>
+                                    <p className="font-medium text-slate-900">Enable Newsletter</p>
+                                    <p className="text-sm text-slate-500">Get a summary of your monthly finances delivered to your inbox</p>
+                                </div>
+                                <button
+                                    onClick={() => setNewsletterEnabled(!newsletterEnabled)}
+                                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                                        newsletterEnabled ? 'bg-emerald-500' : 'bg-slate-200'
+                                    }`}
+                                >
+                                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                                        newsletterEnabled ? 'translate-x-6' : 'translate-x-1'
+                                    }`} />
+                                </button>
+                            </div>
+                            {newsletterEnabled && (
+                                <div>
+                                    <p className="text-sm font-medium text-slate-700 mb-2">Frequency</p>
+                                    <div className="flex gap-3">
+                                        {['biweekly', 'monthly'].map(freq => (
+                                            <button
+                                                key={freq}
+                                                onClick={() => setNewsletterFrequency(freq)}
+                                                className={`px-5 py-2.5 rounded-xl border-2 font-medium transition-all capitalize ${
+                                                    newsletterFrequency === freq
+                                                        ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                                                        : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                                                }`}
+                                            >
+                                                {freq === 'biweekly' ? 'Bi-Weekly' : 'Monthly'}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                            <Button
+                                onClick={handleSaveNewsletter}
+                                disabled={isSaving}
+                                className="bg-emerald-500 hover:bg-emerald-600"
+                            >
+                                {newsletterSaved ? (
+                                    <><Check className="h-4 w-4 mr-2" />Saved!</>
+                                ) : isSaving ? (
+                                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Saving...</>
+                                ) : (
+                                    <><Check className="h-4 w-4 mr-2" />Save Newsletter Settings</>
+                                )}
+                            </Button>
                         </div>
                     </motion.div>
                 )}
