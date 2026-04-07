@@ -37,9 +37,16 @@ export default function Dashboard() {
     const [isConverting, setIsConverting] = useState(false);
     const [showFallbackWarning, setShowFallbackWarning] = useState(false);
 
+    const { data: currentUser } = useQuery({
+        queryKey: ['currentUser'],
+        queryFn: () => base44.auth.me(),
+        retry: false
+    });
+
     const { data: transactions = [], isLoading: loadingTx } = useQuery({
-        queryKey: ['transactions'],
-        queryFn: () => base44.entities.Transaction.list('-date', 100)
+        queryKey: ['transactions', currentUser?.email],
+        queryFn: () => base44.entities.Transaction.filter({ created_by: currentUser.email }, '-date', 500),
+        enabled: !!currentUser?.email
     });
 
     const { data: assets = [], isLoading: loadingAssets } = useQuery({
