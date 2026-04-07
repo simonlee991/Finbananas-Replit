@@ -322,10 +322,10 @@ export default function Layout({ children, currentPageName }) {
                             return (
                                 <div
                                     key={item.name}
-                                    className="flex-1 flex flex-col items-center justify-center gap-1 select-none opacity-40 cursor-not-allowed py-2"
-                                    style={{ minHeight: 64 }}
+                                    className="flex-1 flex flex-col items-center justify-center gap-1 select-none opacity-40 cursor-not-allowed"
+                                    style={{ minHeight: 72, paddingTop: 10, paddingBottom: 10 }}
                                 >
-                                    <item.icon className="h-6 w-6 text-slate-400" />
+                                    <item.icon className="h-7 w-7 text-slate-400" />
                                     <span className="hidden sm:block text-[10px] font-medium text-amber-500">
                                         {message}
                                     </span>
@@ -336,12 +336,12 @@ export default function Layout({ children, currentPageName }) {
                             <Link
                                 key={item.name}
                                 to={createPageUrl(item.page)}
-                                className={`flex-1 flex flex-col items-center justify-center gap-1 select-none transition-colors py-2 ${
+                                className={`flex-1 flex flex-col items-center justify-center gap-1 select-none transition-colors ${
                                     isActive ? "text-emerald-600" : "text-slate-400"
                                 }`}
-                                style={{ minHeight: 64 }}
+                                style={{ minHeight: 72, paddingTop: 10, paddingBottom: 10 }}
                             >
-                                <item.icon className="h-6 w-6" />
+                                <item.icon className="h-7 w-7" />
                                 <span className={`text-[10px] font-medium transition-opacity ${
                                     isActive ? "opacity-100" : "opacity-0 h-0 overflow-hidden"
                                 }`}>{item.name}</span>
