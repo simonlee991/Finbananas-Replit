@@ -30,9 +30,16 @@ export default function Transactions() {
         await queryClient.invalidateQueries({ queryKey: ['transactions'] });
     }, [queryClient]);
 
+    const { data: user } = useQuery({
+        queryKey: ['currentUser'],
+        queryFn: () => base44.auth.me(),
+        retry: false
+    });
+
     const { data: transactions = [], isLoading } = useQuery({
-        queryKey: ['transactions'],
-        queryFn: () => base44.entities.Transaction.list('-date', 100)
+        queryKey: ['transactions', user?.email],
+        queryFn: () => base44.entities.Transaction.filter({ created_by: user.email }, '-date', 100),
+        enabled: !!user?.email
     });
 
     const createMutation = useMutation({
