@@ -8,11 +8,13 @@ Deno.serve(async (req) => {
         const payload = await req.json().catch(() => ({}));
         const frequency = payload.frequency || 'monthly'; // 'biweekly' or 'monthly'
 
-        // Get all user settings with newsletter enabled and matching frequency
-        const allSettings = await base44.asServiceRole.entities.UserSettings.filter({
-            newsletter_enabled: true,
-            newsletter_frequency: frequency
-        });
+        // Get all user settings and filter in code
+        const allSettingsRaw = await base44.asServiceRole.entities.UserSettings.list('-updated_date', 1000);
+        const allSettings = allSettingsRaw.filter(s => s.newsletter_enabled === true && s.newsletter_frequency === frequency);
+
+        if (!allSettings || allSettings.length === 0) {
+            return Response.json({ message: 'No subscribers for this frequency', sent: 0, debug_total: allSettingsRaw.length });
+        }
 
         if (!allSettings || allSettings.length === 0) {
             return Response.json({ message: 'No subscribers for this frequency', sent: 0 });

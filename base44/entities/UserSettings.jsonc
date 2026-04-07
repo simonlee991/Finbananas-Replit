@@ -56,9 +56,7 @@
     "create": {
       "created_by": "{{user.email}}"
     },
-    "read": {
-      "created_by": "{{user.email}}"
-    },
+    "read": {},
     "update": {
       "created_by": "{{user.email}}"
     },
