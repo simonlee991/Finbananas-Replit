@@ -171,28 +171,8 @@ export default function Layout({ children, currentPageName }) {
                     </div>
                     
                     <nav className="flex-1 px-4 space-y-1">
-                        {navigation.filter(item => !item.adminOnly || isAdmin).map((item) => {
+                        {navigation.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth)).map((item) => {
                             const isActive = currentPageName === item.page;
-                            const allowed = isPageAllowed(item.page, item.requiresAuth);
-                            if (!allowed) {
-                                const message = !user && item.requiresAuth 
-                                    ? "Login required" 
-                                    : "Under maintenance";
-                                return (
-                                    <div
-                                        key={item.name}
-                                        className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium opacity-50 cursor-not-allowed select-none"
-                                    >
-                                        <item.icon className="h-6 w-6 text-slate-400" />
-                                        <div className="flex flex-col">
-                                            <span className="text-slate-500">{item.name}</span>
-                                            <span className="text-[10px] text-amber-500 font-normal leading-tight">
-                                                {message}
-                                            </span>
-                                        </div>
-                                    </div>
-                                );
-                            }
                             return (
                                 <Link
                                     key={item.name}
@@ -313,24 +293,8 @@ export default function Layout({ children, currentPageName }) {
                 style={{ touchAction: 'none' }}
             >
                 <div className="flex">
-                    {bottomTabs.filter(item => !item.adminOnly || isAdmin).map((item) => {
+                    {bottomTabs.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth)).map((item) => {
                         const isActive = currentPageName === item.page;
-                        const allowed = isPageAllowed(item.page, item.requiresAuth);
-                        if (!allowed) {
-                            const message = !user && item.requiresAuth ? "Login" : "Maint.";
-                            return (
-                                <div
-                                    key={item.name}
-                                    className="flex-1 flex flex-col items-center justify-center gap-1 select-none opacity-40 cursor-not-allowed"
-                                    style={{ minHeight: 72, paddingTop: 10, paddingBottom: 10 }}
-                                >
-                                    <item.icon className="h-7 w-7 text-slate-400" />
-                                    <span className="hidden sm:block text-[10px] font-medium text-amber-500">
-                                        {message}
-                                    </span>
-                                </div>
-                            );
-                        }
                         return (
                             <Link
                                 key={item.name}
