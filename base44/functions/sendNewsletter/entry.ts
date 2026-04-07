@@ -49,10 +49,9 @@ Deno.serve(async (req) => {
                 });
             }
 
-            // Monthly income & expenses
-            const monthlyTransactions = userTransactions.filter(t => t.date >= startOfMonth && t.date <= todayStr);
-            const totalIncome = monthlyTransactions.filter(t => t.type === 'income').reduce((sum, t) => sum + (t.amount || 0), 0);
-            const totalExpenses = monthlyTransactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + (t.amount || 0), 0);
+            // All-time income & expenses
+            const totalIncome = userTransactions.filter(t => t.type === 'income').reduce((sum, t) => sum + (t.amount || 0), 0);
+            const totalExpenses = userTransactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + (t.amount || 0), 0);
             const savingsRate = totalIncome > 0 ? (((totalIncome - totalExpenses) / totalIncome) * 100).toFixed(1) : 0;
 
             // Net worth
@@ -106,7 +105,7 @@ Deno.serve(async (req) => {
 
     <div style="background:#f0fdf4;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
       <div>
-        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Income (This Month)</div>
+        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Income (All-Time)</div>
         <div style="font-size:22px;font-weight:700;color:#059669">${fmt(totalIncome)}</div>
       </div>
       <div style="font-size:28px">&#128200;</div>
@@ -114,7 +113,7 @@ Deno.serve(async (req) => {
 
     <div style="background:#fef2f2;border-radius:10px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
       <div>
-        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Expenses (This Month)</div>
+        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Total Expenses (All-Time)</div>
         <div style="font-size:22px;font-weight:700;color:#dc2626">${fmt(totalExpenses)}</div>
       </div>
       <div style="font-size:28px">&#128201;</div>
@@ -122,7 +121,7 @@ Deno.serve(async (req) => {
 
     <div style="background:#eff6ff;border-radius:10px;padding:16px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center">
       <div>
-        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Savings Rate (This Month)</div>
+        <div style="font-size:12px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Savings Rate (All-Time)</div>
         <div style="font-size:22px;font-weight:700;color:${savingsColor}">${savingsRate}%</div>
       </div>
       <div style="font-size:28px">&#127381;</div>
