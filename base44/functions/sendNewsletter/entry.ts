@@ -1,5 +1,17 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 
+// Convert amount from fromCurrency to toCurrency using USD-based rates
+function convertAmount(amount, fromCurrency, toCurrency, rates) {
+    if (!fromCurrency || !toCurrency || fromCurrency === toCurrency) return amount;
+    const fromRate = rates[fromCurrency];
+    const toRate = rates[toCurrency];
+    if (!fromRate || !toRate) return amount;
+    return (amount / fromRate) * toRate;
+}
+
+// Fallback rates (USD base)
+const FALLBACK_RATES = { USD:1,SGD:1.35,EUR:0.92,GBP:0.79,JPY:149.5,AUD:1.53,CAD:1.36,CHF:0.88,CNY:7.24,HKD:7.82,MYR:4.7,THB:35.1,IDR:15700,PHP:56.5,VND:24500,KRW:1330,INR:83.1 };
+
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
@@ -14,6 +26,15 @@ Deno.serve(async (req) => {
         if (!allSettings || allSettings.length === 0) {
             return Response.json({ message: 'No subscribers for this frequency', sent: 0, debug_total: allSettingsRaw.length });
         }
+
+        // Fetch exchange rates
+        let rates = FALLBACK_RATES;
+        try {
+            const cacheRecords = await base44.asServiceRole.entities.ExchangeRateCache.list('-fetched_at', 1);
+            if (cacheRecords && cacheRecords.length > 0) {
+                rates = JSON.parse(cacheRecords[0].rates_json);
+            }
+        } catch(e) { /* use fallback */ }
 
         const now = new Date();
         const currentMonth = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
@@ -49,20 +70,20 @@ Deno.serve(async (req) => {
                 });
             }
 
-            // All-time income & expenses
-            const totalIncome = userTransactions.filter(t => t.type === 'income').reduce((sum, t) => sum + (t.amount || 0), 0);
-            const totalExpenses = userTransactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + (t.amount || 0), 0);
+            // All-time income & expenses (converted to user's base currency)
+            const totalIncome = userTransactions.filter(t => t.type === 'income').reduce((sum, t) => sum + convertAmount(t.amount || 0, t.currency || 'SGD', currency, rates), 0);
+            const totalExpenses = userTransactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + convertAmount(t.amount || 0, t.currency || 'SGD', currency, rates), 0);
             const savingsRate = totalIncome > 0 ? (((totalIncome - totalExpenses) / totalIncome) * 100).toFixed(1) : 0;
 
-            // Net worth
-            const netWorthAssets = userAssets.reduce((sum, a) => sum + (a.value || 0), 0);
-            const netWorthLiabilities = userLiabilities.reduce((sum, l) => sum + (l.balance || 0), 0);
+            // Net worth (converted to user's base currency)
+            const netWorthAssets = userAssets.reduce((sum, a) => sum + convertAmount(a.value || 0, a.currency || 'SGD', currency, rates), 0);
+            const netWorthLiabilities = userLiabilities.reduce((sum, l) => sum + convertAmount(l.balance || 0, l.currency || 'SGD', currency, rates), 0);
             const netWorth = netWorthAssets - netWorthLiabilities;
 
             if (debugMode) {
                 debugInfo[debugInfo.length - 1] = {
                     ...debugInfo[debugInfo.length - 1],
-                    monthlyTx: monthlyTransactions.length,
+                    monthlyTx: userTransactions.length,
                     totalIncome,
                     totalExpenses,
                     netWorthAssets,
