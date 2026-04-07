@@ -27,24 +27,34 @@ export default function Investments() {
 
     const queryClient = useQueryClient();
 
+    const { data: currentUser } = useQuery({
+        queryKey: ['currentUser'],
+        queryFn: () => base44.auth.me(),
+        retry: false
+    });
+
     const { data: investments = [], isLoading } = useQuery({
-        queryKey: ['investments'],
-        queryFn: () => base44.entities.Investment.list('-purchase_date')
+        queryKey: ['investments', currentUser?.email],
+        queryFn: () => base44.entities.Investment.filter({ created_by: currentUser.email }, '-purchase_date'),
+        enabled: !!currentUser?.email
     });
 
     const { data: transactions = [] } = useQuery({
-        queryKey: ['transactions'],
-        queryFn: () => base44.entities.Transaction.list('-date', 100)
+        queryKey: ['transactions', currentUser?.email],
+        queryFn: () => base44.entities.Transaction.filter({ created_by: currentUser.email }, '-date', 500),
+        enabled: !!currentUser?.email
     });
 
     const { data: assets = [] } = useQuery({
-        queryKey: ['assets'],
-        queryFn: () => base44.entities.Asset.list()
+        queryKey: ['assets', currentUser?.email],
+        queryFn: () => base44.entities.Asset.filter({ created_by: currentUser.email }),
+        enabled: !!currentUser?.email
     });
 
     const { data: liabilities = [] } = useQuery({
-        queryKey: ['liabilities'],
-        queryFn: () => base44.entities.Liability.list()
+        queryKey: ['liabilities', currentUser?.email],
+        queryFn: () => base44.entities.Liability.filter({ created_by: currentUser.email }),
+        enabled: !!currentUser?.email
     });
 
     const createMutation = useMutation({
