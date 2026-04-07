@@ -342,9 +342,7 @@ export default function Layout({ children, currentPageName }) {
                                 style={{ minHeight: 72, paddingTop: 10, paddingBottom: 10 }}
                             >
                                 <item.icon className="h-7 w-7" />
-                                <span className={`text-[10px] font-medium transition-opacity ${
-                                    isActive ? "opacity-100" : "opacity-0 h-0 overflow-hidden"
-                                }`}>{item.name}</span>
+                                <span className="text-[10px] font-medium">{item.name}</span>
                             </Link>
                         );
                     })}
