@@ -137,11 +137,11 @@ Deno.serve(async (req) => {
     </div>
 
     <div style="border-top:1px solid #e5e7eb;padding-top:20px;margin-bottom:20px">
-      <p style="margin:0 0 8px;font-size:14px;color:#374151;line-height:1.6">&#128270; <strong>Please take a moment to review your numbers.</strong> If anything looks off — missing transactions, incorrect balances, or outdated assets — now's a great time to update them for a more accurate picture.</p>
-      <p style="margin:0 0 16px;font-size:14px;color:#6b7280;line-height:1.6">Log in to FinBananas to make any changes needed:</p>
+      <p style="margin:0 0 16px;font-size:14px;color:#374151;line-height:1.6">Log in to review your full dashboard, update transactions, or make any changes needed.</p>
       <div style="text-align:center">
-        <a href="https://www.finbananas.com" style="display:inline-block;background:#1e3a5f;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:600">View My Dashboard &#8594;</a>
+        <a href="https://www.finbananas.com" style="display:inline-block;background:#1e3a5f;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:600">Log In to FinBananas &#8594;</a>
       </div>
+    </div>
     </div>
 
   </div>
