@@ -164,7 +164,7 @@ export default function Layout({ children, currentPageName }) {
 
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden">
             {/* Desktop Sidebar */}
             <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-56 md:flex-col">
                 <div className="flex flex-col flex-grow bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 pt-6 pb-4">
