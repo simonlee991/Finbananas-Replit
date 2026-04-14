@@ -56,6 +56,7 @@ export default function Layout({ children, currentPageName }) {
     const navigate = useNavigate();
     const scrollContainerRef = useRef(null);
     const bottomNavRef = useRef(null);
+    const topBarRef = useRef(null);
     const prevPageRef = useRef(currentPageName);
     const directionRef = useRef(1);
     const prevUserRef = useRef(null);
@@ -99,13 +100,17 @@ export default function Layout({ children, currentPageName }) {
         prevPageRef.current = currentPageName;
     }, [currentPageName]);
 
-    // Prevent bottom nav from being dragged/scrolled
+    // Prevent bottom nav and top bar from being dragged/scrolled
     useEffect(() => {
         const nav = bottomNavRef.current;
-        if (!nav) return;
+        const top = topBarRef.current;
         const blockTouch = (e) => e.preventDefault();
-        nav.addEventListener('touchmove', blockTouch, { passive: false });
-        return () => nav.removeEventListener('touchmove', blockTouch);
+        if (nav) nav.addEventListener('touchmove', blockTouch, { passive: false });
+        if (top) top.addEventListener('touchmove', blockTouch, { passive: false });
+        return () => {
+            if (nav) nav.removeEventListener('touchmove', blockTouch);
+            if (top) top.removeEventListener('touchmove', blockTouch);
+        };
     }, []);
 
     // Scroll to top on every page change
@@ -243,7 +248,7 @@ export default function Layout({ children, currentPageName }) {
             </aside>
 
             {/* Mobile Top Bar */}
-            <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+            <div ref={topBarRef} className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)', touchAction: 'none' }}>
                 <div className="flex items-center justify-between px-4 py-3">
                     {pageOrder.includes(currentPageName) || currentPageName === "Home" || currentPageName === "AdminConfig" ? (
                         // Root tab page, Home, or Admin — show logo
