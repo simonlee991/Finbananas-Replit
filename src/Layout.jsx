@@ -116,8 +116,16 @@ export default function Layout({ children, currentPageName }) {
     // Scroll to top on every page change
     useEffect(() => {
         const container = scrollContainerRef.current;
-        if (container) container.scrollTop = 0;
-    }, [currentPageName]);
+        if (container) {
+            container.scrollTop = 0;
+            // Small delay to ensure it fires after animation starts
+            setTimeout(() => {
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTop = 0;
+                }
+            }, 50);
+        }
+    }, [currentPageName, location.pathname]);
 
     const isPageAllowed = (pageName, requiresAuth) => {
         // Check page access control first
