@@ -387,15 +387,15 @@ export default function Settings() {
                         <div className="flex items-center gap-3 mb-6">
                             <Bell className="h-5 w-5 text-slate-600" />
                             <div>
-                                <h2 className="text-lg font-semibold text-slate-900">Newsletter</h2>
-                                <p className="text-sm text-slate-500">Receive your financial summary by email</p>
+                                <h2 className="text-lg font-semibold text-slate-900">{t('settings_newsletter')}</h2>
+                                 <p className="text-sm text-slate-500">{t('settings_newsletter_sub')}</p>
                             </div>
                         </div>
                         <div className="space-y-4">
                             <div className="flex items-center justify-between gap-4 p-4 bg-slate-50 rounded-xl">
                                 <div className="min-w-0">
-                                    <p className="font-medium text-slate-900">Enable Newsletter</p>
-                                    <p className="text-sm text-slate-500">Get a summary of your monthly finances delivered to your inbox</p>
+                                    <p className="font-medium text-slate-900">{t('settings_newsletter_enable')}</p>
+                                    <p className="text-sm text-slate-500">{t('settings_newsletter_enable_sub')}</p>
                                 </div>
                                 <button
                                     onClick={() => setNewsletterEnabled(!newsletterEnabled)}
@@ -410,7 +410,7 @@ export default function Settings() {
                             </div>
                             {newsletterEnabled && (
                                 <div>
-                                    <p className="text-sm font-medium text-slate-700 mb-2">Frequency</p>
+                                    <p className="text-sm font-medium text-slate-700 mb-2">{t('settings_newsletter_freq')}</p>
                                     <div className="flex gap-3">
                                         {['biweekly', 'monthly'].map(freq => (
                                             <button
@@ -422,7 +422,7 @@ export default function Settings() {
                                                         : 'border-slate-200 text-slate-600 hover:border-slate-300'
                                                 }`}
                                             >
-                                                {freq === 'biweekly' ? 'Bi-Weekly' : 'Monthly'}
+                                                {freq === 'biweekly' ? t('settings_newsletter_biweekly') : t('settings_newsletter_monthly')}
                                             </button>
                                         ))}
                                     </div>
@@ -434,11 +434,11 @@ export default function Settings() {
                                 className="bg-emerald-500 hover:bg-emerald-600"
                             >
                                 {newsletterSaved ? (
-                                    <><Check className="h-4 w-4 mr-2" />Saved!</>
+                                    <><Check className="h-4 w-4 mr-2" />{t('settings_saved')}</>
                                 ) : isSaving ? (
-                                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Saving...</>
+                                    <><Loader2 className="h-4 w-4 mr-2 animate-spin" />{t('settings_saving')}</>
                                 ) : (
-                                    <><Check className="h-4 w-4 mr-2" />Save Newsletter Settings</>
+                                    <><Check className="h-4 w-4 mr-2" />{t('settings_newsletter_save')}</>
                                 )}
                             </Button>
                         </div>
