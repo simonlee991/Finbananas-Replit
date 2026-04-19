@@ -210,7 +210,7 @@ export default function Transactions() {
                     </motion.div>
                 )}
 
-                <div className="mb-6 flex items-center justify-between gap-4">
+                <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <Tabs value={filter} onValueChange={setFilter}>
                         <TabsList className="bg-white border border-slate-200">
                             <TabsTrigger value="all">All</TabsTrigger>
@@ -221,7 +221,7 @@ export default function Transactions() {
                     {filter !== "all" && (
                         <Button
                             onClick={() => { setEditingTx(null); setShowForm(true); }}
-                            className={`h-9 ${filter === "income" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
+                            className={`h-11 ${filter === "income" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
                         >
                             <Plus className="h-4 w-4 mr-2" />
                             {filter === "income" ? "Add Income" : "Add Expense"}
