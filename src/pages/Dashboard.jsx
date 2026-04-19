@@ -3,11 +3,9 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import PullToRefresh from "@/components/mobile/PullToRefresh";
 import { motion } from "framer-motion";
-import { Wallet, TrendingUp, TrendingDown, PiggyBank, Target } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import StatCard from "@/components/dashboard/StatCard";
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
 import AssetLiabilityChart from "@/components/dashboard/AssetLiabilityChart";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
@@ -239,29 +237,25 @@ export default function Dashboard() {
                     </div>
                 ) : (
                     <>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                            <StatCard
-                                title="Total Income"
-                                value={formatCurrency(Math.round(monthlyIncome), baseCurrency).replace(/\.\d+/, '')}
-                                icon={TrendingUp}
-                                delay={0}
-                            />
-                            <StatCard
-                                title="Total Expenses"
-                                value={formatCurrency(Math.round(monthlyExpenses), baseCurrency).replace(/\.\d+/, '')}
-                                icon={TrendingDown}
-                                delay={0.1}
-                            />
-                            <StatCard
-                                title="Disposable Income"
-                                value={`${savingsRate.toFixed(1)}%`}
-                                subtitle={formatCurrency(Math.round(monthlyIncome - monthlyExpenses), baseCurrency).replace(/\.\d+/, '') + " saved"}
-                                icon={PiggyBank}
-                                trend={savingsRate >= 20 ? "Excellent" : savingsRate >= 10 ? "Good" : "Needs improvement"}
-                                trendUp={savingsRate >= 10}
-                                delay={0.2}
-                            />
-                        </div>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"
+                        >
+                            <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
+                                <p className="text-sm text-emerald-600 font-medium">Income ({baseCurrency})</p>
+                                <p className="text-2xl font-bold text-emerald-700">{formatCurrency(Math.round(monthlyIncome), baseCurrency).replace(/\.\d+/, '')}</p>
+                            </div>
+                            <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
+                                <p className="text-sm text-rose-600 font-medium">Expenses ({baseCurrency})</p>
+                                <p className="text-2xl font-bold text-rose-700">{formatCurrency(Math.round(monthlyExpenses), baseCurrency).replace(/\.\d+/, '')}</p>
+                            </div>
+                            <div className={`border rounded-xl p-4 ${savingsRate >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
+                                <p className={`text-sm font-medium ${savingsRate >= 0 ? "text-blue-600" : "text-amber-600"}`}>Disposable ({baseCurrency})</p>
+                                <p className={`text-2xl font-bold ${savingsRate >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(Math.round(monthlyIncome - monthlyExpenses), baseCurrency).replace(/\.\d+/, '')}</p>
+                                <p className={`text-xs mt-1 ${savingsRate >= 0 ? "text-blue-500" : "text-amber-500"}`}>{savingsRate.toFixed(1)}% savings rate</p>
+                            </div>
+                        </motion.div>
 
                         {showFallbackWarning && (
                     <motion.div
@@ -285,10 +279,10 @@ export default function Dashboard() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.4 }}
-                                className="bg-white rounded-2xl p-6 border border-slate-100"
+                                className="bg-emerald-50 border border-emerald-100 rounded-2xl p-6"
                             >
-                                <h2 className="font-semibold text-slate-900 mb-4">Total Assets</h2>
-                                <p className="text-3xl font-bold text-emerald-600 mb-4">
+                                <h2 className="font-semibold text-emerald-700 mb-4">Total Assets ({baseCurrency})</h2>
+                                <p className="text-3xl font-bold text-emerald-700 mb-4">
                                     {formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
                                 <div className="space-y-2">
@@ -315,10 +309,10 @@ export default function Dashboard() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.5 }}
-                                className="bg-white rounded-2xl p-6 border border-slate-100"
+                                className="bg-rose-50 border border-rose-100 rounded-2xl p-6"
                             >
-                                <h2 className="font-semibold text-slate-900 mb-4">Total Liabilities</h2>
-                                <p className="text-3xl font-bold text-amber-600 mb-4">
+                                <h2 className="font-semibold text-rose-700 mb-4">Total Liabilities ({baseCurrency})</h2>
+                                <p className="text-3xl font-bold text-rose-700 mb-4">
                                     {formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
                                 <div className="space-y-2">
@@ -345,13 +339,13 @@ export default function Dashboard() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.6 }}
-                                className="bg-white rounded-2xl p-6 border border-slate-100"
+                                className={`rounded-2xl p-6 border ${netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}
                             >
-                                <h2 className="font-semibold text-slate-900 mb-4">Net Worth</h2>
-                                <p className={`text-3xl font-bold mb-4 ${netWorth >= 0 ? "text-blue-600" : "text-amber-600"}`}>
+                                <h2 className={`font-semibold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>Net Worth ({baseCurrency})</h2>
+                                <p className={`text-3xl font-bold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>
                                     {formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
-                                <p className="text-sm text-slate-500">
+                                <p className={`text-sm ${netWorth >= 0 ? "text-blue-500" : "text-amber-500"}`}>
                                     {netWorth >= 0 ? "Assets exceed liabilities — great work!" : "Focus on reducing liabilities to grow net worth."}
                                 </p>
                             </motion.div>
