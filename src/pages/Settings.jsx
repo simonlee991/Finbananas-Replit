@@ -388,14 +388,14 @@ export default function Settings() {
                             </div>
                         </div>
                         <div className="space-y-4">
-                            <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
-                                <div>
+                            <div className="flex items-center justify-between gap-4 p-4 bg-slate-50 rounded-xl">
+                                <div className="min-w-0">
                                     <p className="font-medium text-slate-900">Enable Newsletter</p>
                                     <p className="text-sm text-slate-500">Get a summary of your monthly finances delivered to your inbox</p>
                                 </div>
                                 <button
                                     onClick={() => setNewsletterEnabled(!newsletterEnabled)}
-                                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                                    className={`relative inline-flex flex-shrink-0 h-6 w-11 items-center rounded-full transition-colors ${
                                         newsletterEnabled ? 'bg-emerald-500' : 'bg-slate-200'
                                     }`}
                                 >
