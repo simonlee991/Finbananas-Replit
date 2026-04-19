@@ -246,7 +246,12 @@ export default function NetWorth() {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl shadow-2xl"
+                        className="fixed z-50 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl shadow-2xl"
+                        style={{
+                            top: '50%',
+                            transform: 'translateX(-50%) translateY(-50%)',
+                            maxHeight: 'calc(100vh - 140px)'
+                        }}
                     >
                         <div className="w-full">
                             <AssetLiabilityForm
