@@ -11,10 +11,12 @@ import InvestmentForm from "@/components/investments/InvestmentForm";
 import InvestmentRecommendations from "@/components/investments/InvestmentRecommendations";
 import PortfolioProjection from "@/components/investments/PortfolioProjection";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
+import { useLanguage } from "@/lib/LanguageContext";
 import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
 
 export default function Investments() {
     const { baseCurrency } = useBaseCurrency();
+    const { t } = useLanguage();
     const [activeTab, setActiveTab] = useState("portfolio");
 
     useEffect(() => {
@@ -207,9 +209,9 @@ export default function Investments() {
                         )}
                         <div>
                             <h1 className="text-3xl font-bold text-slate-900">
-                                {showForm ? (editingInvestment ? "Edit Investment" : "Add Investment") : "Investments"}
+                                {showForm ? (editingInvestment ? t('investments_edit') : t('investments_add')) : t('investments_title')}
                             </h1>
-                            {!showForm && <p className="text-slate-500 mt-1">Build and track your investment portfolio</p>}
+                            {!showForm && <p className="text-slate-500 mt-1">{t('investments_subtitle')}</p>}
                         </div>
                     </div>
                 </motion.div>
@@ -226,7 +228,7 @@ export default function Investments() {
                                 <div className="p-2 rounded-lg bg-slate-100">
                                     <TrendingUp className="h-4 w-4 text-slate-600" />
                                 </div>
-                                <span className="text-sm text-slate-500 font-medium">Total Portfolio Value</span>
+                                <span className="text-sm text-slate-500 font-medium">{t('investments_total_value')}</span>
                             </div>
                             <p className="text-3xl font-bold text-slate-900">
                                 {formatCurrency(totalInvested, baseCurrency)}
@@ -237,7 +239,7 @@ export default function Investments() {
                                 <div className="p-2 rounded-lg bg-slate-100">
                                     <span className="text-sm font-semibold text-slate-600">💰</span>
                                 </div>
-                                <span className="text-sm text-slate-500 font-medium">Total Invested</span>
+                                <span className="text-sm text-slate-500 font-medium">{t('investments_total_invested')}</span>
                             </div>
                             <p className="text-3xl font-bold text-slate-900">
                                 {formatCurrency(totalCost, baseCurrency)}
@@ -259,7 +261,7 @@ export default function Investments() {
                                 <span className={`text-sm font-medium ${
                                     totalGainLoss >= 0 ? "text-emerald-600" : "text-rose-600"
                                 }`}>
-                                    Total Gain/Loss
+                                    {t('investments_gain_loss')}
                                 </span>
                             </div>
                             <div className="flex items-baseline gap-2">
@@ -283,14 +285,14 @@ export default function Investments() {
                     <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); setShowForm(false); setEditingInvestment(null); }}>
                         <TabsList className="bg-white border border-slate-200">
                             <TabsTrigger value="portfolio">
-                                Portfolio ({investments.length})
+                                {t('investments_portfolio')} ({investments.length})
                             </TabsTrigger>
                             <TabsTrigger value="recommendations">
                                 <Sparkles className="h-4 w-4 mr-2" />
-                                Recommendations
+                                {t('investments_recommendations')}
                             </TabsTrigger>
                             <TabsTrigger value="projection">
-                                Projection
+                                {t('investments_projection')}
                             </TabsTrigger>
                         </TabsList>
                     </Tabs>
@@ -300,7 +302,7 @@ export default function Investments() {
                             className="bg-violet-500 hover:bg-violet-600 h-11"
                         >
                             <Plus className="h-4 w-4 mr-2" />
-                            Add Investment
+                            {t('investments_add')}
                         </Button>
                     )}
                 </div>
@@ -333,13 +335,13 @@ export default function Investments() {
                             animate={{ opacity: 1 }}
                             className="text-center py-16 bg-card rounded-2xl border border-slate-100"
                         >
-                            <p className="text-slate-400 mb-4">No investments yet</p>
+                            <p className="text-slate-400 mb-4">{t('investments_no_investments')}</p>
                             <Button 
                                 variant="outline"
                                 onClick={() => setShowForm(true)}
                             >
                                 <Plus className="h-4 w-4 mr-2" />
-                                Add your first investment
+                                {t('investments_add_first')}
                             </Button>
                         </motion.div>
                     ) : (

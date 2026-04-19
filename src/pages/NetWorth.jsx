@@ -12,9 +12,11 @@ import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import { format } from "date-fns";
 import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function NetWorth() {
     const { baseCurrency } = useBaseCurrency();
+    const { t } = useLanguage();
     const [activeTab, setActiveTab] = useState("assets");
     const [showForm, setShowForm] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
@@ -286,8 +288,8 @@ export default function NetWorth() {
                     className="mb-8"
                 >
                     <div>
-                        <h1 className="text-3xl font-bold text-slate-900">Net Worth</h1>
-                        <p className="text-slate-500 mt-1">Manage your assets and liabilities</p>
+                        <h1 className="text-3xl font-bold text-slate-900">{t('networth_title')}</h1>
+                        <p className="text-slate-500 mt-1">{t('networth_subtitle')}</p>
                     </div>
                 </motion.div>
 
@@ -299,15 +301,15 @@ export default function NetWorth() {
                     className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
                 >
                     <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 md:p-4">
-                        <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">Assets ({baseCurrency})</p>
+                        <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">{t('networth_assets')} ({baseCurrency})</p>
                         <p className="text-base md:text-2xl font-bold text-emerald-700 truncate">{formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                     <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 md:p-4">
-                        <p className="text-xs md:text-sm text-rose-600 font-medium truncate">Liabilities ({baseCurrency})</p>
+                        <p className="text-xs md:text-sm text-rose-600 font-medium truncate">{t('networth_liabilities')} ({baseCurrency})</p>
                         <p className="text-base md:text-2xl font-bold text-rose-700 truncate">{formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                     <div className={`border rounded-xl p-3 md:p-4 ${netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
-                        <p className={`text-xs md:text-sm font-medium truncate ${netWorth >= 0 ? "text-blue-600" : "text-amber-600"}`}>Net Worth ({baseCurrency})</p>
+                        <p className={`text-xs md:text-sm font-medium truncate ${netWorth >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('networth_net_worth')} ({baseCurrency})</p>
                         <p className={`text-base md:text-2xl font-bold truncate ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                 </motion.div>
@@ -316,9 +318,9 @@ export default function NetWorth() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); setShowForm(false); setEditingItem(null); }}>
                         <TabsList className="bg-white border border-slate-200">
-                            <TabsTrigger value="all">All ({assets.length + liabilities.length})</TabsTrigger>
-                            <TabsTrigger value="assets">Assets ({assets.length})</TabsTrigger>
-                            <TabsTrigger value="liabilities">Liabilities ({liabilities.length})</TabsTrigger>
+                            <TabsTrigger value="all">{t('networth_all')} ({assets.length + liabilities.length})</TabsTrigger>
+                            <TabsTrigger value="assets">{t('networth_assets')} ({assets.length})</TabsTrigger>
+                            <TabsTrigger value="liabilities">{t('networth_liabilities')} ({liabilities.length})</TabsTrigger>
                         </TabsList>
                     </Tabs>
                     {!showForm && activeTab !== "all" && (
@@ -327,7 +329,7 @@ export default function NetWorth() {
                             className={`h-11 ${activeTab === "assets" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
                         >
                             <Plus className="h-4 w-4 mr-2" />
-                            {`Add ${activeTab === "assets" ? "Asset" : "Liability"}`}
+                            {activeTab === "assets" ? t('networth_add_asset') : t('networth_add_liability')}
                         </Button>
                     )}
                 </div>
@@ -346,14 +348,14 @@ export default function NetWorth() {
                         className="text-center py-16 bg-card rounded-2xl border border-slate-100"
                     >
                         <p className="text-slate-400 mb-4">
-                            No {activeTab} added yet
+                            {t('networth_no_items')} {activeTab} {t('networth_no_items_added')}
                         </p>
                         <Button 
                             variant="outline"
                             onClick={() => setShowForm(true)}
                         >
                             <Plus className="h-4 w-4 mr-2" />
-                            {`Add your first ${activeTab === "assets" ? "asset" : "liability"}`}
+                            {activeTab === "assets" ? t('networth_add_first_asset') : t('networth_add_first_liability')}
                         </Button>
                     </motion.div>
                 ) : (

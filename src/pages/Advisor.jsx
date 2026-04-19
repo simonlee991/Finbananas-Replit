@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import { Sparkles, AlertCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import AdvisorChat from "@/components/advisor/AdvisorChat";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Advisor() {
+    const { t } = useLanguage();
     useEffect(() => {
         document.title = "Financial Advisor - FinBananas | AI-Powered Guidance";
     }, []);
@@ -86,8 +88,8 @@ export default function Advisor() {
                             <Sparkles className="h-6 w-6 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-3xl font-bold text-slate-900">Financial Advisor</h1>
-                            <p className="text-slate-500">AI-powered personalized financial guidance</p>
+                            <h1 className="text-3xl font-bold text-slate-900">{t('advisor_title')}</h1>
+                            <p className="text-slate-500">{t('advisor_subtitle')}</p>
                         </div>
                     </div>
                 </motion.div>
@@ -111,12 +113,10 @@ export default function Advisor() {
                                 <AlertCircle className="h-8 w-8 text-amber-600" />
                             </div>
                             <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                                Add Some Data First
+                                {t('advisor_no_data_title')}
                             </h3>
                             <p className="text-slate-500">
-                                To get personalized financial advice, please add some transactions, 
-                                assets, or liabilities first. The more data you provide, the better 
-                                advice you'll receive.
+                                {t('advisor_no_data_desc')}
                             </p>
                         </div>
                     </motion.div>

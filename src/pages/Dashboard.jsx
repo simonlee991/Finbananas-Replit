@@ -11,9 +11,11 @@ import AssetLiabilityChart from "@/components/dashboard/AssetLiabilityChart";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
 import { convertCurrency, formatCurrency, usingFallbackRates } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Dashboard() {
     const queryClient = useQueryClient();
+    const { t } = useLanguage();
     const { baseCurrency, isLoading: currencyLoading } = useBaseCurrency();
     const [showAssetsDialog, setShowAssetsDialog] = useState(false);
     const [showLiabilitiesDialog, setShowLiabilitiesDialog] = useState(false);
@@ -222,9 +224,9 @@ export default function Dashboard() {
                     className="mb-8 flex items-start justify-between"
                 >
                     <div>
-                        <h1 className="text-3xl font-bold text-slate-900">Financial Dashboard</h1>
+                        <h1 className="text-3xl font-bold text-slate-900">{t('dashboard_title')}</h1>
                         <p className="text-slate-500 mt-1">
-                            Your Financial Overview as of {format(now, "d MMMM yyyy")}
+                            {t('dashboard_subtitle')} {format(now, "d MMMM yyyy")}
                         </p>
                     </div>
                 </motion.div>
@@ -237,24 +239,24 @@ export default function Dashboard() {
                     </div>
                 ) : (
                     <>
-                        <h2 className="text-lg font-semibold text-slate-700 mb-3">My Cashflow Summary</h2>
+                        <h2 className="text-lg font-semibold text-slate-700 mb-3">{t('dashboard_cashflow')}</h2>
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"
                         >
                             <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
-                                <p className="text-sm text-emerald-600 font-medium">Income ({baseCurrency})</p>
+                                <p className="text-sm text-emerald-600 font-medium">{t('dashboard_income')} ({baseCurrency})</p>
                                 <p className="text-2xl font-bold text-emerald-700">{formatCurrency(Math.round(monthlyIncome), baseCurrency).replace(/\.\d+/, '')}</p>
                             </div>
                             <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
-                                <p className="text-sm text-rose-600 font-medium">Expenses ({baseCurrency})</p>
+                                <p className="text-sm text-rose-600 font-medium">{t('dashboard_expenses')} ({baseCurrency})</p>
                                 <p className="text-2xl font-bold text-rose-700">{formatCurrency(Math.round(monthlyExpenses), baseCurrency).replace(/\.\d+/, '')}</p>
                             </div>
                             <div className={`border rounded-xl p-4 ${savingsRate >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
-                                <p className={`text-sm font-medium ${savingsRate >= 0 ? "text-blue-600" : "text-amber-600"}`}>Disposable ({baseCurrency})</p>
+                                <p className={`text-sm font-medium ${savingsRate >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('dashboard_disposable')} ({baseCurrency})</p>
                                 <p className={`text-2xl font-bold ${savingsRate >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(Math.round(monthlyIncome - monthlyExpenses), baseCurrency).replace(/\.\d+/, '')}</p>
-                                <p className={`text-xs mt-1 ${savingsRate >= 0 ? "text-blue-500" : "text-amber-500"}`}>{savingsRate.toFixed(1)}% savings rate</p>
+                                <p className={`text-xs mt-1 ${savingsRate >= 0 ? "text-blue-500" : "text-amber-500"}`}>{savingsRate.toFixed(1)}% {t('dashboard_savings_rate')}</p>
                             </div>
                         </motion.div>
 
@@ -266,7 +268,7 @@ export default function Dashboard() {
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                         <p className="text-orange-800 text-sm">
-                            <span className="font-semibold">Using approximate exchange rates.</span> Live rates could not be fetched — currency conversions may be slightly inaccurate. Refresh the page to try again.
+                            {t('dashboard_fallback_warning')}
                         </p>
                     </motion.div>
                 )}
@@ -275,7 +277,7 @@ export default function Dashboard() {
                             <ExpenseBreakdown data={expenseBreakdownData} baseCurrency={baseCurrency} />
                         </div>
 
-                        <h2 className="text-lg font-semibold text-slate-700 mb-3">My Net Worth Summary</h2>
+                        <h2 className="text-lg font-semibold text-slate-700 mb-3">{t('dashboard_networth_summary')}</h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
@@ -283,7 +285,7 @@ export default function Dashboard() {
                                 transition={{ delay: 0.4 }}
                                 className="bg-emerald-50 border border-emerald-100 rounded-2xl p-6"
                             >
-                                <h2 className="font-semibold text-emerald-700 mb-4">Total Assets ({baseCurrency})</h2>
+                                <h2 className="font-semibold text-emerald-700 mb-4">{t('dashboard_total_assets')} ({baseCurrency})</h2>
                                 <p className="text-3xl font-bold text-emerald-700 mb-4">
                                     {formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
@@ -301,7 +303,7 @@ export default function Dashboard() {
                                             onClick={() => setShowAssetsDialog(true)}
                                             className="w-full mt-2 text-xs text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                                         >
-                                            Show all {assets.length} assets
+                                            {t('dashboard_show_all_assets')} {assets.length} {t('dashboard_assets_label')}
                                         </Button>
                                     )}
                                 </div>
@@ -313,7 +315,7 @@ export default function Dashboard() {
                                 transition={{ delay: 0.5 }}
                                 className="bg-rose-50 border border-rose-100 rounded-2xl p-6"
                             >
-                                <h2 className="font-semibold text-rose-700 mb-4">Total Liabilities ({baseCurrency})</h2>
+                                <h2 className="font-semibold text-rose-700 mb-4">{t('dashboard_total_liabilities')} ({baseCurrency})</h2>
                                 <p className="text-3xl font-bold text-rose-700 mb-4">
                                     {formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
@@ -331,7 +333,7 @@ export default function Dashboard() {
                                             onClick={() => setShowLiabilitiesDialog(true)}
                                             className="w-full mt-2 text-xs text-amber-600 hover:text-amber-700 hover:bg-amber-50"
                                         >
-                                            Show all {liabilities.length} liabilities
+                                            {t('dashboard_show_all_liabilities')} {liabilities.length} {t('dashboard_liabilities_label')}
                                         </Button>
                                     )}
                                 </div>
@@ -343,12 +345,12 @@ export default function Dashboard() {
                                 transition={{ delay: 0.6 }}
                                 className={`rounded-2xl p-6 border ${netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}
                             >
-                                <h2 className={`font-semibold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>Net Worth ({baseCurrency})</h2>
+                                <h2 className={`font-semibold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>{t('dashboard_net_worth')} ({baseCurrency})</h2>
                                 <p className={`text-3xl font-bold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>
                                     {formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
                                 <p className={`text-sm ${netWorth >= 0 ? "text-blue-500" : "text-amber-500"}`}>
-                                    {netWorth >= 0 ? "Assets exceed liabilities — great work!" : "Focus on reducing liabilities to grow net worth."}
+                                    {netWorth >= 0 ? t('dashboard_assets_exceed') : t('dashboard_focus_liabilities')}
                                 </p>
                             </motion.div>
                         </div>
@@ -371,7 +373,7 @@ export default function Dashboard() {
             <Dialog open={showAssetsDialog} onOpenChange={setShowAssetsDialog}>
                 <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
                     <DialogHeader>
-                        <DialogTitle>All Assets</DialogTitle>
+                        <DialogTitle>{t('dashboard_all_assets')}</DialogTitle>
                     </DialogHeader>
                     <div className="space-y-3 mt-4">
                         {assets.map(asset => (
@@ -396,7 +398,7 @@ export default function Dashboard() {
             <Dialog open={showLiabilitiesDialog} onOpenChange={setShowLiabilitiesDialog}>
                 <DialogContent className="max-w-md max-h-[80vh] overflow-y-auto">
                     <DialogHeader>
-                        <DialogTitle>All Liabilities</DialogTitle>
+                        <DialogTitle>{t('dashboard_all_liabilities')}</DialogTitle>
                     </DialogHeader>
                     <div className="space-y-3 mt-4">
                         {liabilities.map(liability => (

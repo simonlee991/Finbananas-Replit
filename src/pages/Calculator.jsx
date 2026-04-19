@@ -9,8 +9,10 @@ import CompoundInterestCalculator from "@/components/calculator/CompoundInterest
 import DebtPayoffCalculator from "@/components/calculator/DebtPayoffCalculator";
 import RentalYieldCalculator from "@/components/calculator/RentalYieldCalculator";
 import FIRECalculator from "@/components/calculator/FIRECalculator";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Calculator() {
+    const { t } = useLanguage();
     const [activeCalc, setActiveCalc] = useState("mortgage");
 
     // Add structured data for SEO
@@ -68,12 +70,12 @@ export default function Calculator() {
     }, []);
 
     const calculators = [
-        { id: "mortgage", name: "Mortgage Affordability", icon: Home },
-        { id: "repayment", name: "Mortgage Repayment", icon: DollarSign },
-        { id: "rental", name: "Rental Yield", icon: Building2 },
-        { id: "debt", name: "Debt Payoff", icon: CreditCard },
-        { id: "compound", name: "Compound Interest", icon: TrendingUp },
-        { id: "fire", name: "FIRE", icon: Flame }
+        { id: "mortgage", nameKey: "calculator_mortgage", icon: Home },
+        { id: "repayment", nameKey: "calculator_repayment", icon: DollarSign },
+        { id: "rental", nameKey: "calculator_rental", icon: Building2 },
+        { id: "debt", nameKey: "calculator_debt", icon: CreditCard },
+        { id: "compound", nameKey: "calculator_compound", icon: TrendingUp },
+        { id: "fire", nameKey: "calculator_fire", icon: Flame }
     ];
 
     return (
@@ -86,15 +88,15 @@ export default function Calculator() {
                 >
                     <div className="flex items-center gap-2 md:gap-3 mb-2">
                         <CalcIcon className="h-6 w-6 md:h-8 md:w-8 text-emerald-600" />
-                        <h1 className="text-2xl md:text-3xl font-bold text-slate-900">Financial Calculators</h1>
+                        <h1 className="text-2xl md:text-3xl font-bold text-slate-900">{t('calculator_title')}</h1>
                     </div>
-                    <p className="text-sm md:text-base text-slate-500">Plan your financial future with powerful calculators</p>
+                    <p className="text-sm md:text-base text-slate-500">{t('calculator_subtitle')}</p>
                     <div className="mt-4 flex flex-wrap gap-3 text-sm">
                         <Link to="/Articles" className="text-emerald-600 hover:text-emerald-700 underline">
-                            📚 Read Financial Articles
+                            {t('calculator_articles')}
                         </Link>
                         <Link to="/AboutUs" className="text-slate-600 hover:text-slate-700 underline">
-                            About FinBananas
+                            {t('calculator_about')}
                         </Link>
                     </div>
                 </motion.div>
@@ -116,7 +118,7 @@ export default function Calculator() {
                                         className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 py-2 md:py-2.5 px-2 text-xs md:text-sm data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700 whitespace-normal h-auto"
                                     >
                                         <Icon className="h-4 w-4 flex-shrink-0" />
-                                        <span className="text-center leading-tight">{calc.name}</span>
+                                        <span className="text-center leading-tight">{t(calc.nameKey)}</span>
                                     </TabsTrigger>
                                 );
                             })}

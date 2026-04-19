@@ -11,9 +11,11 @@ import TransactionForm from "@/components/transactions/TransactionForm";
 import TransactionList from "@/components/transactions/TransactionList";
 import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Transactions() {
     const { baseCurrency } = useBaseCurrency();
+    const { t } = useLanguage();
     const [showForm, setShowForm] = useState(false);
     const modalRef = useRef(null);
 
@@ -201,8 +203,8 @@ export default function Transactions() {
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
                 >
                     <div>
-                        <h1 className="text-3xl font-bold text-slate-900">Transactions</h1>
-                        <p className="text-slate-500 mt-1">Know your monthly recurring income, expenses, and savings.</p>
+                        <h1 className="text-3xl font-bold text-slate-900">{t('transactions_title')}</h1>
+                        <p className="text-slate-500 mt-1">{t('transactions_subtitle')}</p>
                     </div>
 
                 </motion.div>
@@ -214,15 +216,15 @@ export default function Transactions() {
                         className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"
                     >
                         <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 md:p-4">
-                            <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">Income ({baseCurrency})</p>
+                            <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">{t('transactions_income')} ({baseCurrency})</p>
                             <p className="text-base md:text-2xl font-bold text-emerald-700 truncate">{formatCurrency(totalsBase.income, baseCurrency)}</p>
                         </div>
                         <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 md:p-4">
-                            <p className="text-xs md:text-sm text-rose-600 font-medium truncate">Expenses ({baseCurrency})</p>
+                            <p className="text-xs md:text-sm text-rose-600 font-medium truncate">{t('transactions_expenses')} ({baseCurrency})</p>
                             <p className="text-base md:text-2xl font-bold text-rose-700 truncate">{formatCurrency(totalsBase.expense, baseCurrency)}</p>
                         </div>
                         <div className={`border rounded-xl p-3 md:p-4 ${totalsBase.income - totalsBase.expense >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
-                            <p className={`text-xs md:text-sm font-medium truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-600" : "text-amber-600"}`}>Disposable ({baseCurrency})</p>
+                            <p className={`text-xs md:text-sm font-medium truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('dashboard_disposable')} ({baseCurrency})</p>
                             <p className={`text-base md:text-2xl font-bold truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(totalsBase.income - totalsBase.expense, baseCurrency)}</p>
                         </div>
                     </motion.div>
@@ -231,9 +233,9 @@ export default function Transactions() {
                 <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <Tabs value={filter} onValueChange={setFilter}>
                         <TabsList className="bg-white border border-slate-200">
-                            <TabsTrigger value="all">All</TabsTrigger>
-                            <TabsTrigger value="income">Income</TabsTrigger>
-                            <TabsTrigger value="expense">Expenses</TabsTrigger>
+                            <TabsTrigger value="all">{t('transactions_all')}</TabsTrigger>
+                            <TabsTrigger value="income">{t('transactions_income')}</TabsTrigger>
+                            <TabsTrigger value="expense">{t('transactions_expenses')}</TabsTrigger>
                         </TabsList>
                     </Tabs>
                     {filter !== "all" && (
@@ -242,7 +244,7 @@ export default function Transactions() {
                             className={`h-11 ${filter === "income" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
                         >
                             <Plus className="h-4 w-4 mr-2" />
-                            {filter === "income" ? "Add Income" : "Add Expense"}
+                            {filter === "income" ? t('transactions_add_income') : t('transactions_add_expense')}
                         </Button>
                     )}
                 </div>
