@@ -267,28 +267,19 @@ export default function NetWorth() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
+                    className="grid grid-cols-3 gap-4 mb-8"
                 >
-                    <div className="bg-emerald-500 rounded-2xl p-6 text-white">
-                        <div className="flex items-center gap-2 mb-2">
-                            <TrendingUp className="h-5 w-5 opacity-80" />
-                            <span className="text-emerald-100 font-medium">Total Assets ({baseCurrency})</span>
-                        </div>
-                        <p className="text-3xl font-bold">{formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}</p>
+                    <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
+                        <p className="text-sm text-emerald-600 font-medium">Total Assets ({baseCurrency})</p>
+                        <p className="text-2xl font-bold text-emerald-700">{formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
-                    <div className="bg-amber-500 rounded-2xl p-6 text-white">
-                        <div className="flex items-center gap-2 mb-2">
-                            <ArrowRight className="h-5 w-5 opacity-80" />
-                            <span className="text-amber-100 font-medium">Total Liabilities ({baseCurrency})</span>
-                        </div>
-                        <p className="text-3xl font-bold">{formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}</p>
+                    <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
+                        <p className="text-sm text-rose-600 font-medium">Total Liabilities ({baseCurrency})</p>
+                        <p className="text-2xl font-bold text-rose-700">{formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
-                    <div className={`${netWorth >= 0 ? "bg-slate-900" : "bg-rose-500"} rounded-2xl p-6 text-white`}>
-                        <div className="flex items-center gap-2 mb-2">
-                            <Scale className="h-5 w-5 opacity-80" />
-                            <span className="opacity-80 font-medium">Net Worth ({baseCurrency})</span>
-                        </div>
-                        <p className="text-3xl font-bold">{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
+                    <div className={`border rounded-xl p-4 ${netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
+                        <p className={`text-sm font-medium ${netWorth >= 0 ? "text-blue-600" : "text-amber-600"}`}>Net Worth ({baseCurrency})</p>
+                        <p className={`text-2xl font-bold ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                 </motion.div>
 
