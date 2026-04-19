@@ -354,18 +354,22 @@ export default function Settings() {
                                 <p className="text-sm text-slate-500">{t('settings_language_sub')}</p>
                             </div>
                         </div>
-                        <div className="flex gap-3">
-                            {['EN', 'BM'].map(lang => (
+                        <div className="flex flex-wrap gap-3">
+                            {[
+                                { code: 'EN', label: '🇬🇧 English' },
+                                { code: 'BM', label: '🇲🇾 Bahasa Melayu' },
+                                { code: 'ZH', label: '🇨🇳 中文' },
+                            ].map(({ code, label }) => (
                                 <button
-                                    key={lang}
-                                    onClick={() => setLanguage(lang)}
+                                    key={code}
+                                    onClick={() => setLanguage(code)}
                                     className={`px-6 py-3 rounded-xl border-2 font-semibold transition-all ${
-                                        language === lang
+                                        language === code
                                             ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
                                             : 'border-slate-200 text-slate-600 hover:border-slate-300'
                                     }`}
                                 >
-                                    {lang === 'EN' ? '🇬🇧 English' : '🇲🇾 Bahasa Melayu'}
+                                    {label}
                                 </button>
                             ))}
                         </div>

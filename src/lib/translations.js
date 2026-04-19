@@ -104,5 +104,58 @@ export const translations = {
 
         // Common
         footer: "Hak cipta terpelihara.",
+    },
+    ZH: {
+        // Navigation
+        nav_dashboard: "仪表盘",
+        nav_transactions: "交易记录",
+        nav_networth: "净资产",
+        nav_investments: "投资",
+        nav_calculator: "计算器",
+        nav_advisor: "顾问",
+        nav_settings: "设置",
+        nav_admin: "管理员",
+        nav_articles: "文章",
+        nav_about: "关于我们",
+        nav_privacy: "隐私政策",
+        nav_terms: "服务条款",
+        nav_signout: "退出登录",
+        nav_signin: "登录",
+        nav_back: "返回",
+        nav_login_required: "需要登录",
+        nav_maintenance: "维护中",
+
+        // Settings page
+        settings_title: "设置",
+        settings_subtitle: "管理您的偏好设置",
+        settings_profile: "个人资料",
+        settings_profile_sub: "您的个人信息",
+        settings_name: "姓名",
+        settings_name_placeholder: "请输入您的姓名",
+        settings_dob: "出生日期",
+        settings_save_profile: "保存个人资料",
+        settings_saving: "保存中...",
+        settings_saved: "已保存！",
+        settings_currency: "基础货币",
+        settings_currency_sub: "所有金额将以此货币换算和计算",
+        settings_unsaved: "您有未保存的更改。点击保存以应用新的基础货币。",
+        settings_save: "保存更改",
+        settings_currency_set: "您的基础货币已设置为",
+        settings_how_works: "使用说明：",
+        settings_how1: "仪表盘上的所有总计和计算将使用您的基础货币",
+        settings_how2: "您仍可以用任何货币添加交易和资产",
+        settings_how3: "汇率将每小时自动获取和更新",
+        settings_how4: "其他货币的项目将显示基础货币等值",
+        settings_language: "语言 / Language",
+        settings_language_sub: "选择您偏好的显示语言",
+        settings_feedback: "反馈与支持",
+        settings_feedback_sub: "分享您的想法或报告问题",
+        settings_submit_feedback: "提交反馈",
+        settings_delete: "删除账户",
+        settings_delete_sub: "永久删除您的账户和所有数据",
+        settings_delete_btn: "删除我的账户",
+
+        // Common
+        footer: "版权所有。",
     }
 };
