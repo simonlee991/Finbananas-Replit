@@ -186,13 +186,7 @@ export default function Transactions() {
                         <h1 className="text-3xl font-bold text-slate-900">Transactions</h1>
                         <p className="text-slate-500 mt-1">Know your monthly recurring income, expenses, and savings.</p>
                     </div>
-                    <Button 
-                        onClick={() => { setEditingTx(null); setShowForm(true); }}
-                        className="bg-slate-900 hover:bg-slate-800 h-11"
-                    >
-                        <Plus className="h-4 w-4 mr-2" />
-                        Add Transaction
-                    </Button>
+
                 </motion.div>
 
                 {!isLoading && transactions.length > 0 && (
@@ -216,7 +210,7 @@ export default function Transactions() {
                     </motion.div>
                 )}
 
-                <div className="mb-6">
+                <div className="mb-6 flex items-center justify-between gap-4">
                     <Tabs value={filter} onValueChange={setFilter}>
                         <TabsList className="bg-white border border-slate-200">
                             <TabsTrigger value="all">All</TabsTrigger>
@@ -224,6 +218,15 @@ export default function Transactions() {
                             <TabsTrigger value="expense">Expenses</TabsTrigger>
                         </TabsList>
                     </Tabs>
+                    {filter !== "all" && (
+                        <Button
+                            onClick={() => { setEditingTx(null); setShowForm(true); }}
+                            className="bg-slate-900 hover:bg-slate-800 h-9"
+                        >
+                            <Plus className="h-4 w-4 mr-2" />
+                            {filter === "income" ? "Add Income" : "Add Expense"}
+                        </Button>
+                    )}
                 </div>
 
                 {isLoading ? (
