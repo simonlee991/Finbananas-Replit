@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import PullToRefresh from "@/components/mobile/PullToRefresh";
@@ -15,10 +15,17 @@ import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 export default function Transactions() {
     const { baseCurrency } = useBaseCurrency();
     const [showForm, setShowForm] = useState(false);
+    const modalRef = useRef(null);
 
     useEffect(() => {
         document.title = "Transactions - FinBananas | Track Income & Expenses";
     }, []);
+
+    useEffect(() => {
+        if (showForm && modalRef.current) {
+            modalRef.current.scrollTop = 0;
+        }
+    }, [showForm]);
     const [editingTx, setEditingTx] = useState(null);
     const [filter, setFilter] = useState("income");
     const [baseEquivalents, setBaseEquivalents] = useState({});
@@ -166,6 +173,7 @@ export default function Transactions() {
                             transition={{ duration: 0.2 }}
                             className="w-full max-w-lg overflow-y-auto rounded-2xl shadow-2xl mx-4"
                             style={{ maxHeight: '100%' }}
+                            ref={modalRef}
                         >
                             <TransactionForm
                                 initialData={editingTx}

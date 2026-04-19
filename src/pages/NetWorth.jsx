@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
@@ -16,10 +16,17 @@ import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 export default function NetWorth() {
     const { baseCurrency } = useBaseCurrency();
     const [activeTab, setActiveTab] = useState("assets");
+    const modalRef = useRef(null);
 
     useEffect(() => {
         document.title = "Net Worth - FinBananas | Assets & Liabilities Tracker";
     }, []);
+
+    useEffect(() => {
+        if (showForm && modalRef.current) {
+            modalRef.current.scrollTop = 0;
+        }
+    }, [showForm]);
     const [showForm, setShowForm] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
     const [baseEquivalents, setBaseEquivalents] = useState({});
@@ -251,6 +258,7 @@ export default function NetWorth() {
                             transition={{ duration: 0.2 }}
                             className="w-full max-w-lg overflow-y-auto rounded-2xl shadow-2xl mx-4"
                             style={{ maxHeight: '100%' }}
+                            ref={modalRef}
                         >
                             <AssetLiabilityForm
                                 mode={editingItem?._mode || (activeTab === "liabilities" ? "liability" : activeTab === "assets" ? "asset" : "asset")}
