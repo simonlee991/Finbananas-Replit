@@ -6,32 +6,34 @@ import { X } from "lucide-react";
 import { MobileSelect } from "@/components/ui/MobileSelect";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
-
-const incomeCategories = [
-    { value: "salary", label: "Salary" },
-    { value: "freelance", label: "Freelance" },
-    { value: "investments", label: "Investments" },
-    { value: "rental", label: "Rental Income" },
-    { value: "other_income", label: "Other" }
-];
-
-const expenseCategories = [
-    { value: "housing", label: "Housing/Rent" },
-    { value: "utilities", label: "Utilities" },
-    { value: "groceries", label: "Groceries" },
-    { value: "transportation", label: "Transportation" },
-    { value: "healthcare", label: "Healthcare" },
-    { value: "entertainment", label: "Entertainment" },
-    { value: "dining", label: "Dining Out" },
-    { value: "shopping", label: "Shopping" },
-    { value: "insurance", label: "Insurance" },
-    { value: "debt_payment", label: "Debt Payment" },
-    { value: "savings", label: "Savings" },
-    { value: "other_expense", label: "Other" }
-];
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function TransactionForm({ onSubmit, onCancel, initialData, transactionType }) {
     const { baseCurrency } = useBaseCurrency();
+    const { t } = useLanguage();
+
+    const incomeCategories = [
+        { value: "salary", label: t('tform_cat_salary') },
+        { value: "freelance", label: t('tform_cat_freelance') },
+        { value: "investments", label: t('tform_cat_investments') },
+        { value: "rental", label: t('tform_cat_rental') },
+        { value: "other_income", label: t('tform_cat_other') }
+    ];
+
+    const expenseCategories = [
+        { value: "housing", label: t('tform_cat_housing') },
+        { value: "utilities", label: t('tform_cat_utilities') },
+        { value: "groceries", label: t('tform_cat_groceries') },
+        { value: "transportation", label: t('tform_cat_transportation') },
+        { value: "healthcare", label: t('tform_cat_healthcare') },
+        { value: "entertainment", label: t('tform_cat_entertainment') },
+        { value: "dining", label: t('tform_cat_dining') },
+        { value: "shopping", label: t('tform_cat_shopping') },
+        { value: "insurance", label: t('tform_cat_insurance') },
+        { value: "debt_payment", label: t('tform_cat_debt') },
+        { value: "savings", label: t('tform_cat_savings') },
+        { value: "other_expense", label: t('tform_cat_other') }
+    ];
     
     const [formData, setFormData] = useState(initialData || {
         type: transactionType || "expense",
@@ -58,7 +60,7 @@ export default function TransactionForm({ onSubmit, onCancel, initialData, trans
         <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
             <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-semibold text-slate-900">
-                    {initialData ? "Edit Transaction" : "Add Transaction"}
+                    {initialData ? t('tform_edit') : t('tform_add')}
                 </h3>
                 <Button variant="ghost" size="icon" onClick={onCancel}>
                     <X className="h-5 w-5" />
@@ -67,12 +69,12 @@ export default function TransactionForm({ onSubmit, onCancel, initialData, trans
 
             <form onSubmit={handleSubmit} className="space-y-5">
                 <div className={`py-3 rounded-xl font-medium text-center text-white ${formData.type === "income" ? "bg-emerald-500" : "bg-rose-500"}`}>
-                    {formData.type === "income" ? "Income" : "Expense"}
+                    {formData.type === "income" ? t('tform_income') : t('tform_expense')}
                 </div>
 
                 <div className="grid grid-cols-3 gap-4">
                     <div className="space-y-2 col-span-2">
-                        <Label>Amount</Label>
+                        <Label>{t('tform_amount')}</Label>
                         <Input
                             type="number"
                             step="0.01"
@@ -83,31 +85,31 @@ export default function TransactionForm({ onSubmit, onCancel, initialData, trans
                         />
                     </div>
                     <div className="space-y-2">
-                        <Label>Currency</Label>
+                        <Label>{t('tform_currency')}</Label>
                         <MobileSelect
                             value={formData.currency}
                             onValueChange={(value) => setFormData({ ...formData, currency: value })}
-                            label="Currency"
+                            label={t('tform_currency')}
                             options={SUPPORTED_CURRENCIES.map(c => ({ value: c.code, label: c.code }))}
                         />
                     </div>
                 </div>
 
                 <div className="space-y-2">
-                    <Label>Category</Label>
+                    <Label>{t('tform_category')}</Label>
                     <MobileSelect
                         value={formData.category}
                         onValueChange={(value) => setFormData({ ...formData, category: value })}
-                        placeholder="Select category"
-                        label="Category"
+                        placeholder={t('tform_select_category')}
+                        label={t('tform_category')}
                         options={categories}
                     />
                 </div>
 
                 <div className="space-y-2">
-                    <Label>Description (optional)</Label>
+                    <Label>{t('tform_description')}</Label>
                     <Input
-                        placeholder="What was this for?"
+                        placeholder={t('tform_description_placeholder')}
                         value={formData.description}
                         onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     />
@@ -115,7 +117,7 @@ export default function TransactionForm({ onSubmit, onCancel, initialData, trans
 
                 <div className="flex gap-3 pt-2">
                     <Button type="button" variant="outline" onClick={onCancel} className="flex-1">
-                        Cancel
+                        {t('tform_cancel')}
                     </Button>
                     <Button 
                         type="submit" 
@@ -125,7 +127,7 @@ export default function TransactionForm({ onSubmit, onCancel, initialData, trans
                                 : "bg-rose-500 hover:bg-rose-600"
                         }`}
                     >
-                        {initialData ? "Update" : "Add"} Transaction
+                        {initialData ? t('tform_update') : t('tform_add_btn')} {t('tform_transaction')}
                     </Button>
                 </div>
             </form>
