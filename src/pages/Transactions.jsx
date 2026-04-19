@@ -24,11 +24,9 @@ export default function Transactions() {
     useEffect(() => {
         if (showForm && modalRef.current) {
             modalRef.current.scrollTop = 0;
-            // On mobile, scroll the modal into view
+            // On mobile, scroll page to top to fit the form
             if (window.innerWidth < 768) {
-                setTimeout(() => {
-                    modalRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
     }, [showForm]);
