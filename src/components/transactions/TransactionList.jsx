@@ -63,7 +63,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                     <RefreshCw className="h-3.5 w-3.5 text-slate-400" />
                                 </div>
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    {transaction.description || (transaction.recurring_frequency ? transaction.recurring_frequency.charAt(0).toUpperCase() + transaction.recurring_frequency.slice(1) : "Recurring")}
+                                    {transaction.description || (transaction.recurring_frequency ? transaction.recurring_frequency.charAt(0).toUpperCase() + transaction.recurring_frequency.slice(1) : "Monthly")}
                                 </p>
                             </div>
                         </div>

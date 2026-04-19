@@ -83,14 +83,14 @@
         "monthly",
         "yearly"
       ],
-      "description": "Frequency of recurring transaction"
+      "default": "monthly",
+      "description": "Frequency of recurring transaction (defaults to monthly)"
     }
   },
   "required": [
     "type",
     "category",
-    "amount",
-    "recurring_frequency"
+    "amount"
   ],
   "rls": {
     "create": {

@@ -140,22 +140,6 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
                     />
                 </div>
 
-                <div className="space-y-2">
-                    <Label>Frequency</Label>
-                    <MobileSelect
-                        value={formData.recurring_frequency}
-                        onValueChange={(value) => setFormData({ ...formData, recurring_frequency: value })}
-                        placeholder="Select frequency"
-                        label="Frequency"
-                        options={[
-                            { value: "weekly", label: "Weekly" },
-                            { value: "biweekly", label: "Bi-weekly" },
-                            { value: "monthly", label: "Monthly" },
-                            { value: "yearly", label: "Yearly" }
-                        ]}
-                    />
-                </div>
-
                 <div className="flex gap-3 pt-2">
                     <Button type="button" variant="outline" onClick={onCancel} className="flex-1">
                         Cancel
