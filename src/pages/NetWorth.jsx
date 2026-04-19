@@ -240,28 +240,26 @@ export default function NetWorth() {
                         className="fixed inset-0 bg-black/50 z-40"
                         onClick={() => { setShowForm(false); setEditingItem(null); }}
                     />
-                    <motion.div
-                        key="modal"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ duration: 0.2 }}
-                        className="fixed z-50 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl shadow-2xl"
-                        style={{
-                            top: '50%',
-                            transform: 'translateX(-50%) translateY(-50%)',
-                            maxHeight: 'calc(100vh - 140px)'
-                        }}
+                    <div className="fixed inset-0 z-50 flex items-center justify-center"
+                        style={{ paddingTop: '56px', paddingBottom: '72px' }}
                     >
-                        <div className="w-full">
+                        <motion.div
+                            key="modal"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.95 }}
+                            transition={{ duration: 0.2 }}
+                            className="w-full max-w-lg overflow-y-auto rounded-2xl shadow-2xl mx-4"
+                            style={{ maxHeight: '100%' }}
+                        >
                             <AssetLiabilityForm
                                 mode={editingItem?._mode || (activeTab === "liabilities" ? "liability" : "asset")}
                                 initialData={editingItem}
                                 onSubmit={handleSubmit}
                                 onCancel={() => { setShowForm(false); setEditingItem(null); }}
                             />
-                        </div>
-                    </motion.div>
+                        </motion.div>
+                    </div>
                 </>
             )}
         </AnimatePresence>
