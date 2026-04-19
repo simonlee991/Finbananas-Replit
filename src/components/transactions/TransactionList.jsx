@@ -1,5 +1,4 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { format } from "date-fns";
 import { ArrowUpRight, ArrowDownRight, MoreHorizontal, Pencil, Trash2, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "../utils/CurrencyConverter";
@@ -61,12 +60,10 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                     <p className="font-medium text-slate-900 dark:text-white">
                                         {categoryLabels[transaction.category] || transaction.category}
                                     </p>
-                                    {transaction.is_recurring && (
-                                        <RefreshCw className="h-3.5 w-3.5 text-slate-400" />
-                                    )}
+                                    <RefreshCw className="h-3.5 w-3.5 text-slate-400" />
                                 </div>
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                                    {transaction.description || format(new Date(transaction.date), "MMM d, yyyy")}
+                                    {transaction.description || (transaction.recurring_frequency ? transaction.recurring_frequency.charAt(0).toUpperCase() + transaction.recurring_frequency.slice(1) : "Recurring")}
                                 </p>
                             </div>
                         </div>
@@ -86,9 +83,6 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                         ≈ {formatCurrency(sgdEquivalents[transaction.id], baseCurrency)}
                                     </p>
                                 )}
-                                <p className="text-xs text-slate-400 dark:text-slate-500">
-                                    {format(new Date(transaction.date), "MMM d")}
-                                </p>
                             </div>
                             
                             <DropdownMenu>

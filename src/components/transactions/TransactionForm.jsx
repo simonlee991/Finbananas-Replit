@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { MobileSelect } from "@/components/ui/MobileSelect";
@@ -41,9 +40,7 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
         amount: "",
         currency: baseCurrency || "SGD",
         description: "",
-        date: new Date().toISOString().split('T')[0],
-        is_recurring: false,
-        recurring_frequency: ""
+        recurring_frequency: "monthly"
     });
 
     const categories = formData.type === "income" ? incomeCategories : expenseCategories;
@@ -52,7 +49,9 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
         e.preventDefault();
         onSubmit({
             ...formData,
-            amount: parseFloat(formData.amount)
+            amount: parseFloat(formData.amount),
+            is_recurring: true,
+            date: formData.date || new Date().toISOString().split('T')[0]
         });
     };
 
@@ -122,16 +121,6 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
                 </div>
 
                 <div className="space-y-2">
-                    <Label>Date</Label>
-                    <Input
-                        type="date"
-                        value={formData.date}
-                        onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                        required
-                    />
-                </div>
-
-                <div className="space-y-2">
                     <Label>Category</Label>
                     <MobileSelect
                         value={formData.category}
@@ -151,34 +140,21 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
                     />
                 </div>
 
-                <div className="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
-                    <div>
-                        <p className="font-medium text-slate-900">Recurring Transaction</p>
-                        <p className="text-sm text-slate-500">This happens regularly</p>
-                    </div>
-                    <Switch
-                        checked={formData.is_recurring}
-                        onCheckedChange={(checked) => setFormData({ ...formData, is_recurring: checked })}
+                <div className="space-y-2">
+                    <Label>Frequency</Label>
+                    <MobileSelect
+                        value={formData.recurring_frequency}
+                        onValueChange={(value) => setFormData({ ...formData, recurring_frequency: value })}
+                        placeholder="Select frequency"
+                        label="Frequency"
+                        options={[
+                            { value: "weekly", label: "Weekly" },
+                            { value: "biweekly", label: "Bi-weekly" },
+                            { value: "monthly", label: "Monthly" },
+                            { value: "yearly", label: "Yearly" }
+                        ]}
                     />
                 </div>
-
-                {formData.is_recurring && (
-                    <div className="space-y-2">
-                        <Label>Frequency</Label>
-                        <MobileSelect
-                            value={formData.recurring_frequency}
-                            onValueChange={(value) => setFormData({ ...formData, recurring_frequency: value })}
-                            placeholder="Select frequency"
-                            label="Frequency"
-                            options={[
-                                { value: "weekly", label: "Weekly" },
-                                { value: "biweekly", label: "Bi-weekly" },
-                                { value: "monthly", label: "Monthly" },
-                                { value: "yearly", label: "Yearly" }
-                            ]}
-                        />
-                    </div>
-                )}
 
                 <div className="flex gap-3 pt-2">
                     <Button type="button" variant="outline" onClick={onCancel} className="flex-1">

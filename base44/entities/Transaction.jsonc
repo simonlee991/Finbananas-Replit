@@ -68,12 +68,12 @@
     "date": {
       "type": "string",
       "format": "date",
-      "description": "Date of transaction"
+      "description": "Date of transaction (auto-set to creation date)"
     },
     "is_recurring": {
       "type": "boolean",
-      "default": false,
-      "description": "Is this a recurring transaction"
+      "default": true,
+      "description": "All transactions tracked here are recurring"
     },
     "recurring_frequency": {
       "type": "string",
@@ -83,14 +83,14 @@
         "monthly",
         "yearly"
       ],
-      "description": "Frequency if recurring"
+      "description": "Frequency of recurring transaction"
     }
   },
   "required": [
     "type",
     "category",
     "amount",
-    "date"
+    "recurring_frequency"
   ],
   "rls": {
     "create": {
