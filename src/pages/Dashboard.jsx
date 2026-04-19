@@ -239,26 +239,18 @@ export default function Dashboard() {
                     </div>
                 ) : (
                     <>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                            <StatCard
-                                title="Net Worth"
-                                value={formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}
-                                icon={Wallet}
-                                trend={netWorth > 0 ? "On track" : ""}
-                                trendUp={netWorth > 0}
-                                delay={0}
-                            />
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                             <StatCard
                                 title="Total Income"
                                 value={formatCurrency(Math.round(monthlyIncome), baseCurrency).replace(/\.\d+/, '')}
                                 icon={TrendingUp}
-                                delay={0.1}
+                                delay={0}
                             />
                             <StatCard
                                 title="Total Expenses"
                                 value={formatCurrency(Math.round(monthlyExpenses), baseCurrency).replace(/\.\d+/, '')}
                                 icon={TrendingDown}
-                                delay={0.2}
+                                delay={0.1}
                             />
                             <StatCard
                                 title="Disposable Income"
@@ -267,7 +259,7 @@ export default function Dashboard() {
                                 icon={PiggyBank}
                                 trend={savingsRate >= 20 ? "Excellent" : savingsRate >= 10 ? "Good" : "Needs improvement"}
                                 trendUp={savingsRate >= 10}
-                                delay={0.3}
+                                delay={0.2}
                             />
                         </div>
 
@@ -288,7 +280,7 @@ export default function Dashboard() {
                             <ExpenseBreakdown data={expenseBreakdownData} baseCurrency={baseCurrency} />
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -347,6 +339,21 @@ export default function Dashboard() {
                                         </Button>
                                     )}
                                 </div>
+                            </motion.div>
+
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.6 }}
+                                className="bg-white rounded-2xl p-6 border border-slate-100"
+                            >
+                                <h2 className="font-semibold text-slate-900 mb-4">Net Worth</h2>
+                                <p className={`text-3xl font-bold mb-4 ${netWorth >= 0 ? "text-blue-600" : "text-amber-600"}`}>
+                                    {formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}
+                                </p>
+                                <p className="text-sm text-slate-500">
+                                    {netWorth >= 0 ? "Assets exceed liabilities — great work!" : "Focus on reducing liabilities to grow net worth."}
+                                </p>
                             </motion.div>
                         </div>
 
