@@ -237,6 +237,7 @@ export default function Dashboard() {
                     </div>
                 ) : (
                     <>
+                        <h2 className="text-lg font-semibold text-slate-700 mb-3">My Cashflow Summary</h2>
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
@@ -274,6 +275,7 @@ export default function Dashboard() {
                             <ExpenseBreakdown data={expenseBreakdownData} baseCurrency={baseCurrency} />
                         </div>
 
+                        <h2 className="text-lg font-semibold text-slate-700 mb-3">My Net Worth Summary</h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
