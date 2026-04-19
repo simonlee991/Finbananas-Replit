@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import PullToRefresh from "@/components/mobile/PullToRefresh";
 import { motion } from "framer-motion";
-import { Wallet, TrendingUp, TrendingDown, PiggyBank, Target, AlertTriangle } from "lucide-react";
+import { Wallet, TrendingUp, TrendingDown, PiggyBank, Target } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -269,32 +269,18 @@ export default function Dashboard() {
                         animate={{ opacity: 1 }}
                         className="mb-6 p-4 bg-orange-50 border border-orange-200 rounded-xl flex items-start gap-3"
                     >
-                        <AlertTriangle className="h-5 w-5 text-orange-500 mt-0.5 shrink-0" />
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                         <p className="text-orange-800 text-sm">
                             <span className="font-semibold">Using approximate exchange rates.</span> Live rates could not be fetched — currency conversions may be slightly inaccurate. Refresh the page to try again.
                         </p>
                     </motion.div>
                 )}
 
-                {totalLiabilities > totalAssets * 0.5 && (
-                            <motion.div
-                                initial={{ opacity: 0 }}
-                                animate={{ opacity: 1 }}
-                                className="mb-8 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3"
-                            >
-                                <AlertTriangle className="h-5 w-5 text-amber-600" />
-                                <p className="text-amber-800">
-                                    Your debt-to-asset ratio is {((totalLiabilities / totalAssets) * 100).toFixed(0)}%. 
-                                    Consider focusing on debt reduction.
-                                </p>
-                            </motion.div>
-                        )}
-
                         <div className="mb-6">
                             <ExpenseBreakdown data={expenseBreakdownData} baseCurrency={baseCurrency} />
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -355,6 +341,18 @@ export default function Dashboard() {
                                 </div>
                             </motion.div>
                         </div>
+
+                        {/* My Net Worth */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.6 }}
+                            className={`rounded-2xl p-6 text-white ${netWorth >= 0 ? "bg-slate-900" : "bg-rose-500"}`}
+                        >
+                            <p className="text-sm font-medium opacity-70 mb-1">My Net Worth ({baseCurrency})</p>
+                            <p className="text-4xl font-bold">{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
+                            <p className="text-sm opacity-60 mt-2">Assets − Liabilities</p>
+                        </motion.div>
                     </>
                 )}
             </div>

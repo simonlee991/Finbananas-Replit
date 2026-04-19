@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, TrendingUp, Scale, ArrowRight, ChevronLeft } from "lucide-react";
+import { Plus, TrendingUp, Scale, ArrowRight, ChevronLeft, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -248,6 +248,21 @@ export default function NetWorth() {
                         </div>
                     </div>
                 </motion.div>
+
+                {/* Debt-to-Asset Alert */}
+                {totalLiabilities > totalAssets * 0.5 && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3"
+                    >
+                        <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" />
+                        <p className="text-amber-800">
+                            Your debt-to-asset ratio is {((totalLiabilities / totalAssets) * 100).toFixed(0)}%. 
+                            Consider focusing on debt reduction.
+                        </p>
+                    </motion.div>
+                )}
 
                 {/* Net Worth Summary */}
                 <motion.div
