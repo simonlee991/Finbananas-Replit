@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import PullToRefresh from "@/components/mobile/PullToRefresh";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Filter, ArrowUpDown, ChevronLeft } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -143,53 +143,57 @@ export default function Transactions() {
 
     return (
         <PullToRefresh onRefresh={handleRefresh}>
-            <div className="min-h-screen bg-slate-50 dark:bg-slate-950 p-6 lg:p-8">
-            <div className="max-w-4xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
-                >
-                    <div className="flex items-center gap-3">
-                        {showForm && (
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => { setShowForm(false); setEditingTx(null); }}
-                                className="md:hidden h-11 w-11 text-slate-600"
-                            >
-                                <ChevronLeft className="h-5 w-5" />
-                            </Button>
-                        )}
-                        <div>
-                            <h1 className="text-3xl font-bold text-slate-900">
-                                {showForm ? (editingTx ? "Edit Transaction" : "Add Transaction") : "Transactions"}
-                            </h1>
-                            {!showForm && <p className="text-slate-500 mt-1">Know your monthly recurring income, expenses, and savings.</p>}
-                        </div>
-                    </div>
-                    {!showForm && (
-                        <Button 
-                            onClick={() => { setEditingTx(null); setShowForm(true); }}
-                            className="bg-slate-900 hover:bg-slate-800 h-11"
-                        >
-                            <Plus className="h-4 w-4 mr-2" />
-                            Add Transaction
-                        </Button>
-                    )}
-                </motion.div>
-
-                <AnimatePresence>
-                    {showForm && (
-                        <div className="mb-6">
+            {/* Modal Overlay */}
+        <AnimatePresence>
+            {showForm && (
+                <>
+                    <motion.div
+                        key="overlay"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 bg-black/50 z-40"
+                        onClick={() => { setShowForm(false); setEditingTx(null); }}
+                    />
+                    <motion.div
+                        key="modal"
+                        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                        transition={{ duration: 0.2 }}
+                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                    >
+                        <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto">
                             <TransactionForm
                                 initialData={editingTx}
                                 onSubmit={handleSubmit}
                                 onCancel={() => { setShowForm(false); setEditingTx(null); }}
                             />
                         </div>
-                    )}
-                </AnimatePresence>
+                    </motion.div>
+                </>
+            )}
+        </AnimatePresence>
+
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 p-6 lg:p-8">
+            <div className="max-w-4xl mx-auto">
+                <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
+                >
+                    <div>
+                        <h1 className="text-3xl font-bold text-slate-900">Transactions</h1>
+                        <p className="text-slate-500 mt-1">Know your monthly recurring income, expenses, and savings.</p>
+                    </div>
+                    <Button 
+                        onClick={() => { setEditingTx(null); setShowForm(true); }}
+                        className="bg-slate-900 hover:bg-slate-800 h-11"
+                    >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Transaction
+                    </Button>
+                </motion.div>
 
                 {!isLoading && transactions.length > 0 && (
                     <motion.div

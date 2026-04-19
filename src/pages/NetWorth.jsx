@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, TrendingUp, Scale, ArrowRight, ChevronLeft, AlertTriangle } from "lucide-react";
+import { Plus, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -221,6 +221,40 @@ export default function NetWorth() {
     const items = activeTab === "assets" ? assets : activeTab === "liabilities" ? liabilities : [...assets, ...liabilities];
 
     return (
+        <>
+        {/* Modal Overlay */}
+        <AnimatePresence>
+            {showForm && (
+                <>
+                    <motion.div
+                        key="overlay"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 bg-black/50 z-40"
+                        onClick={() => { setShowForm(false); setEditingItem(null); }}
+                    />
+                    <motion.div
+                        key="modal"
+                        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                        transition={{ duration: 0.2 }}
+                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                    >
+                        <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto">
+                            <AssetLiabilityForm
+                                mode={activeTab === "liabilities" ? "liability" : "asset"}
+                                initialData={editingItem}
+                                onSubmit={handleSubmit}
+                                onCancel={() => { setShowForm(false); setEditingItem(null); }}
+                            />
+                        </div>
+                    </motion.div>
+                </>
+            )}
+        </AnimatePresence>
+
         <div className="min-h-screen bg-slate-50 p-6 lg:p-8">
             <div className="max-w-6xl mx-auto">
                 <motion.div
@@ -228,23 +262,9 @@ export default function NetWorth() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mb-8"
                 >
-                    <div className="flex items-center gap-3">
-                        {showForm && (
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={() => { setShowForm(false); setEditingItem(null); }}
-                                className="md:hidden h-11 w-11 text-slate-600"
-                            >
-                                <ChevronLeft className="h-5 w-5" />
-                            </Button>
-                        )}
-                        <div>
-                            <h1 className="text-3xl font-bold text-slate-900">
-                                {showForm ? (editingItem ? `Edit ${activeTab === "assets" ? "Asset" : "Liability"}` : `Add ${activeTab === "assets" ? "Asset" : "Liability"}`) : "Net Worth"}
-                            </h1>
-                            {!showForm && <p className="text-slate-500 mt-1">Manage your assets and liabilities</p>}
-                        </div>
+                    <div>
+                        <h1 className="text-3xl font-bold text-slate-900">Net Worth</h1>
+                        <p className="text-slate-500 mt-1">Manage your assets and liabilities</p>
                     </div>
                 </motion.div>
 
@@ -303,20 +323,6 @@ export default function NetWorth() {
                     )}
                 </div>
 
-                {/* Form */}
-                <AnimatePresence>
-                    {showForm && (
-                        <div className="mb-6">
-                            <AssetLiabilityForm
-                                mode={activeTab === "assets" ? "asset" : "liability"}
-                                initialData={editingItem}
-                                onSubmit={handleSubmit}
-                                onCancel={() => { setShowForm(false); setEditingItem(null); }}
-                            />
-                        </div>
-                    )}
-                </AnimatePresence>
-
                 {/* Items Grid */}
                 {isLoading ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -372,5 +378,6 @@ export default function NetWorth() {
                 )}
             </div>
         </div>
+        </>
     );
 }
