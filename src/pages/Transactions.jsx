@@ -171,6 +171,7 @@ export default function Transactions() {
                                 initialData={editingTx}
                                 onSubmit={handleSubmit}
                                 onCancel={() => { setShowForm(false); setEditingTx(null); }}
+                                transactionType={filter !== "all" ? filter : undefined}
                             />
                         </motion.div>
                     </div>
