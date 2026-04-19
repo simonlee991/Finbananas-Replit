@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { MobileSelect } from "@/components/ui/MobileSelect";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
@@ -60,12 +59,7 @@ export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel,
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6"
-        >
+        <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
             <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-semibold text-slate-900">
                     {initialData ? "Edit" : "Add"} {isAsset ? "Asset" : "Liability"}
@@ -77,7 +71,7 @@ export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel,
 
             <form onSubmit={handleSubmit} className="space-y-5">
                 {initialData && (
-                    <div className={`py-3 rounded-xl font-medium text-center text-white ${isAsset ? "bg-emerald-500" : "bg-amber-500"}`}>
+                    <div className={`py-3 rounded-xl font-medium text-center text-white ${isAsset ? "bg-emerald-500" : "bg-rose-500"}`}>
                         {isAsset ? "Asset" : "Liability"}
                     </div>
                 )}
@@ -185,13 +179,13 @@ export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel,
                         className={`flex-1 ${
                             isAsset 
                                 ? "bg-emerald-500 hover:bg-emerald-600" 
-                                : "bg-amber-500 hover:bg-amber-600"
+                                : "bg-rose-500 hover:bg-rose-600"
                         }`}
                     >
                         {initialData ? "Update" : "Add"} {isAsset ? "Asset" : "Liability"}
                     </Button>
                 </div>
             </form>
-        </motion.div>
+        </div>
     );
 }

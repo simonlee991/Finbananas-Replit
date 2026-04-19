@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { motion } from "framer-motion";
 import { X } from "lucide-react";
 import { MobileSelect } from "@/components/ui/MobileSelect";
 import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
@@ -56,12 +55,7 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6"
-        >
+        <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6">
             <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-semibold text-slate-900">
                     {initialData ? "Edit Transaction" : "Add Transaction"}
@@ -162,6 +156,6 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
                     </Button>
                 </div>
             </form>
-        </motion.div>
+        </div>
     );
 }
