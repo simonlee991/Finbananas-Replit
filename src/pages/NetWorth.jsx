@@ -27,6 +27,12 @@ export default function NetWorth() {
     useEffect(() => {
         if (showForm && modalRef.current) {
             modalRef.current.scrollTop = 0;
+            // On mobile, scroll the modal into view
+            if (window.innerWidth < 768) {
+                setTimeout(() => {
+                    modalRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 0);
+            }
         }
     }, [showForm]);
     const [baseEquivalents, setBaseEquivalents] = useState({});
