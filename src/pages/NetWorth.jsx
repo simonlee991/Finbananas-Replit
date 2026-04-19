@@ -9,7 +9,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import AssetLiabilityForm from "@/components/assets/AssetLiabilityForm";
 import AssetLiabilityCard from "@/components/assets/AssetLiabilityCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
-import AssetLiabilityChart from "@/components/dashboard/AssetLiabilityChart";
 import { format } from "date-fns";
 import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
@@ -292,18 +291,6 @@ export default function NetWorth() {
                         <p className="text-3xl font-bold">{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                 </motion.div>
-
-                {/* Asset Liability Composition */}
-                <div className="mb-8">
-                    <AssetLiabilityChart 
-                        totalAssets={totalAssets} 
-                        totalLiabilities={totalLiabilities}
-                        formatCurrency={(value) => formatCurrency(value, baseCurrency)}
-                        assets={assets}
-                        liabilities={liabilities}
-                        baseEquivalents={baseEquivalents}
-                    />
-                </div>
 
                 {/* Tabs and Add Button */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">

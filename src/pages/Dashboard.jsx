@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import StatCard from "@/components/dashboard/StatCard";
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
+import AssetLiabilityChart from "@/components/dashboard/AssetLiabilityChart";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
 import { convertCurrency, formatCurrency, usingFallbackRates } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
@@ -32,7 +33,8 @@ export default function Dashboard() {
         lastMonthExpenses: 0,
         totalAssets: 0,
         totalLiabilities: 0,
-        expenseByCategory: {}
+        expenseByCategory: {},
+        baseEquivalents: {}
     });
     const [isConverting, setIsConverting] = useState(false);
     const [showFallbackWarning, setShowFallbackWarning] = useState(false);
@@ -141,6 +143,11 @@ export default function Dashboard() {
                 const totalAssets = assetsConverted.reduce((sum, a) => sum + (a.valueBase || 0), 0);
                 const totalLiabilities = liabilitiesConverted.reduce((sum, l) => sum + (l.balanceBase || 0), 0);
 
+                // Build per-item base equivalents for AssetLiabilityChart
+                const baseEquivalents = {};
+                assetsConverted.forEach(a => { baseEquivalents[`asset_${a.id}`] = a.valueBase || 0; });
+                liabilitiesConverted.forEach(l => { baseEquivalents[`liability_${l.id}`] = l.balanceBase || 0; });
+
                 // Expense breakdown in base currency
                 const expenseByCategory = allTxConverted
                     .filter(tx => tx.type === "expense")
@@ -155,7 +162,8 @@ export default function Dashboard() {
                     lastMonthExpenses,
                     totalAssets,
                     totalLiabilities,
-                    expenseByCategory
+                    expenseByCategory,
+                    baseEquivalents
                 });
             } catch (error) {
                 console.error("Error converting currencies:", error);
@@ -168,7 +176,7 @@ export default function Dashboard() {
         convertAllToBaseCurrency();
     }, [transactions, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, assets, liabilities, isLoading, baseCurrency]);
 
-    const { monthlyIncome, monthlyExpenses, lastMonthExpenses, totalAssets, totalLiabilities, expenseByCategory } = convertedData;
+    const { monthlyIncome, monthlyExpenses, lastMonthExpenses, totalAssets, totalLiabilities, expenseByCategory, baseEquivalents } = convertedData;
 
     // Memoize computed values
     const { expenseChange, netWorth, savingsRate, expenseBreakdownData, projectionData } = useMemo(() => {
@@ -342,17 +350,15 @@ export default function Dashboard() {
                             </motion.div>
                         </div>
 
-                        {/* My Net Worth */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.6 }}
-                            className={`rounded-2xl p-6 text-white ${netWorth >= 0 ? "bg-slate-900" : "bg-rose-500"}`}
-                        >
-                            <p className="text-sm font-medium opacity-70 mb-1">My Net Worth ({baseCurrency})</p>
-                            <p className="text-4xl font-bold">{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
-                            <p className="text-sm opacity-60 mt-2">Assets − Liabilities</p>
-                        </motion.div>
+                        {/* Net Worth Composition */}
+                        <AssetLiabilityChart
+                            totalAssets={totalAssets}
+                            totalLiabilities={totalLiabilities}
+                            formatCurrency={(value) => formatCurrency(value, baseCurrency)}
+                            assets={assets}
+                            liabilities={liabilities}
+                            baseEquivalents={baseEquivalents}
+                        />
                     </>
                 )}
             </div>
