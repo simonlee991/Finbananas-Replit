@@ -221,7 +221,7 @@ export default function Transactions() {
                     {filter !== "all" && (
                         <Button
                             onClick={() => { setEditingTx(null); setShowForm(true); }}
-                            className="bg-slate-900 hover:bg-slate-800 h-9"
+                            className={`h-9 ${filter === "income" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
                         >
                             <Plus className="h-4 w-4 mr-2" />
                             {filter === "income" ? "Add Income" : "Add Expense"}
