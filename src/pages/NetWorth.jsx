@@ -156,7 +156,8 @@ export default function NetWorth() {
     });
 
     const handleSubmit = (data) => {
-        if (activeTab === "assets") {
+        const mode = editingItem?._mode || (activeTab === "assets" ? "asset" : "liability");
+        if (mode === "asset") {
             if (editingItem) {
                 updateAsset.mutate({ id: editingItem.id, data });
             } else {
@@ -171,13 +172,18 @@ export default function NetWorth() {
         }
     };
 
+    const getItemMode = (item) => {
+        if (activeTab === "all") return assets.some(a => a.id === item.id) ? "asset" : "liability";
+        return activeTab === "assets" ? "asset" : "liability";
+    };
+
     const handleEdit = (item) => {
-        setEditingItem(item);
+        setEditingItem({ ...item, _mode: getItemMode(item) });
         setShowForm(true);
     };
 
     const handleDelete = (id) => {
-        if (activeTab === "assets") {
+        if (activeTab === "assets" || (activeTab === "all" && assets.some(a => a.id === id))) {
             deleteAsset.mutate(id);
         } else {
             deleteLiability.mutate(id);
@@ -244,7 +250,7 @@ export default function NetWorth() {
                     >
                         <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto">
                             <AssetLiabilityForm
-                                mode={activeTab === "liabilities" ? "liability" : "asset"}
+                                mode={editingItem?._mode || (activeTab === "liabilities" ? "liability" : "asset")}
                                 initialData={editingItem}
                                 onSubmit={handleSubmit}
                                 onCancel={() => { setShowForm(false); setEditingItem(null); }}
