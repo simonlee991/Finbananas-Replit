@@ -198,11 +198,11 @@ export default function Transactions() {
                         className="grid grid-cols-2 gap-4 mb-6"
                     >
                         <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
-                            <p className="text-sm text-emerald-600 font-medium">Recurring Income ({baseCurrency})</p>
+                            <p className="text-sm text-emerald-600 font-medium">Income ({baseCurrency})</p>
                             <p className="text-2xl font-bold text-emerald-700">{formatCurrency(totalsBase.income, baseCurrency)}</p>
                         </div>
                         <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
-                            <p className="text-sm text-rose-600 font-medium">Recurring Expenses ({baseCurrency})</p>
+                            <p className="text-sm text-rose-600 font-medium">Expenses ({baseCurrency})</p>
                             <p className="text-2xl font-bold text-rose-700">{formatCurrency(totalsBase.expense, baseCurrency)}</p>
                         </div>
                     </motion.div>

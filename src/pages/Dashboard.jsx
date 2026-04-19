@@ -253,7 +253,7 @@ export default function Dashboard() {
                                 delay={0.2}
                             />
                             <StatCard
-                                title="Savings Rate"
+                                title="Disposable Income"
                                 value={`${savingsRate.toFixed(1)}%`}
                                 subtitle={formatCurrency(Math.round(monthlyIncome - monthlyExpenses), baseCurrency).replace(/\.\d+/, '') + " saved"}
                                 icon={PiggyBank}
