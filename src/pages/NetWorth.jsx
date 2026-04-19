@@ -287,9 +287,9 @@ export default function NetWorth() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); setShowForm(false); setEditingItem(null); }}>
                         <TabsList className="bg-white border border-slate-200">
+                            <TabsTrigger value="all">All ({assets.length + liabilities.length})</TabsTrigger>
                             <TabsTrigger value="assets">Assets ({assets.length})</TabsTrigger>
                             <TabsTrigger value="liabilities">Liabilities ({liabilities.length})</TabsTrigger>
-                            <TabsTrigger value="all">All ({assets.length + liabilities.length})</TabsTrigger>
                         </TabsList>
                     </Tabs>
                     {!showForm && activeTab !== "all" && (
