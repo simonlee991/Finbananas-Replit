@@ -20,7 +20,7 @@ export default function Transactions() {
         document.title = "Transactions - FinBananas | Track Income & Expenses";
     }, []);
     const [editingTx, setEditingTx] = useState(null);
-    const [filter, setFilter] = useState("all");
+    const [filter, setFilter] = useState("income");
     const [baseEquivalents, setBaseEquivalents] = useState({});
     const [totalsBase, setTotalsBase] = useState({ income: 0, expense: 0 });
 
@@ -165,7 +165,7 @@ export default function Transactions() {
                             <h1 className="text-3xl font-bold text-slate-900">
                                 {showForm ? (editingTx ? "Edit Transaction" : "Add Transaction") : "Transactions"}
                             </h1>
-                            {!showForm && <p className="text-slate-500 mt-1">Your recurring income and expenses</p>}
+                            {!showForm && <p className="text-slate-500 mt-1">Know your monthly recurring income, expenses, and savings.</p>}
                         </div>
                     </div>
                     {!showForm && (
