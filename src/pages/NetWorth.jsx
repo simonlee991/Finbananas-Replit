@@ -267,7 +267,7 @@ export default function NetWorth() {
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="grid grid-cols-3 gap-4 mb-8"
+                    className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
                 >
                     <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 md:p-4">
                         <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">Assets ({baseCurrency})</p>
