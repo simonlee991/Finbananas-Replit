@@ -16,6 +16,8 @@ import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 export default function NetWorth() {
     const { baseCurrency } = useBaseCurrency();
     const [activeTab, setActiveTab] = useState("assets");
+    const [showForm, setShowForm] = useState(false);
+    const [editingItem, setEditingItem] = useState(null);
     const modalRef = useRef(null);
 
     useEffect(() => {
@@ -27,8 +29,6 @@ export default function NetWorth() {
             modalRef.current.scrollTop = 0;
         }
     }, [showForm]);
-    const [showForm, setShowForm] = useState(false);
-    const [editingItem, setEditingItem] = useState(null);
     const [baseEquivalents, setBaseEquivalents] = useState({});
     const [totalsBase, setTotalsBase] = useState({ assets: 0, liabilities: 0 });
 
