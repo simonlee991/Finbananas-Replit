@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { useLanguage } from "@/lib/LanguageContext";
 import { motion } from "framer-motion";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import html2canvas from "html2canvas";
 
 const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatCurrency, assets = [], liabilities = [], baseEquivalents = {} }) => {
     const chartRef = useRef(null);
+    const { t } = useLanguage();
 
     const formatAmount = (value) => {
         const formatted = formatCurrency(value);
@@ -87,7 +89,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
             className="rounded-2xl bg-card p-6 shadow-sm border border-slate-100 dark:border-slate-800"
         >
             <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">My Net Worth</h3>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{t('dash_my_net_worth')}</h3>
                 <Button
                     variant="outline"
                     size="sm"
@@ -95,12 +97,12 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                     className="hidden md:inline-flex gap-2"
                 >
                     <Download className="h-4 w-4" />
-                    Download
+                    {t('dash_download')}
                 </Button>
             </div>
             
             <div ref={chartRef} className="bg-card dark:bg-slate-900 p-2 sm:p-4">
-                <div ref={downloadTitleRef} className="text-base font-bold text-slate-800 mb-3">Net Worth Composition</div>
+                <div ref={downloadTitleRef} className="text-base font-bold text-slate-800 mb-3">{t('dash_networth_composition')}</div>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6">
                     <div className="w-full sm:w-72 h-64 sm:h-72 flex-shrink-0">
                         <ResponsiveContainer width="100%" height="100%">
@@ -154,7 +156,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                             {/* Assets */}
                             {data.filter(i => i.type === 'asset').length > 0 && (
                                 <div className="mb-3">
-                                    <h4 className="text-xs font-semibold text-emerald-600 mb-2">Assets</h4>
+                                    <h4 className="text-xs font-semibold text-emerald-600 mb-2">{t('networth_assets')}</h4>
                                     {data.filter(i => i.type === 'asset').map((item, index) => (
                                         <div key={`asset-${index}`} className="flex items-center justify-between py-1 gap-4">
                                             <div className="flex items-center gap-2 min-w-0">
@@ -175,7 +177,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                             {/* Liabilities */}
                             {data.filter(i => i.type === 'liability').length > 0 && (
                                 <div className="mb-3">
-                                    <h4 className="text-xs font-semibold text-rose-600 mb-2">Liabilities</h4>
+                                    <h4 className="text-xs font-semibold text-rose-600 mb-2">{t('networth_liabilities')}</h4>
                                     {data.filter(i => i.type === 'liability').map((item, index) => (
                                         <div key={`liability-${index}`} className="flex items-center justify-between py-1 gap-4">
                                             <div className="flex items-center gap-2 min-w-0">
@@ -198,7 +200,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                         <div className="pt-4 border-t border-slate-200 dark:border-slate-700">
                             <div className="flex items-center justify-between">
                                 <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                                    Net Worth
+                                    {t('networth_net_worth')}
                                 </span>
                                 <span className="text-xl font-bold text-slate-900 dark:text-white">
                                     {formatAmount(totalAssets - totalLiabilities)}
@@ -206,7 +208,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                             </div>
                             <div ref={debtRatioRef} className="mt-2">
                                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                                     <span>Debt-to-Asset Ratio:</span>
+                                     <span>{t('dash_debt_ratio')}</span>
                                      <span className="font-medium">
                                          {totalAssets > 0 ? Math.round((totalLiabilities / totalAssets) * 100) : 0}%
                                      </span>

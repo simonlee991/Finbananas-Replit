@@ -1,25 +1,27 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { useLanguage } from "@/lib/LanguageContext";
 
 const COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'];
 
-const categoryLabels = {
-    housing: "Housing",
-    utilities: "Utilities",
-    groceries: "Groceries",
-    transportation: "Transport",
-    healthcare: "Healthcare",
-    entertainment: "Entertainment",
-    dining: "Dining",
-    shopping: "Shopping",
-    insurance: "Insurance",
-    debt_payment: "Debt",
-    savings: "Savings",
-    other_expense: "Other"
-};
-
 const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
+    const { t } = useLanguage();
+
+    const categoryLabels = {
+        housing: t('cat_housing'),
+        utilities: t('cat_utilities'),
+        groceries: t('cat_groceries'),
+        transportation: t('cat_transportation'),
+        healthcare: t('cat_healthcare'),
+        entertainment: t('cat_entertainment'),
+        dining: t('cat_dining'),
+        shopping: t('cat_shopping'),
+        insurance: t('cat_insurance'),
+        debt_payment: t('cat_debt'),
+        savings: t('cat_savings'),
+        other_expense: t('cat_other')
+    };
     const total = data.reduce((sum, item) => sum + item.value, 0);
 
     const formatCurrency = (value) => {
@@ -43,7 +45,7 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="rounded-2xl bg-card p-6 shadow-sm border border-slate-100 dark:border-slate-800"
         >
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-6">Expense Breakdown</h3>
+            <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-6">{t('dash_expense_breakdown')}</h3>
             
             {/* Desktop: side by side */}
             <div className="hidden sm:flex items-center gap-6">
@@ -109,7 +111,7 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                         </div>
                     ))}
                     {data.length > 5 && (
-                        <p className="text-xs text-slate-400 pt-2">+{data.length - 5} more categories</p>
+                        <p className="text-xs text-slate-400 pt-2">+{data.length - 5} {t('dash_more_categories')}</p>
                     )}
                 </div>
             </div>

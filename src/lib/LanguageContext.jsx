@@ -13,7 +13,15 @@ export function LanguageProvider({ children }) {
         localStorage.setItem("finbananas_language", lang);
     };
 
-    const t = (key) => translations[language]?.[key] ?? translations["EN"][key] ?? key;
+    const t = (key, params) => {
+        let str = translations[language]?.[key] ?? translations["EN"][key] ?? key;
+        if (params) {
+            Object.entries(params).forEach(([k, v]) => {
+                str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
+            });
+        }
+        return str;
+    };
 
     return (
         <LanguageContext.Provider value={{ language, setLanguage, t }}>

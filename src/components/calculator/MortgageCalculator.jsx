@@ -4,9 +4,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function MortgageCalculator() {
     const { baseCurrency } = useBaseCurrency();
+    const { t } = useLanguage();
     const [annualIncome, setAnnualIncome] = useState(80000);
     const [monthlyDebts, setMonthlyDebts] = useState(500);
     const [downPayment, setDownPayment] = useState(50000);
@@ -39,16 +41,16 @@ export default function MortgageCalculator() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Mortgage Affordability Calculator</CardTitle>
+                <CardTitle>{t('calc_mortgage_title')}</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
-                    Determine how much house you can afford based on your income and debts. 
-                    <span className="block mt-1 text-slate-600">💡 Example: You earn {formatCurrency(80000, baseCurrency).replace('.00', '')}/year with {formatCurrency(500, baseCurrency).replace('.00', '')}/month in debt and have {formatCurrency(50000, baseCurrency).replace('.00', '')} saved for a down payment.</span>
+                    {t('calc_mortgage_desc')}
+                    <span className="block mt-1 text-slate-600">💡 {t('calc_mortgage_example', { a: formatCurrency(80000, baseCurrency).replace('.00', ''), b: formatCurrency(500, baseCurrency).replace('.00', ''), c: formatCurrency(50000, baseCurrency).replace('.00', '') })}</span>
                 </p>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <Label>Annual Income ({baseCurrency})</Label>
+                        <Label>{t('calc_annual_income')} ({baseCurrency})</Label>
                         <Input
                             type="number"
                             value={annualIncome}
@@ -56,7 +58,7 @@ export default function MortgageCalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Monthly Debts ({baseCurrency})</Label>
+                        <Label>{t('calc_monthly_debts')} ({baseCurrency})</Label>
                         <Input
                             type="number"
                             value={monthlyDebts}
@@ -64,7 +66,7 @@ export default function MortgageCalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Down Payment ({baseCurrency})</Label>
+                        <Label>{t('calc_down_payment')} ({baseCurrency})</Label>
                         <Input
                             type="number"
                             value={downPayment}
@@ -72,7 +74,7 @@ export default function MortgageCalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Interest Rate (%)</Label>
+                        <Label>{t('calc_interest_rate')} (%)</Label>
                         <Input
                             type="number"
                             step="0.1"
@@ -81,7 +83,7 @@ export default function MortgageCalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Loan Term (years)</Label>
+                        <Label>{t('calc_loan_term')}</Label>
                         <Input
                             type="number"
                             value={loanTerm}
@@ -93,34 +95,32 @@ export default function MortgageCalculator() {
                 {result && (
                     <div className="mt-6 space-y-4">
                         <div className="bg-emerald-50 rounded-xl p-6">
-                            <p className="text-sm text-emerald-700 mb-2">Maximum Home Price</p>
+                            <p className="text-sm text-emerald-700 mb-2">{t('calc_max_home_price')}</p>
                             <p className="text-3xl font-bold text-emerald-900">
                                 {formatCurrency(result.maxHomePrice, baseCurrency)}
                             </p>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div className="bg-slate-50 rounded-lg p-4">
-                                <p className="text-xs text-slate-500 mb-1">Max Loan Amount</p>
+                                <p className="text-xs text-slate-500 mb-1">{t('calc_max_loan')}</p>
                                 <p className="text-lg font-semibold text-slate-900">
                                     {formatCurrency(result.maxLoan, baseCurrency)}
                                 </p>
                             </div>
                             <div className="bg-slate-50 rounded-lg p-4">
-                                <p className="text-xs text-slate-500 mb-1">Monthly Payment</p>
+                                <p className="text-xs text-slate-500 mb-1">{t('calc_monthly_payment')}</p>
                                 <p className="text-lg font-semibold text-slate-900">
                                     {formatCurrency(result.monthlyPayment, baseCurrency)}
                                 </p>
                             </div>
                             <div className="bg-slate-50 rounded-lg p-4">
-                                <p className="text-xs text-slate-500 mb-1">Down Payment</p>
+                                <p className="text-xs text-slate-500 mb-1">{t('calc_down_payment')}</p>
                                 <p className="text-lg font-semibold text-slate-900">
                                     {formatCurrency(result.downPayment, baseCurrency)}
                                 </p>
                             </div>
                         </div>
-                        <p className="text-xs text-slate-500 mt-4">
-                            *Based on the 40% rule: monthly housing costs should not exceed 40% of gross monthly income.
-                        </p>
+                        <p className="text-xs text-slate-500 mt-4">*{t('calc_mortgage_note')}</p>
                     </div>
                 )}
             </CardContent>

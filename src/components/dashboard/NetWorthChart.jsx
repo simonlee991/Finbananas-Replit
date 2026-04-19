@@ -1,4 +1,5 @@
 import React, { useRef, useState, useMemo, useEffect } from "react";
+import { useLanguage } from "@/lib/LanguageContext";
 import { motion } from "framer-motion";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, ReferenceLine } from "recharts";
 import { TrendingUp, Download, Target } from "lucide-react";
@@ -9,9 +10,11 @@ import html2canvas from "html2canvas";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", currencySymbol = "$" }) => {
+const NetWorthChart = React.memo(({ data, title, currencySymbol = "$" }) => {
     const chartRef = useRef(null);
     const copyrightRef = useRef(null);
+    const { t } = useLanguage();
+    const resolvedTitle = title || t('networth_projection_title');
     const [fireTarget, setFireTarget] = useState("");
     const queryClient = useQueryClient();
 
@@ -104,8 +107,8 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
         >
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{title}</h3>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">15-year projection based on current trajectory</p>
+                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{resolvedTitle}</h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t('networth_projection_sub')}</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button
@@ -115,7 +118,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                         className="hidden md:inline-flex gap-2"
                     >
                         <Download className="h-4 w-4" />
-                        Download
+                        {t('dash_download')}
                     </Button>
                     <div className="p-2 rounded-lg bg-emerald-50">
                         <TrendingUp className="h-5 w-5 text-emerald-600" />
@@ -128,7 +131,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                     <div>
                         <Label htmlFor="fireTarget" className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
                             <Target className="h-4 w-4 text-purple-600" />
-                            F.I.R.E Target ({currencySymbol})
+                            {t('networth_fire_target')} ({currencySymbol})
                         </Label>
                         <Input
                             id="fireTarget"
@@ -145,16 +148,16 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                             animate={{ opacity: 1, scale: 1 }}
                             className="px-4 py-3 rounded-lg bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 shadow-sm whitespace-nowrap"
                         >
-                            <div className="text-xs text-slate-500 dark:text-slate-400">Time to F.I.R.E</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">{t('networth_time_to_fire')}</div>
                             <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                                {yearsToFire} {yearsToFire === 1 ? 'year' : 'years'}
+                                {yearsToFire} {yearsToFire === 1 ? t('networth_year') : t('networth_years')}
                             </div>
-                            <div className="text-xs text-slate-500 dark:text-slate-400">Target year: {intersectionYear}</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">{t('networth_target_year')}: {intersectionYear}</div>
                         </motion.div>
                     )}
                     {fireTarget && yearsToFire === null && (
                         <div className="px-4 py-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 whitespace-nowrap">
-                            <p className="text-xs text-amber-700 dark:text-amber-400">Target not reached within 15 years</p>
+                            <p className="text-xs text-amber-700 dark:text-amber-400">{t('networth_not_reached')}</p>
                         </div>
                     )}
                 </div>
@@ -184,7 +187,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                             tickFormatter={formatCurrency}
                         />
                         <Tooltip 
-                            formatter={(value) => [formatCurrency(value), "Net Worth"]}
+                            formatter={(value) => [formatCurrency(value), t('networth_net_worth')]}
                             contentStyle={{ 
                                 borderRadius: '12px', 
                                 border: 'none', 
@@ -218,7 +221,7 @@ const NetWorthChart = React.memo(({ data, title = "Net Worth Projection", curren
                 <div ref={copyrightRef} style={{ display: 'none' }} className="mt-3 text-xs text-slate-400">Copyright@FinBananas</div>
             </div>
             <p className="mt-4 text-xs text-slate-400 dark:text-slate-500 leading-relaxed">
-                <span className="font-medium text-slate-500 dark:text-slate-400">Note:</span> 15-year projection is calculated by applying the weighted average expected growth rate of your current assets compounded annually, plus your estimated monthly savings (income minus expenses) accumulated each year. Liabilities are subtracted at each year-end. Past performance is not indicative of future results.
+                <span className="font-medium text-slate-500 dark:text-slate-400">{t('networth_note_label')}:</span> {t('networth_projection_note')}
             </p>
         </motion.div>
     );

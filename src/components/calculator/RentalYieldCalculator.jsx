@@ -6,9 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function RentalYieldCalculator() {
     const { baseCurrency } = useBaseCurrency();
+    const { t } = useLanguage();
     const [propertyPrice, setPropertyPrice] = useState("500000");
     const [monthlyRent, setMonthlyRent] = useState("2500");
 
@@ -21,17 +23,17 @@ export default function RentalYieldCalculator() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Rental Yield Calculator</CardTitle>
+                <CardTitle>{t('calc_rental_title')}</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
-                    Evaluate the return on investment for rental properties by calculating gross rental yield.
-                    <span className="block mt-1 text-slate-600">💡 Example: You're considering a {formatCurrency(500000, baseCurrency).replace('.00', '')} property that rents for {formatCurrency(2500, baseCurrency).replace('.00', '')}/month.</span>
+                    {t('calc_rental_desc')}
+                    <span className="block mt-1 text-slate-600">💡 {t('calc_rental_example', { a: formatCurrency(500000, baseCurrency).replace('.00', ''), b: formatCurrency(2500, baseCurrency).replace('.00', '') })}</span>
                 </p>
             </CardHeader>
             <CardContent className="p-6">
                 <div className="grid gap-6">
                     <div>
                         <Label htmlFor="propertyPrice" className="text-slate-700 font-medium mb-2 block">
-                            Property Net Price ({baseCurrency})
+                            {t('calc_property_price')} ({baseCurrency})
                         </Label>
                         <Input
                             id="propertyPrice"
@@ -45,7 +47,7 @@ export default function RentalYieldCalculator() {
 
                     <div>
                         <Label htmlFor="monthlyRent" className="text-slate-700 font-medium mb-2 block">
-                            Monthly Rental ({baseCurrency})
+                            {t('calc_monthly_rental')} ({baseCurrency})
                         </Label>
                         <Input
                             id="monthlyRent"
@@ -65,19 +67,19 @@ export default function RentalYieldCalculator() {
                         >
                             <div className="flex items-center gap-2 mb-4">
                                 <TrendingUp className="h-5 w-5 text-emerald-600" />
-                                <h3 className="text-lg font-semibold text-slate-900">Rental Yield Results</h3>
+                                <h3 className="text-lg font-semibold text-slate-900">{t('calc_rental_results')}</h3>
                             </div>
                             
                             <div className="space-y-4">
                                 <div className="flex justify-between items-center py-3 border-b border-emerald-200">
-                                    <span className="text-slate-600">Annual Rental Income</span>
+                                    <span className="text-slate-600">{t('calc_annual_rental_income')}</span>
                                     <span className="text-lg font-semibold text-slate-900">
                                         {formatCurrency(annualRent, baseCurrency)}
                                     </span>
                                 </div>
                                 
                                 <div className="flex justify-between items-center py-3">
-                                    <span className="text-slate-600">Gross Rental Yield</span>
+                                    <span className="text-slate-600">{t('calc_gross_yield')}</span>
                                     <span className="text-2xl font-bold text-emerald-600">
                                         {grossYield.toFixed(2)}%
                                     </span>
@@ -86,8 +88,7 @@ export default function RentalYieldCalculator() {
 
                             <div className="mt-6 p-4 bg-white rounded-lg border border-emerald-200">
                                 <p className="text-xs text-slate-600 leading-relaxed">
-                                    <span className="font-semibold text-slate-700">Note:</span> This calculator shows the gross rental yield (annual rent ÷ property price × 100). 
-                                    Net yield would factor in expenses like maintenance, property tax, insurance, and vacancy periods.
+                                    <span className="font-semibold text-slate-700">{t('networth_note_label')}:</span> {t('calc_rental_note')}
                                 </p>
                             </div>
                         </motion.div>

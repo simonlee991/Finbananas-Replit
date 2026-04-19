@@ -4,10 +4,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
+import { useLanguage } from "@/lib/LanguageContext";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 
 export default function FIRECalculator() {
     const { baseCurrency } = useBaseCurrency();
+    const { t } = useLanguage();
     const [currentSavings, setCurrentSavings] = useState(100000);
     const [fireTarget, setFireTarget] = useState(1000000);
     const [annualSavings, setAnnualSavings] = useState(30000);
@@ -64,16 +66,16 @@ export default function FIRECalculator() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>FIRE Calculator</CardTitle>
+                <CardTitle>{t('calc_fire_title')}</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
-                    Calculate when you can achieve Financial Independence and Retire Early based on your savings and investment strategy.
-                    <span className="block mt-1 text-slate-600">💡 Example: You have {formatCurrency(100000, baseCurrency).replace('.00', '')} saved, save {formatCurrency(30000, baseCurrency).replace('.00', '')}/year, and want to retire with {formatCurrency(1000000, baseCurrency).replace('.00', '')} generating 4% annual income.</span>
+                    {t('calc_fire_desc')}
+                    <span className="block mt-1 text-slate-600">💡 {t('calc_fire_example', { a: formatCurrency(100000, baseCurrency).replace('.00', ''), b: formatCurrency(30000, baseCurrency).replace('.00', ''), c: formatCurrency(1000000, baseCurrency).replace('.00', '') })}</span>
                 </p>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <Label>Current Savings ({baseCurrency})</Label>
+                        <Label>{t('calc_current_savings')} ({baseCurrency})</Label>
                         <Input
                             type="number"
                             value={currentSavings}
@@ -81,7 +83,7 @@ export default function FIRECalculator() {
                         />
                     </div>
                     <div>
-                        <Label>FIRE Target ({baseCurrency})</Label>
+                        <Label>{t('calc_fire_target')} ({baseCurrency})</Label>
                         <Input
                             type="number"
                             value={fireTarget}
@@ -89,7 +91,7 @@ export default function FIRECalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Annual Savings ({baseCurrency})</Label>
+                        <Label>{t('calc_annual_savings')} ({baseCurrency})</Label>
                         <Input
                             type="number"
                             value={annualSavings}
@@ -97,7 +99,7 @@ export default function FIRECalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Expected Return (% per year)</Label>
+                        <Label>{t('calc_expected_return')} (% {t('calc_per_year')})</Label>
                         <Input
                             type="number"
                             step="0.1"
@@ -106,7 +108,7 @@ export default function FIRECalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Safe Withdrawal Rate (%)</Label>
+                        <Label>{t('calc_withdrawal_rate')} (%)</Label>
                         <Input
                             type="number"
                             step="0.1"
@@ -125,26 +127,26 @@ export default function FIRECalculator() {
                         ) : (
                             <>
                                 <div className="bg-emerald-50 rounded-xl p-6">
-                                    <p className="text-sm text-emerald-700 mb-2">Years to Financial Independence</p>
+                                    <p className="text-sm text-emerald-700 mb-2">{t('calc_years_to_fi')}</p>
                                     <p className="text-3xl font-bold text-emerald-900">
-                                        {result.yearsToFIRE} {result.yearsToFIRE === 1 ? 'year' : 'years'}
+                                        {result.yearsToFIRE} {result.yearsToFIRE === 1 ? t('networth_year') : t('networth_years')}
                                     </p>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     <div className="bg-slate-50 rounded-lg p-4">
-                                        <p className="text-xs text-slate-500 mb-1">Annual Income at FIRE</p>
+                                        <p className="text-xs text-slate-500 mb-1">{t('calc_annual_income_fire')}</p>
                                         <p className="text-lg font-semibold text-slate-900">
                                             {formatCurrency(result.annualIncome, baseCurrency)}
                                         </p>
                                     </div>
                                     <div className="bg-slate-50 rounded-lg p-4">
-                                        <p className="text-xs text-slate-500 mb-1">Current Savings</p>
+                                        <p className="text-xs text-slate-500 mb-1">{t('calc_current_savings')}</p>
                                         <p className="text-lg font-semibold text-slate-900">
                                             {formatCurrency(result.currentAmount, baseCurrency)}
                                         </p>
                                     </div>
                                     <div className="bg-slate-50 rounded-lg p-4">
-                                        <p className="text-xs text-slate-500 mb-1">Savings Rate</p>
+                                        <p className="text-xs text-slate-500 mb-1">{t('calc_savings_rate')}</p>
                                         <p className="text-lg font-semibold text-emerald-600">
                                             {result.savingsRate}%
                                         </p>
@@ -178,15 +180,13 @@ export default function FIRECalculator() {
                                                 contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                                             />
                                             <Legend wrapperStyle={{ paddingTop: '20px' }} />
-                                            <Line type="monotone" dataKey="balance" stroke="#10b981" strokeWidth={2} name="Portfolio Balance" dot={false} />
-                                            <Line type="monotone" dataKey="target" stroke="#f59e0b" strokeWidth={2} strokeDasharray="5 5" name="FIRE Target" dot={false} />
+                                            <Line type="monotone" dataKey="balance" stroke="#10b981" strokeWidth={2} name={t('calc_portfolio_balance')} dot={false} />
+                                            <Line type="monotone" dataKey="target" stroke="#f59e0b" strokeWidth={2} strokeDasharray="5 5" name={t('calc_fire_target')} dot={false} />
                                         </LineChart>
                                     </ResponsiveContainer>
                                 </div>
 
-                                <p className="text-xs text-slate-500 mt-4">
-                                    *Based on the {withdrawalRate}% safe withdrawal rule. This assumes a constant rate of return and does not account for inflation or market volatility.
-                                </p>
+                                <p className="text-xs text-slate-500 mt-4">*{t('calc_fire_note', { rate: withdrawalRate })}</p>
                             </>
                         )}
                     </div>

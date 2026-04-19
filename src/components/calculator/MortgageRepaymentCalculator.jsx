@@ -4,10 +4,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { formatCurrency } from "@/components/utils/CurrencyConverter";
+import { useLanguage } from "@/lib/LanguageContext";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
 
 export default function MortgageRepaymentCalculator() {
     const { baseCurrency } = useBaseCurrency();
+    const { t } = useLanguage();
     const [loanAmount, setLoanAmount] = useState(300000);
     const [interestRate, setInterestRate] = useState(3.5);
     const [loanTerm, setLoanTerm] = useState(30);
@@ -60,16 +62,16 @@ export default function MortgageRepaymentCalculator() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Mortgage Repayment Calculator</CardTitle>
+                <CardTitle>{t('calc_repayment_title')}</CardTitle>
                 <p className="text-sm text-slate-500 mt-2">
-                    Calculate your monthly mortgage payment and see how much you'll pay in principal vs. interest over time.
-                    <span className="block mt-1 text-slate-600">💡 Example: You're buying a home with a {formatCurrency(300000, baseCurrency).replace('.00', '')} loan at 3.5% interest for 30 years.</span>
+                    {t('calc_repayment_desc')}
+                    <span className="block mt-1 text-slate-600">💡 {t('calc_repayment_example', { a: formatCurrency(300000, baseCurrency).replace('.00', '') })}</span>
                 </p>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                        <Label>Loan Amount ({baseCurrency})</Label>
+                        <Label>{t('calc_loan_amount')} ({baseCurrency})</Label>
                         <Input
                             type="number"
                             value={loanAmount}
@@ -77,7 +79,7 @@ export default function MortgageRepaymentCalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Interest Rate (% per year)</Label>
+                        <Label>{t('calc_interest_rate')} (% {t('calc_per_year')})</Label>
                         <Input
                             type="number"
                             step="0.1"
@@ -86,7 +88,7 @@ export default function MortgageRepaymentCalculator() {
                         />
                     </div>
                     <div>
-                        <Label>Loan Term (years)</Label>
+                        <Label>{t('calc_loan_term')}</Label>
                         <Input
                             type="number"
                             value={loanTerm}
@@ -98,26 +100,26 @@ export default function MortgageRepaymentCalculator() {
                 {result && (
                     <div className="mt-6 space-y-4">
                         <div className="bg-emerald-50 rounded-xl p-6">
-                            <p className="text-sm text-emerald-700 mb-2">Monthly Payment</p>
+                            <p className="text-sm text-emerald-700 mb-2">{t('calc_monthly_payment')}</p>
                             <p className="text-3xl font-bold text-emerald-900">
                                 {formatCurrency(result.monthlyPayment, baseCurrency)}
                             </p>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div className="bg-slate-50 rounded-lg p-4">
-                                <p className="text-xs text-slate-500 mb-1">Principal Amount</p>
+                                <p className="text-xs text-slate-500 mb-1">{t('calc_principal_amount')}</p>
                                 <p className="text-lg font-semibold text-slate-900">
                                     {formatCurrency(result.principalAmount, baseCurrency)}
                                 </p>
                             </div>
                             <div className="bg-slate-50 rounded-lg p-4">
-                                <p className="text-xs text-slate-500 mb-1">Total Interest</p>
+                                <p className="text-xs text-slate-500 mb-1">{t('calc_total_interest')}</p>
                                 <p className="text-lg font-semibold text-amber-600">
                                     {formatCurrency(result.totalInterest, baseCurrency)}
                                 </p>
                             </div>
                             <div className="bg-slate-50 rounded-lg p-4">
-                                <p className="text-xs text-slate-500 mb-1">Total Payment</p>
+                                <p className="text-xs text-slate-500 mb-1">{t('calc_total_payment')}</p>
                                 <p className="text-lg font-semibold text-slate-900">
                                     {formatCurrency(result.totalPayment, baseCurrency)}
                                 </p>
@@ -150,15 +152,13 @@ export default function MortgageRepaymentCalculator() {
                                         contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                                     />
                                     <Legend wrapperStyle={{ paddingTop: '20px' }} />
-                                    <Bar dataKey="principal" fill="#10b981" name="Principal" />
-                                    <Bar dataKey="interest" fill="#f59e0b" name="Interest" />
+                                    <Bar dataKey="principal" fill="#10b981" name={t('calc_principal')} />
+                                    <Bar dataKey="interest" fill="#f59e0b" name={t('calc_interest_label')} />
                                 </BarChart>
                             </ResponsiveContainer>
                         </div>
 
-                        <p className="text-xs text-slate-500 mt-4">
-                            *This calculation assumes a fixed interest rate and does not include property taxes, insurance, or other fees.
-                        </p>
+                        <p className="text-xs text-slate-500 mt-4">*{t('calc_repayment_note')}</p>
                     </div>
                 )}
             </CardContent>
