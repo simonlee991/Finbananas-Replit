@@ -195,7 +195,7 @@ export default function Transactions() {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="grid grid-cols-2 gap-4 mb-6"
+                        className="grid grid-cols-3 gap-4 mb-6"
                     >
                         <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
                             <p className="text-sm text-emerald-600 font-medium">Income ({baseCurrency})</p>
@@ -204,6 +204,10 @@ export default function Transactions() {
                         <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
                             <p className="text-sm text-rose-600 font-medium">Expenses ({baseCurrency})</p>
                             <p className="text-2xl font-bold text-rose-700">{formatCurrency(totalsBase.expense, baseCurrency)}</p>
+                        </div>
+                        <div className={`border rounded-xl p-4 ${totalsBase.income - totalsBase.expense >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
+                            <p className={`text-sm font-medium ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-600" : "text-amber-600"}`}>Disposable Income ({baseCurrency})</p>
+                            <p className={`text-2xl font-bold ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(totalsBase.income - totalsBase.expense, baseCurrency)}</p>
                         </div>
                     </motion.div>
                 )}
