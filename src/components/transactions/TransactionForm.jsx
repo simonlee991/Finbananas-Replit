@@ -72,30 +72,36 @@ export default function TransactionForm({ onSubmit, onCancel, initialData }) {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="flex gap-4">
-                    <button
-                        type="button"
-                        onClick={() => setFormData({ ...formData, type: "income", category: "" })}
-                        className={`flex-1 py-3 rounded-xl font-medium transition-all ${
-                            formData.type === "income"
-                                ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/25"
-                                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                        }`}
-                    >
-                        Income
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setFormData({ ...formData, type: "expense", category: "" })}
-                        className={`flex-1 py-3 rounded-xl font-medium transition-all ${
-                            formData.type === "expense"
-                                ? "bg-rose-500 text-white shadow-lg shadow-rose-500/25"
-                                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                        }`}
-                    >
-                        Expense
-                    </button>
-                </div>
+                {initialData ? (
+                    <div className={`py-3 rounded-xl font-medium text-center text-white ${formData.type === "income" ? "bg-emerald-500" : "bg-rose-500"}`}>
+                        {formData.type === "income" ? "Income" : "Expense"}
+                    </div>
+                ) : (
+                    <div className="flex gap-4">
+                        <button
+                            type="button"
+                            onClick={() => setFormData({ ...formData, type: "income", category: "" })}
+                            className={`flex-1 py-3 rounded-xl font-medium transition-all ${
+                                formData.type === "income"
+                                    ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/25"
+                                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            }`}
+                        >
+                            Income
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setFormData({ ...formData, type: "expense", category: "" })}
+                            className={`flex-1 py-3 rounded-xl font-medium transition-all ${
+                                formData.type === "expense"
+                                    ? "bg-rose-500 text-white shadow-lg shadow-rose-500/25"
+                                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            }`}
+                        >
+                            Expense
+                        </button>
+                    </div>
+                )}
 
                 <div className="grid grid-cols-3 gap-4">
                     <div className="space-y-2 col-span-2">
