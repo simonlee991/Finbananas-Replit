@@ -307,7 +307,7 @@ export default function NetWorth() {
                     {!showForm && activeTab !== "all" && (
                         <Button 
                             onClick={() => { setEditingItem(null); setShowForm(true); }}
-                            className={`h-11 ${activeTab === "assets" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-amber-500 hover:bg-amber-600"}`}
+                            className={`h-11 ${activeTab === "assets" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
                         >
                             <Plus className="h-4 w-4 mr-2" />
                             {`Add ${activeTab === "assets" ? "Asset" : "Liability"}`}

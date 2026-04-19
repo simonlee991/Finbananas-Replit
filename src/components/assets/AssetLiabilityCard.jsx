@@ -81,7 +81,7 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
 
             <div className="mt-4 flex items-end justify-between">
                 <div>
-                    <p className={`text-2xl font-bold ${isAsset ? "text-emerald-600" : "text-amber-600"}`}>
+                    <p className={`text-2xl font-bold ${isAsset ? "text-emerald-600" : "text-rose-600"}`}>
                         {formatCurrency(value, currency)}
                     </p>
                     {currency !== baseCurrency && sgdEquivalent && (
@@ -98,7 +98,7 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
                 
                 {rate && (
                     <div className={`flex items-center gap-1 px-2 py-1 rounded-lg ${
-                        isAsset ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"
+                        isAsset ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
                     }`}>
                         {isAsset ? (
                             <TrendingUp className="h-3.5 w-3.5" />
