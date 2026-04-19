@@ -70,11 +70,9 @@ export default function AssetLiabilityForm({ mode = "asset", onSubmit, onCancel,
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-                {initialData && (
-                    <div className={`py-3 rounded-xl font-medium text-center text-white ${isAsset ? "bg-emerald-500" : "bg-rose-500"}`}>
-                        {isAsset ? "Asset" : "Liability"}
-                    </div>
-                )}
+                <div className={`py-3 rounded-xl font-medium text-center text-white ${isAsset ? "bg-emerald-500" : "bg-rose-500"}`}>
+                    {isAsset ? "Asset" : "Liability"}
+                </div>
 
                 <div className="space-y-2">
                     <Label>Name</Label>

@@ -253,7 +253,7 @@ export default function NetWorth() {
                             style={{ maxHeight: '100%' }}
                         >
                             <AssetLiabilityForm
-                                mode={editingItem?._mode || (activeTab === "liabilities" ? "liability" : "asset")}
+                                mode={editingItem?._mode || (activeTab === "liabilities" ? "liability" : activeTab === "assets" ? "asset" : "asset")}
                                 initialData={editingItem}
                                 onSubmit={handleSubmit}
                                 onCancel={() => { setShowForm(false); setEditingItem(null); }}
