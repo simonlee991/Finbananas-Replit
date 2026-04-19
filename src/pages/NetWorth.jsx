@@ -27,11 +27,12 @@ export default function NetWorth() {
     useEffect(() => {
         if (showForm && modalRef.current) {
             modalRef.current.scrollTop = 0;
-            // On mobile, scroll the modal into view
+            // On mobile, scroll page to top so modal is centered
             if (window.innerWidth < 768) {
-                setTimeout(() => {
-                    modalRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 0);
+                const scrollContainer = document.querySelector('main');
+                if (scrollContainer) {
+                    scrollContainer.scrollTop = 0;
+                }
             }
         }
     }, [showForm]);
