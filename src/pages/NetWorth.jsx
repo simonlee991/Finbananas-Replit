@@ -10,7 +10,7 @@ import AssetLiabilityForm from "@/components/assets/AssetLiabilityForm";
 import AssetLiabilityCard from "@/components/assets/AssetLiabilityCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import { format } from "date-fns";
-import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
+import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -51,19 +51,22 @@ export default function NetWorth() {
     const { data: assets = [], isLoading: loadingAssets } = useQuery({
         queryKey: ['assets', currentUser?.email],
         queryFn: () => base44.entities.Asset.filter({ created_by: currentUser.email }),
-        enabled: !!currentUser?.email
+        enabled: !!currentUser?.email,
+        staleTime: 2 * 60 * 1000
     });
 
     const { data: liabilities = [], isLoading: loadingLiab } = useQuery({
         queryKey: ['liabilities', currentUser?.email],
         queryFn: () => base44.entities.Liability.filter({ created_by: currentUser.email }),
-        enabled: !!currentUser?.email
+        enabled: !!currentUser?.email,
+        staleTime: 2 * 60 * 1000
     });
 
     const { data: transactions = [] } = useQuery({
         queryKey: ['transactions', currentUser?.email],
         queryFn: () => base44.entities.Transaction.filter({ created_by: currentUser.email }, '-date', 500),
-        enabled: !!currentUser?.email
+        enabled: !!currentUser?.email,
+        staleTime: 2 * 60 * 1000
     });
 
     const isLoading = loadingAssets || loadingLiab;
@@ -73,21 +76,28 @@ export default function NetWorth() {
         async function convertToBaseCurrencyAll() {
             if (isLoading || !baseCurrency) return;
 
+            // Fetch rates once, then convert synchronously
+            const rates = await getExchangeRates();
+            const toBase = (amount, fromCurrency) => {
+                if (!amount || fromCurrency === baseCurrency) return amount || 0;
+                return (amount / (rates[fromCurrency] || 1)) * (rates[baseCurrency] || 1);
+            };
+
             const equivalents = {};
             let assetsBase = 0;
             let liabilitiesBase = 0;
 
-            for (const asset of assets) {
-                const baseValue = await convertCurrency(asset.value, asset.currency || baseCurrency, baseCurrency);
+            assets.forEach(asset => {
+                const baseValue = toBase(asset.value, asset.currency || baseCurrency);
                 equivalents[`asset_${asset.id}`] = baseValue;
                 assetsBase += baseValue;
-            }
+            });
 
-            for (const liability of liabilities) {
-                const baseValue = await convertCurrency(liability.balance, liability.currency || baseCurrency, baseCurrency);
+            liabilities.forEach(liability => {
+                const baseValue = toBase(liability.balance, liability.currency || baseCurrency);
                 equivalents[`liability_${liability.id}`] = baseValue;
                 liabilitiesBase += baseValue;
-            }
+            });
 
             setBaseEquivalents(equivalents);
             setTotalsBase({ assets: assetsBase, liabilities: liabilitiesBase });

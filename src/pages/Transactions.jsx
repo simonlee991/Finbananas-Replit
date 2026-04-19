@@ -9,7 +9,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import TransactionForm from "@/components/transactions/TransactionForm";
 import TransactionList from "@/components/transactions/TransactionList";
-import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
+import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -54,7 +54,8 @@ export default function Transactions() {
     const { data: transactions = [], isLoading } = useQuery({
         queryKey: ['transactions', user?.email],
         queryFn: () => base44.entities.Transaction.filter({ created_by: user.email }, '-date', 100),
-        enabled: !!user?.email
+        enabled: !!user?.email,
+        staleTime: 2 * 60 * 1000
     });
 
     const createMutation = useMutation({
@@ -122,27 +123,23 @@ export default function Transactions() {
     useEffect(() => {
         async function convertTransactions() {
             if (!transactions.length || !baseCurrency) return;
-            
-            // Convert all transactions in parallel
-            const converted = await Promise.all(
-                transactions.map(async (tx) => ({
-                    id: tx.id,
-                    type: tx.type,
-                    baseAmount: await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency)
-                }))
-            );
+
+            // Fetch rates once, then convert synchronously
+            const rates = await getExchangeRates();
+            const toBase = (amount, fromCurrency) => {
+                if (!amount || fromCurrency === baseCurrency) return amount || 0;
+                return (amount / (rates[fromCurrency] || 1)) * (rates[baseCurrency] || 1);
+            };
 
             const equivalents = {};
             let incomeBase = 0;
             let expenseBase = 0;
 
-            converted.forEach(({ id, type, baseAmount }) => {
-                equivalents[id] = baseAmount;
-                if (type === "income") {
-                    incomeBase += baseAmount;
-                } else {
-                    expenseBase += baseAmount;
-                }
+            transactions.forEach(tx => {
+                const baseAmount = toBase(tx.amount, tx.currency || baseCurrency);
+                equivalents[tx.id] = baseAmount;
+                if (tx.type === "income") incomeBase += baseAmount;
+                else expenseBase += baseAmount;
             });
 
             setBaseEquivalents(equivalents);
