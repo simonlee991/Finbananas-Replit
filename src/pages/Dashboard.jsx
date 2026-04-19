@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import ExpenseBreakdown from "@/components/dashboard/ExpenseBreakdown";
 import AssetLiabilityChart from "@/components/dashboard/AssetLiabilityChart";
 import { format, subMonths, startOfMonth, endOfMonth } from "date-fns";
-import { convertCurrency, formatCurrency, usingFallbackRates } from "@/components/utils/CurrencyConverter";
+import { getExchangeRates, formatCurrency, usingFallbackRates } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -48,19 +48,22 @@ export default function Dashboard() {
     const { data: transactions = [], isLoading: loadingTx } = useQuery({
         queryKey: ['transactions', currentUser?.email],
         queryFn: () => base44.entities.Transaction.filter({ created_by: currentUser.email }, '-date', 500),
-        enabled: !!currentUser?.email
+        enabled: !!currentUser?.email,
+        staleTime: 2 * 60 * 1000
     });
 
     const { data: assets = [], isLoading: loadingAssets } = useQuery({
         queryKey: ['assets', currentUser?.email],
         queryFn: () => base44.entities.Asset.filter({ created_by: currentUser.email }),
-        enabled: !!currentUser?.email
+        enabled: !!currentUser?.email,
+        staleTime: 2 * 60 * 1000
     });
 
     const { data: liabilities = [], isLoading: loadingLiab } = useQuery({
         queryKey: ['liabilities', currentUser?.email],
         queryFn: () => base44.entities.Liability.filter({ created_by: currentUser.email }),
-        enabled: !!currentUser?.email
+        enabled: !!currentUser?.email,
+        staleTime: 2 * 60 * 1000
     });
 
     const isLoading = loadingTx || loadingAssets || loadingLiab || currencyLoading;
@@ -93,39 +96,33 @@ export default function Dashboard() {
             setIsConverting(true);
 
             try {
-                // Convert all transactions in parallel (used for totals + monthly breakdown)
-                const allTxConverted = await Promise.all(
-                    transactions.map(async (tx) => ({
-                        ...tx,
-                        amountBase: await convertCurrency(tx.amount, tx.currency || baseCurrency, baseCurrency)
-                    }))
-                );
+                // Fetch exchange rates ONCE, then do all conversions synchronously
+                const rates = await getExchangeRates();
+                const toBase = (amount, fromCurrency) => {
+                    if (!amount || fromCurrency === baseCurrency) return amount || 0;
+                    const inUSD = amount / (rates[fromCurrency] || 1);
+                    return inUSD * (rates[baseCurrency] || 1);
+                };
 
-                const currentMonthTxConverted = allTxConverted.filter(tx => {
-                    const date = new Date(tx.date);
-                    return date >= currentMonthStart && date <= currentMonthEnd;
-                });
+                const allTxConverted = transactions.map(tx => ({
+                    ...tx,
+                    amountBase: toBase(tx.amount, tx.currency || baseCurrency)
+                }));
 
                 const lastMonthTxConverted = allTxConverted.filter(tx => {
                     const date = new Date(tx.date);
                     return date >= lastMonthStart && date <= lastMonthEnd;
                 });
 
-                // Convert assets in parallel
-                const assetsConverted = await Promise.all(
-                    assets.map(async (asset) => ({
-                        ...asset,
-                        valueBase: await convertCurrency(asset.value, asset.currency || baseCurrency, baseCurrency)
-                    }))
-                );
+                const assetsConverted = assets.map(asset => ({
+                    ...asset,
+                    valueBase: toBase(asset.value, asset.currency || baseCurrency)
+                }));
 
-                // Convert liabilities in parallel
-                const liabilitiesConverted = await Promise.all(
-                    liabilities.map(async (liability) => ({
-                        ...liability,
-                        balanceBase: await convertCurrency(liability.balance, liability.currency || baseCurrency, baseCurrency)
-                    }))
-                );
+                const liabilitiesConverted = liabilities.map(liability => ({
+                    ...liability,
+                    balanceBase: toBase(liability.balance, liability.currency || baseCurrency)
+                }));
 
                 // Calculate metrics in base currency (all-time totals, matching Transactions page)
                 const monthlyIncome = allTxConverted
