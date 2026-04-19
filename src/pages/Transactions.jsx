@@ -24,12 +24,11 @@ export default function Transactions() {
     useEffect(() => {
         if (showForm && modalRef.current) {
             modalRef.current.scrollTop = 0;
-            // On mobile, scroll page to top so modal is centered
+            // On mobile, scroll the modal into view
             if (window.innerWidth < 768) {
-                const scrollContainer = document.querySelector('main');
-                if (scrollContainer) {
-                    scrollContainer.scrollTop = 0;
-                }
+                setTimeout(() => {
+                    modalRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 0);
             }
         }
     }, [showForm]);
