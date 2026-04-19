@@ -269,17 +269,17 @@ export default function NetWorth() {
                     animate={{ opacity: 1, y: 0 }}
                     className="grid grid-cols-3 gap-4 mb-8"
                 >
-                    <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
-                        <p className="text-sm text-emerald-600 font-medium">Total Assets ({baseCurrency})</p>
-                        <p className="text-2xl font-bold text-emerald-700">{formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}</p>
+                    <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 md:p-4">
+                        <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">Assets ({baseCurrency})</p>
+                        <p className="text-base md:text-2xl font-bold text-emerald-700 truncate">{formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
-                    <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
-                        <p className="text-sm text-rose-600 font-medium">Total Liabilities ({baseCurrency})</p>
-                        <p className="text-2xl font-bold text-rose-700">{formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}</p>
+                    <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 md:p-4">
+                        <p className="text-xs md:text-sm text-rose-600 font-medium truncate">Liabilities ({baseCurrency})</p>
+                        <p className="text-base md:text-2xl font-bold text-rose-700 truncate">{formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
-                    <div className={`border rounded-xl p-4 ${netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
-                        <p className={`text-sm font-medium ${netWorth >= 0 ? "text-blue-600" : "text-amber-600"}`}>Net Worth ({baseCurrency})</p>
-                        <p className={`text-2xl font-bold ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
+                    <div className={`border rounded-xl p-3 md:p-4 ${netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
+                        <p className={`text-xs md:text-sm font-medium truncate ${netWorth >= 0 ? "text-blue-600" : "text-amber-600"}`}>Net Worth ({baseCurrency})</p>
+                        <p className={`text-base md:text-2xl font-bold truncate ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p>
                     </div>
                 </motion.div>
 
