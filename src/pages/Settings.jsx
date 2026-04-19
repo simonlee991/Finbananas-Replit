@@ -356,10 +356,10 @@ export default function Settings() {
                         </div>
                         <div className="flex flex-wrap gap-3">
                             {[
-                                { code: 'EN', label: '🇬🇧 English' },
-                                { code: 'BM', label: '🇲🇾 Bahasa Melayu' },
-                                { code: 'ZH', label: '🇨🇳 中文' },
-                            ].map(({ code, label }) => (
+                                { code: 'EN', flag: '🇬🇧', labelKey: 'settings_lang_en' },
+                                { code: 'BM', flag: '🇲🇾', labelKey: 'settings_lang_bm' },
+                                { code: 'ZH', flag: '🇨🇳', labelKey: 'settings_lang_zh' },
+                            ].map(({ code, flag, labelKey }) => (
                                 <button
                                     key={code}
                                     onClick={() => setLanguage(code)}
@@ -369,7 +369,7 @@ export default function Settings() {
                                             : 'border-slate-200 text-slate-600 hover:border-slate-300'
                                     }`}
                                 >
-                                    {label}
+                                    {flag} {t(labelKey)}
                                 </button>
                             ))}
                         </div>
