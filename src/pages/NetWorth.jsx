@@ -218,7 +218,7 @@ export default function NetWorth() {
         projectedNetWorth = projectedNetWorth * (1 + avgGrowthRate) + (monthlySavings * 12);
     }
 
-    const items = activeTab === "assets" ? assets : liabilities;
+    const items = activeTab === "assets" ? assets : activeTab === "liabilities" ? liabilities : [...assets, ...liabilities];
 
     return (
         <div className="min-h-screen bg-slate-50 p-6 lg:p-8">
@@ -289,9 +289,10 @@ export default function NetWorth() {
                         <TabsList className="bg-white border border-slate-200">
                             <TabsTrigger value="assets">Assets ({assets.length})</TabsTrigger>
                             <TabsTrigger value="liabilities">Liabilities ({liabilities.length})</TabsTrigger>
+                            <TabsTrigger value="all">All ({assets.length + liabilities.length})</TabsTrigger>
                         </TabsList>
                     </Tabs>
-                    {!showForm && (
+                    {!showForm && activeTab !== "all" && (
                         <Button 
                             onClick={() => { setEditingItem(null); setShowForm(true); }}
                             className={`h-11 ${activeTab === "assets" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-amber-500 hover:bg-amber-600"}`}
@@ -342,18 +343,21 @@ export default function NetWorth() {
                     </motion.div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {items.map((item, index) => (
-                            <AssetLiabilityCard
-                                key={item.id}
-                                item={item}
-                                isAsset={activeTab === "assets"}
-                                onEdit={handleEdit}
-                                onDelete={handleDelete}
-                                index={index}
-                                sgdEquivalent={baseEquivalents[`${activeTab === "assets" ? "asset" : "liability"}_${item.id}`]}
-                                baseCurrency={baseCurrency}
-                            />
-                        ))}
+                        {items.map((item, index) => {
+                            const isAsset = activeTab === "all" ? assets.some(a => a.id === item.id) : activeTab === "assets";
+                            return (
+                                <AssetLiabilityCard
+                                    key={item.id}
+                                    item={item}
+                                    isAsset={isAsset}
+                                    onEdit={handleEdit}
+                                    onDelete={handleDelete}
+                                    index={index}
+                                    sgdEquivalent={baseEquivalents[`${isAsset ? "asset" : "liability"}_${item.id}`]}
+                                    baseCurrency={baseCurrency}
+                                />
+                            );
+                        })}
                     </div>
                 )}
 
