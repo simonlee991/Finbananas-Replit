@@ -242,13 +242,13 @@ export default function NetWorth() {
                     />
                     <motion.div
                         key="modal"
-                        initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                        className="fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-lg max-h-[90vh] overflow-y-auto"
                     >
-                        <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto">
+                        <div className="w-full">
                             <AssetLiabilityForm
                                 mode={editingItem?._mode || (activeTab === "liabilities" ? "liability" : "asset")}
                                 initialData={editingItem}
