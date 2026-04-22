@@ -81,7 +81,7 @@ Provide specific, actionable advice. Be encouraging but realistic. Format your r
                         <Sparkles className="h-8 w-8 text-white" />
                     </div>
                     <h3 className="text-xl font-semibold text-slate-900 mb-2">
-                        AI Financial Advisor
+                        AI Financial GPT
                     </h3>
                     <p className="text-slate-500 text-center max-w-md mb-8">
                         Get personalized financial advice based on your income, expenses, assets, and debts.
