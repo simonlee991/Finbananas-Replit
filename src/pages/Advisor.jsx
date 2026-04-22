@@ -126,7 +126,13 @@ export default function Advisor() {
                         animate={{ opacity: 1, y: 0 }}
                         className="flex-1 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden flex flex-col"
                     >
-                        <AdvisorChat financialSummary={financialSummary} />
+                        <div className="px-4 pt-3 pb-1 border-b border-amber-100 bg-amber-50 flex items-start gap-2 text-xs text-amber-800">
+                                <AlertCircle className="h-4 w-4 text-amber-500 flex-shrink-0 mt-0.5" />
+                                <span>
+                                    <strong>Not financial advice.</strong> Responses are AI-generated (powered by Base44) for informational purposes only. For in-depth or personalised guidance, please consult a qualified financial professional.
+                                </span>
+                            </div>
+                    <AdvisorChat financialSummary={financialSummary} />
                     </motion.div>
                 )}
             </div>
