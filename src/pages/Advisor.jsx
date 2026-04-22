@@ -88,7 +88,7 @@ export default function Advisor() {
                             <Sparkles className="h-6 w-6 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-3xl font-bold text-slate-900">{t('advisor_title')}</h1>
+                            <h1 className="text-3xl font-bold text-slate-900">Financial GPT</h1>
                             <p className="text-slate-500">{t('advisor_subtitle')}</p>
                         </div>
                     </div>
