@@ -85,8 +85,8 @@ export default function ArticleManager() {
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center">
-                <h2 className="text-2xl font-bold text-slate-900">Article Management</h2>
+            <div className="flex flex-wrap justify-between items-center gap-3">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Article Management</h2>
                 <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                     <DialogTrigger asChild>
                         <Button onClick={() => setEditingArticle(null)}>
@@ -94,7 +94,7 @@ export default function ArticleManager() {
                             New Article
                         </Button>
                     </DialogTrigger>
-                    <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+                    <DialogContent className="w-[95vw] max-w-3xl max-h-[90vh] overflow-y-auto">
                         <DialogHeader>
                             <DialogTitle>{editingArticle ? 'Edit Article' : 'Create New Article'}</DialogTitle>
                         </DialogHeader>
@@ -214,21 +214,21 @@ export default function ArticleManager() {
                 {articles.map((article) => (
                     <Card key={article.id}>
                         <CardHeader>
-                            <div className="flex items-start justify-between">
-                                <div className="flex-1">
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <CardTitle>{article.title}</CardTitle>
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                                        <CardTitle className="text-base sm:text-lg break-words">{article.title}</CardTitle>
                                         {article.is_published ? (
                                             <Badge className="bg-green-100 text-green-700">Published</Badge>
                                         ) : (
                                             <Badge className="bg-slate-100 text-slate-700">Draft</Badge>
                                         )}
                                     </div>
-                                    <p className="text-sm text-slate-500">
+                                    <p className="text-sm text-slate-500 break-all">
                                         Slug: {article.slug} • {article.published_date && format(new Date(article.published_date), 'MMM d, yyyy')}
                                     </p>
                                 </div>
-                                <div className="flex gap-2">
+                                <div className="flex gap-2 flex-shrink-0">
                                     <Button
                                         size="icon"
                                         variant="outline"
