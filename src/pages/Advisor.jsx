@@ -1,45 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Sparkles, AlertCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import AdvisorChat from "@/components/advisor/AdvisorChat";
-import IOSDataConsentPrompt from "@/components/advisor/IOSDataConsentPrompt";
 import { useLanguage } from "@/lib/LanguageContext";
-
-const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || 
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
-const IOS_CONSENT_KEY = "finbananas_ios_ai_consent";
 
 export default function Advisor() {
     const { t } = useLanguage();
-    const [showIOSConsent, setShowIOSConsent] = useState(false);
-    const [iosConsentGiven, setIosConsentGiven] = useState(
-        () => localStorage.getItem(IOS_CONSENT_KEY) === "true"
-    );
-
     useEffect(() => {
         document.title = "Financial Advisor - FinBananas | AI-Powered Guidance";
     }, []);
-
-    useEffect(() => {
-        if (isIOS() && !iosConsentGiven) {
-            setShowIOSConsent(true);
-        }
-    }, [iosConsentGiven]);
-
-    const handleIOSAccept = () => {
-        localStorage.setItem(IOS_CONSENT_KEY, "true");
-        setIosConsentGiven(true);
-        setShowIOSConsent(false);
-    };
-
-    const handleIOSDecline = () => {
-        setShowIOSConsent(false);
-        window.history.back();
-    };
 
     const { data: transactions = [], isLoading: loadingTx } = useQuery({
         queryKey: ['transactions'],
@@ -103,13 +75,8 @@ export default function Advisor() {
 
     const hasEnoughData = transactions.length > 0 || assets.length > 0 || liabilities.length > 0;
 
-    const iosBlocked = isIOS() && !iosConsentGiven;
-
     return (
         <div className="min-h-screen bg-slate-50 p-6 lg:p-8">
-            {showIOSConsent && (
-                <IOSDataConsentPrompt onAccept={handleIOSAccept} onDecline={handleIOSDecline} />
-            )}
             <div className="max-w-4xl mx-auto h-[calc(100vh-3rem)] flex flex-col">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
@@ -165,7 +132,7 @@ export default function Advisor() {
                                     <strong>Not financial advice.</strong> Responses are AI-generated (powered by Base44) for informational purposes only. For in-depth or personalised guidance, please consult a qualified financial professional.
                                 </span>
                             </div>
-                    {!iosBlocked && <AdvisorChat financialSummary={financialSummary} />}
+                    <AdvisorChat financialSummary={financialSummary} />
                     </motion.div>
                 )}
             </div>
