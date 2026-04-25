@@ -11,14 +11,21 @@ import { format } from "date-fns";
 import ReactMarkdown from "react-markdown";
 import { motion } from "framer-motion";
 
+// Base URL of the ogMeta backend function — social crawlers hit this and get pre-rendered OG tags
+// then are immediately redirected to the real article page
+const OG_PROXY_BASE = 'https://api.base44.com/api/apps/69a002fd07319414f5436caf/functions/ogMeta';
+
 function ShareButtons({ article }) {
     const [copied, setCopied] = useState(false);
-    const url = `https://www.finbananas.com/Article/${article.slug}`;
+    const realUrl = `https://www.finbananas.com/Article/${article.slug}`;
+    // Use the proxy URL for sharing — crawlers see OG tags, humans get redirected
+    const shareUrl = `${OG_PROXY_BASE}?slug=${encodeURIComponent(article.slug)}`;
+    const url = shareUrl;
     const text = encodeURIComponent(article.title);
     const encodedUrl = encodeURIComponent(url);
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(url);
+        navigator.clipboard.writeText(realUrl);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
