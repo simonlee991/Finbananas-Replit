@@ -114,7 +114,7 @@ export default function InvestmentProductManager() {
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h3 className="text-lg font-semibold text-slate-900">Investment Products</h3>
                     <p className="text-sm text-slate-500">Manage products that appear in user recommendations</p>
@@ -135,7 +135,7 @@ export default function InvestmentProductManager() {
                         {editingProduct ? "Edit Product" : "New Product"}
                     </h4>
                     <form onSubmit={handleSubmit} className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <Label>Product Name</Label>
                                 <Input
@@ -209,7 +209,7 @@ export default function InvestmentProductManager() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
                                 <Label>Ticker Symbol</Label>
                                 <Input
@@ -243,7 +243,7 @@ export default function InvestmentProductManager() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
                                 <Label>Min Investment</Label>
                                 <Input
@@ -305,17 +305,17 @@ export default function InvestmentProductManager() {
                         key={product.id}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between"
+                        className="bg-white border border-slate-200 rounded-lg p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
                     >
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-start gap-4 min-w-0">
                             {product.logo_url ? (
                                 <img 
                                     src={product.logo_url} 
                                     alt={product.name}
-                                    className="w-10 h-10 rounded-lg object-contain border border-slate-200"
+                                    className="w-10 h-10 rounded-lg object-contain border border-slate-200 flex-shrink-0"
                                 />
                             ) : (
-                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
                                     product.is_active ? 'bg-emerald-100' : 'bg-slate-100'
                                 }`}>
                                     <TrendingUp className={`h-5 w-5 ${
@@ -323,8 +323,8 @@ export default function InvestmentProductManager() {
                                     }`} />
                                 </div>
                             )}
-                            <div>
-                                <div className="flex items-center gap-2">
+                            <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
                                     <h4 className="font-semibold text-slate-900">{product.name}</h4>
                                     {product.ticker_symbol && (
                                         <span className="text-xs text-slate-500">({product.ticker_symbol})</span>
@@ -333,7 +333,7 @@ export default function InvestmentProductManager() {
                                         <span className="text-xs px-2 py-0.5 bg-slate-100 text-slate-600 rounded">Inactive</span>
                                     )}
                                 </div>
-                                <p className="text-sm text-slate-500">
+                                <p className="text-sm text-slate-500 break-words">
                                     {product.category} • {product.expected_return}% return • 
                                     Min: {product.currency} {product.min_investment} • {product.risk_level} risk
                                 </p>
@@ -342,16 +342,16 @@ export default function InvestmentProductManager() {
                                         href={product.contact_us.startsWith("http") ? product.contact_us : `mailto:${product.contact_us}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 text-xs text-emerald-600 hover:text-emerald-700 mt-0.5"
+                                        className="inline-flex items-center gap-1 text-xs text-emerald-600 hover:text-emerald-700 mt-0.5 break-all"
                                         onClick={(e) => e.stopPropagation()}
                                     >
-                                        <Mail className="h-3 w-3" />
+                                        <Mail className="h-3 w-3 flex-shrink-0" />
                                         {product.contact_us}
                                     </a>
                                 )}
                             </div>
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 flex-shrink-0 self-end sm:self-auto">
                             <Button size="sm" variant="ghost" onClick={() => handleEdit(product)}>
                                 <Edit className="h-4 w-4" />
                             </Button>
