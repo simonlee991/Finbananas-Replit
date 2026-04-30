@@ -27,6 +27,8 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const [range, setRange] = useState("1d");
     const [chartData, setChartData] = useState(null);
     const [loadingChart, setLoadingChart] = useState(false);
+    const [aiDescription, setAiDescription] = useState(null);
+    const [loadingAi, setLoadingAi] = useState(false);
     const panelRef = useRef(null);
 
     // Motion value for drag offset (y)
@@ -38,11 +40,18 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const dragStartY = useRef(null);
     const isDragging = useRef(false);
 
-    // Scroll panel to top when symbol changes
+    // Scroll panel to top when symbol changes; fetch AI description
     useEffect(() => {
         if (panelRef.current) panelRef.current.scrollTop = 0;
-        // Reset drag position on new symbol
         y.set(0);
+        setAiDescription(null);
+        setLoadingAi(true);
+        base44.integrations.Core.InvokeLLM({
+            prompt: `In exactly 40 words or fewer, write a concise one-paragraph description of the company or asset with ticker symbol "${symbol}" (${name}). Cover what it does, its industry, and why investors watch it. No fluff.`
+        }).then(res => {
+            setAiDescription(typeof res === "string" ? res : res?.text || null);
+        }).catch(() => setAiDescription(null))
+          .finally(() => setLoadingAi(false));
     }, [symbol]);
 
     const handleTouchStart = (e) => {
@@ -239,13 +248,17 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                         )}
                     </div>
 
-                    {/* Description */}
-                    {loadingChart ? (
-                        <Skeleton className="h-4 w-3/4 rounded" />
-                    ) : (meta.longName || meta.shortName) ? (
-                        <p className="text-sm text-slate-500 leading-relaxed">
-                            {meta.longName || meta.shortName} — traded on {meta.exchangeName || meta.fullExchangeName || "exchange"}{meta.currency ? ` in ${meta.currency}` : ""}.
-                        </p>
+                    {/* AI Description */}
+                    {loadingAi ? (
+                        <div className="space-y-1.5">
+                            <Skeleton className="h-3 w-full rounded" />
+                            <Skeleton className="h-3 w-5/6 rounded" />
+                        </div>
+                    ) : aiDescription ? (
+                        <div className="flex items-start gap-2">
+                            <span className="text-xs font-semibold text-emerald-600 shrink-0 mt-0.5">AI</span>
+                            <p className="text-sm text-slate-500 leading-relaxed">{aiDescription}</p>
+                        </div>
                     ) : null}
                 </div>
             </motion.div>
