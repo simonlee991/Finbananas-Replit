@@ -66,12 +66,13 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
-      <Route path="/sharemarket" element={
+      <Route path="/stocks" element={
         <LayoutWrapper currentPageName="Investments">
           <Investments />
         </LayoutWrapper>
       } />
-      <Route path="/Investments" element={<Navigate to="/sharemarket" replace />} />
+      <Route path="/Investments" element={<Navigate to="/stocks" replace />} />
+      <Route path="/sharemarket" element={<Navigate to="/stocks" replace />} />
       <Route path="/Articles" element={
         <LayoutWrapper currentPageName="Articles">
           <Articles />
