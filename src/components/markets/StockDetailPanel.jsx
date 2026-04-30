@@ -70,10 +70,10 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const isUp = use1dQuote ? quote.regularMarketChangePercent >= 0 : (last != null && first != null ? last >= first : true);
 
     return createPortal(
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-start sm:items-center justify-center p-0 sm:p-4 pt-0" onClick={onClose}>
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onClose}>
             <div
                 ref={panelRef}
-                className="bg-white w-full sm:max-w-2xl rounded-b-2xl sm:rounded-2xl max-h-[92vh] overflow-y-auto"
+                className="bg-white w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl max-h-[92vh] overflow-y-auto"
                 onClick={e => e.stopPropagation()}
             >
                 {/* Header */}
