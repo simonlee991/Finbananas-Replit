@@ -279,18 +279,7 @@ export default function Layout({ children, currentPageName }) {
                             <span className="font-medium">{t('nav_back')}</span>
                         </Button>
                     )}
-                    {user ? (
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => base44.auth.logout()}
-                            className="flex items-center gap-1.5 text-slate-600 border-slate-300 hover:text-slate-900 px-3 py-2 h-10 min-w-[44px]"
-                            title="Sign Out"
-                        >
-                            <LogOut className="h-4 w-4" />
-                            <span className="text-xs font-medium">Sign Out</span>
-                        </Button>
-                    ) : (
+                    {!user && (
                         <Button
                             size="sm"
                             onClick={() => base44.auth.redirectToLogin(window.location.href)}

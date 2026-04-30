@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare, Languages, Bell } from "lucide-react";
+import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare, Languages, Bell, LogOut } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -466,6 +466,32 @@ export default function Settings() {
                         >
                             <MessageSquare className="h-4 w-4 mr-2" />
                             {t('settings_submit_feedback')}
+                        </Button>
+                    </motion.div>
+                )}
+
+                {/* Sign Out — mobile only */}
+                {!isLoading && user && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.25 }}
+                        className="md:hidden bg-white rounded-2xl p-6 border border-slate-100 mt-6"
+                    >
+                        <div className="flex items-center gap-3 mb-4">
+                            <LogOut className="h-5 w-5 text-slate-600" />
+                            <div>
+                                <h2 className="text-lg font-semibold text-slate-900">Sign Out</h2>
+                                <p className="text-sm text-slate-500">Sign out of your account</p>
+                            </div>
+                        </div>
+                        <Button
+                            variant="outline"
+                            onClick={() => base44.auth.logout()}
+                            className="border-slate-300 text-slate-700 hover:bg-slate-50"
+                        >
+                            <LogOut className="h-4 w-4 mr-2" />
+                            Sign Out
                         </Button>
                     </motion.div>
                 )}
