@@ -34,7 +34,11 @@ export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbo
                     placeholder="Search stocks, ETFs (e.g. AAPL, QQQ, Tesla)..."
                     className="pl-9 pr-10 h-11"
                 />
-                {searching && <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 animate-spin" />}
+                {searching && (
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center">
+                        <Loader2 className="h-4 w-4 text-slate-400 animate-spin" />
+                    </span>
+                )}
             </div>
             {results.length > 0 && (
                 <div className="absolute z-20 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg overflow-hidden">
