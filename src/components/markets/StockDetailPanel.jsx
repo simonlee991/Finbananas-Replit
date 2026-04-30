@@ -86,12 +86,12 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const isUp = use1dQuote ? quote.regularMarketChangePercent >= 0 : (last != null && first != null ? last >= first : true);
 
     return createPortal(
-        <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center pointer-events-none" style={{ top: 'calc(env(safe-area-inset-top) + 56px)' }}>
-            {/* dim only the area behind the panel, not the header */}
-            <div className="absolute inset-0 bg-black/30 pointer-events-auto" onClick={onClose} />
+        <div className="fixed inset-0 z-50 flex items-end justify-center pointer-events-none">
+            {/* dim the entire viewport including header */}
+            <div className="absolute inset-0 bg-black/40 pointer-events-auto" onClick={onClose} />
             <div
                 ref={panelRef}
-                className="relative bg-white w-full sm:max-w-2xl rounded-t-2xl h-full overflow-y-auto flex flex-col pointer-events-auto"
+                className="relative bg-white w-full sm:max-w-2xl rounded-t-2xl h-[92vh] overflow-y-auto flex flex-col pointer-events-auto"
                 onClick={e => e.stopPropagation()}
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
