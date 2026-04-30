@@ -47,11 +47,18 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
         })()
     }));
 
-    const first = points[0]?.close;
-    const last = points[points.length - 1]?.close;
-    const isUp = last != null && first != null ? last >= first : true;
     const meta = chartData?.meta || {};
     const quote = chartData?.quote || meta;
+
+    // For 1d range, use the official regularMarketChangePercent from the quote (same as index cards)
+    // For other ranges, compute from chart points
+    const first = points[0]?.close;
+    const last = points[points.length - 1]?.close;
+    const use1dQuote = range === "1d" && quote.regularMarketChangePercent != null;
+    const periodChangePercent = use1dQuote
+        ? quote.regularMarketChangePercent
+        : (first != null && last != null ? ((last - first) / first) * 100 : null);
+    const isUp = use1dQuote ? quote.regularMarketChangePercent >= 0 : (last != null && first != null ? last >= first : true);
 
     return (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onClose}>
@@ -77,9 +84,9 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                                     {meta.regularMarketPrice?.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                                     <span className="text-sm font-normal text-slate-500 ml-1">{meta.currency}</span>
                                 </div>
-                                {first != null && last != null && (
+                                {periodChangePercent != null && (
                                     <div className={`text-sm font-medium ${isUp ? "text-emerald-600" : "text-rose-600"}`}>
-                                        {isUp ? "▲" : "▼"} {Math.abs(((last - first) / first) * 100).toFixed(2)}% this period
+                                        {isUp ? "▲" : "▼"} {Math.abs(periodChangePercent).toFixed(2)}% {range === "1d" ? "today" : "this period"}
                                     </div>
                                 )}
                             </div>
