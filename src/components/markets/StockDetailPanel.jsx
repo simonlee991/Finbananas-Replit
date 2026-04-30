@@ -21,7 +21,7 @@ function CustomTooltip({ active, payload, label }) {
 }
 
 export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleBookmark, onClose }) {
-    const [range, setRange] = useState("1mo");
+    const [range, setRange] = useState("1d");
     const [chartData, setChartData] = useState(null);
     const [loadingChart, setLoadingChart] = useState(false);
 
