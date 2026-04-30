@@ -25,7 +25,7 @@ const navKeys = [
     { key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
     { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
     { key: "nav_investments", page: "Investments", path: "/stocks", icon: TrendingUp, requiresAuth: true },
-    { key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: false },
+    { key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: true },
     { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
     { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
     { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
@@ -37,7 +37,7 @@ const bottomTabKeys = [
     { key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
     { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
     { key: "nav_investments", page: "Investments", path: "/stocks", icon: TrendingUp, requiresAuth: true },
-    { key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: false },
+    { key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: true },
     { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
     { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
     { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
@@ -150,7 +150,7 @@ export default function Layout({ children, currentPageName }) {
         if (!user && accessRecords.length === 0) return;
         
         // Public pages that don't require access control
-        const publicPages = ["Articles", "ArticleView", "AboutUs", "PrivacyPolicy", "TermsOfService", "Products"];
+        const publicPages = ["Articles", "ArticleView", "AboutUs", "PrivacyPolicy", "TermsOfService"];
         if (publicPages.includes(currentPageName)) return;
         
         const currentNav = navigation.find(n => n.page === currentPageName);
