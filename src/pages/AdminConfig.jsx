@@ -3,7 +3,6 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
-import InvestmentProductManager from "@/components/settings/InvestmentProductManager";
 import PageAccessManager from "@/components/settings/PageAccessManager";
 import UserExportButton from "@/components/admin/UserExportButton";
 import ArticleManager from "@/components/admin/ArticleManager";
@@ -75,15 +74,6 @@ export default function AdminConfig() {
                     className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
                 >
                     <ArticleManager />
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.15 }}
-                    className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
-                >
-                    <InvestmentProductManager />
                 </motion.div>
 
                 <motion.div
