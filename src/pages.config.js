@@ -67,7 +67,6 @@ export const PAGES = {
     "Advisor": Advisor,
     "Calculator": Calculator,
     "Dashboard": Dashboard,
-    "Investments": Investments,
     "NetWorth": NetWorth,
     "PrivacyPolicy": PrivacyPolicy,
     "Settings": Settings,

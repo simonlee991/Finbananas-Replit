@@ -10,6 +10,8 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Home from './pages/Home';
 import Articles from './pages/Articles';
 import ArticleView from './pages/ArticleView';
+import Investments from './pages/Investments';
+import { Navigate } from 'react-router-dom';
 
 const { Pages, Layout } = pagesConfig;
 
@@ -64,6 +66,12 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
+      <Route path="/sharemarket" element={
+        <LayoutWrapper currentPageName="Investments">
+          <Investments />
+        </LayoutWrapper>
+      } />
+      <Route path="/Investments" element={<Navigate to="/sharemarket" replace />} />
       <Route path="/Articles" element={
         <LayoutWrapper currentPageName="Articles">
           <Articles />

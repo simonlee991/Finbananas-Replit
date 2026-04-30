@@ -23,7 +23,7 @@ const navKeys = [
     { key: "nav_dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
     { key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
     { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
-    { key: "nav_investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
+    { key: "nav_investments", page: "Investments", path: "/sharemarket", icon: TrendingUp, requiresAuth: true },
     { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
     { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
     { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
@@ -34,7 +34,7 @@ const bottomTabKeys = [
     { key: "nav_dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
     { key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
     { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
-    { key: "nav_investments", page: "Investments", icon: TrendingUp, requiresAuth: true },
+    { key: "nav_investments", page: "Investments", path: "/sharemarket", icon: TrendingUp, requiresAuth: true },
     { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
     { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
     { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
@@ -189,7 +189,7 @@ export default function Layout({ children, currentPageName }) {
                             return (
                                 <Link
                                     key={item.name}
-                                    to={createPageUrl(item.page)}
+                                    to={item.path || createPageUrl(item.page)}
                                     className={`group flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${
                                         isActive
                                             ? "bg-emerald-50 text-emerald-700"
@@ -311,7 +311,7 @@ export default function Layout({ children, currentPageName }) {
                         return (
                             <Link
                                 key={item.name}
-                                to={createPageUrl(item.page)}
+                                to={item.path || createPageUrl(item.page)}
                                 className={`flex-1 flex flex-col items-center justify-center gap-1 select-none transition-colors ${
                                     isActive ? "text-emerald-600" : "text-slate-400"
                                 }`}
