@@ -7,7 +7,7 @@ const ALL_PAGES = [
     { name: "Dashboard", label: "Dashboard" },
     { name: "Transactions", label: "Transactions" },
     { name: "NetWorth", label: "Net Worth" },
-    { name: "Investments", label: "Investments" },
+    { name: "Investments", label: "Stocks" },
     { name: "Calculator", label: "Calculator" },
     { name: "Advisor", label: "Advisor" },
     { name: "Settings", label: "Settings" },
