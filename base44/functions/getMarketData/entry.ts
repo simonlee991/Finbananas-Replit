@@ -13,6 +13,21 @@ const INDICES = [
     { symbol: "^GDAXI", name: "DAX", region: "Germany" },
 ];
 
+// In-memory cache with 10-minute TTL
+const cache = new Map();
+const CACHE_TTL_MS = 10 * 60 * 1000;
+
+function cacheGet(key) {
+    const entry = cache.get(key);
+    if (!entry) return null;
+    if (Date.now() - entry.ts > CACHE_TTL_MS) { cache.delete(key); return null; }
+    return entry.data;
+}
+
+function cacheSet(key, data) {
+    cache.set(key, { data, ts: Date.now() });
+}
+
 const YF_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
     'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -71,6 +86,10 @@ Deno.serve(async (req) => {
         const { action, symbol, symbols, range = "1mo", interval = "1d" } = body;
 
         if (action === "indices") {
+            const cacheKey = "indices";
+            const cached = cacheGet(cacheKey);
+            if (cached) return Response.json(cached);
+
             const syms = INDICES.map(i => i.symbol);
             const quotes = await fetchYahooQuote(syms);
             const results = INDICES.map(idx => {
@@ -85,26 +104,44 @@ Deno.serve(async (req) => {
                     currency: q.currency || "USD",
                 };
             });
-            return Response.json({ indices: results });
+            const payload = { indices: results };
+            cacheSet(cacheKey, payload);
+            return Response.json(payload);
         }
 
         if (action === "search") {
             const { query } = body;
+            const cacheKey = `search:${query}`;
+            const cached = cacheGet(cacheKey);
+            if (cached) return Response.json(cached);
+
             const { cookie, crumb } = await getYahooCrumb();
             const url = `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(query)}&quotesCount=8&newsCount=0&enableFuzzyQuery=false&enableNavLinks=false&crumb=${encodeURIComponent(crumb)}`;
             const res = await fetch(url, { headers: { ...YF_HEADERS, 'Cookie': cookie } });
             const data = await res.json();
             const quotes = (data.quotes || []).filter(q => q.quoteType === 'EQUITY' || q.quoteType === 'ETF' || q.quoteType === 'INDEX');
-            return Response.json({ results: quotes.slice(0, 8) });
+            const payload = { results: quotes.slice(0, 8) };
+            cacheSet(cacheKey, payload);
+            return Response.json(payload);
         }
 
         if (action === "quote") {
             const syms = Array.isArray(symbols) ? symbols : [symbol];
+            const cacheKey = `quote:${syms.join(",")}`;
+            const cached = cacheGet(cacheKey);
+            if (cached) return Response.json(cached);
+
             const quotes = await fetchYahooQuote(syms);
-            return Response.json({ quotes });
+            const payload = { quotes };
+            cacheSet(cacheKey, payload);
+            return Response.json(payload);
         }
 
         if (action === "chart") {
+            const cacheKey = `chart:${symbol}:${range}`;
+            const cached = cacheGet(cacheKey);
+            if (cached) return Response.json(cached);
+
             const rangeMap = {
                 "1d": { range: "1d", interval: "5m" },
                 "1w": { range: "5d", interval: "60m" },
@@ -138,7 +175,7 @@ Deno.serve(async (req) => {
             const quotes = await fetchYahooQuote([symbol]);
             const q = quotes[0] || {};
 
-            return Response.json({
+            const payload = {
                 symbol,
                 meta: {
                     currency: meta.currency,
@@ -153,7 +190,9 @@ Deno.serve(async (req) => {
                 },
                 quote: q,
                 points,
-            });
+            };
+            cacheSet(cacheKey, payload);
+            return Response.json(payload);
         }
 
         if (action === "analysis") {
