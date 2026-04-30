@@ -41,8 +41,8 @@ const YF_HEADERS = {
 let yfCookie = null;
 let yfCrumb = null;
 
-async function getYahooCrumb() {
-    if (yfCookie && yfCrumb) return { cookie: yfCookie, crumb: yfCrumb };
+async function getYahooCrumb(force = false) {
+    if (!force && yfCookie && yfCrumb) return { cookie: yfCookie, crumb: yfCrumb };
     // Step 1: get cookie
     const cookieRes = await fetch('https://fc.yahoo.com', { headers: YF_HEADERS, redirect: 'follow' });
     const setCookie = cookieRes.headers.get('set-cookie') || '';
@@ -53,27 +53,48 @@ async function getYahooCrumb() {
         headers: { ...YF_HEADERS, 'Cookie': yfCookie }
     });
     yfCrumb = await crumbRes.text();
+    if (!yfCrumb || yfCrumb.includes('<')) {
+        // Invalid crumb response, clear and throw
+        yfCookie = null;
+        yfCrumb = null;
+        throw new Error('Failed to obtain Yahoo Finance crumb');
+    }
     return { cookie: yfCookie, crumb: yfCrumb };
 }
 
+async function fetchWithRetry(urlFn) {
+    try {
+        const { cookie, crumb } = await getYahooCrumb();
+        const url = urlFn(crumb);
+        const res = await fetch(url, { headers: { ...YF_HEADERS, 'Cookie': cookie } });
+        if (res.status === 401 || res.status === 403) {
+            // Crumb expired — force refresh and retry once
+            yfCookie = null; yfCrumb = null;
+            const { cookie: c2, crumb: cr2 } = await getYahooCrumb(true);
+            const res2 = await fetch(urlFn(cr2), { headers: { ...YF_HEADERS, 'Cookie': c2 } });
+            return res2;
+        }
+        return res;
+    } catch {
+        yfCookie = null; yfCrumb = null;
+        throw new Error('Yahoo Finance unavailable');
+    }
+}
+
 async function fetchYahooQuote(symbols) {
-    const { cookie, crumb } = await getYahooCrumb();
     const joined = symbols.join(',');
-    const url = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(joined)}&crumb=${encodeURIComponent(crumb)}&fields=regularMarketPrice,regularMarketChange,regularMarketChangePercent,shortName,longName,regularMarketDayHigh,regularMarketDayLow,regularMarketVolume,marketCap,fiftyTwoWeekHigh,fiftyTwoWeekLow,regularMarketOpen,regularMarketPreviousClose,currency,market`;
-    const res = await fetch(url, {
-        headers: { ...YF_HEADERS, 'Cookie': cookie }
-    });
+    const res = await fetchWithRetry(crumb =>
+        `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(joined)}&crumb=${encodeURIComponent(crumb)}&fields=regularMarketPrice,regularMarketChange,regularMarketChangePercent,shortName,longName,regularMarketDayHigh,regularMarketDayLow,regularMarketVolume,marketCap,fiftyTwoWeekHigh,fiftyTwoWeekLow,regularMarketOpen,regularMarketPreviousClose,currency,market`
+    );
     if (!res.ok) throw new Error(`Yahoo Finance error: ${res.status}`);
     const data = await res.json();
     return data.quoteResponse?.result || [];
 }
 
 async function fetchYahooChart(symbol, range, interval) {
-    const { cookie, crumb } = await getYahooCrumb();
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&includePrePost=false&crumb=${encodeURIComponent(crumb)}`;
-    const res = await fetch(url, {
-        headers: { ...YF_HEADERS, 'Cookie': cookie }
-    });
+    const res = await fetchWithRetry(crumb =>
+        `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}&includePrePost=false&crumb=${encodeURIComponent(crumb)}`
+    );
     if (!res.ok) throw new Error(`Yahoo chart error: ${res.status}`);
     const data = await res.json();
     return data.chart?.result?.[0] || null;
@@ -115,9 +136,9 @@ Deno.serve(async (req) => {
             const cached = cacheGet(cacheKey);
             if (cached) return Response.json(cached);
 
-            const { cookie, crumb } = await getYahooCrumb();
-            const url = `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(query)}&quotesCount=8&newsCount=0&enableFuzzyQuery=false&enableNavLinks=false&crumb=${encodeURIComponent(crumb)}`;
-            const res = await fetch(url, { headers: { ...YF_HEADERS, 'Cookie': cookie } });
+            const res = await fetchWithRetry(crumb =>
+                `https://query1.finance.yahoo.com/v1/finance/search?q=${encodeURIComponent(query)}&quotesCount=8&newsCount=0&enableFuzzyQuery=false&enableNavLinks=false&crumb=${encodeURIComponent(crumb)}`
+            );
             const data = await res.json();
             const quotes = (data.quotes || []).filter(q => q.quoteType === 'EQUITY' || q.quoteType === 'ETF' || q.quoteType === 'INDEX');
             const payload = { results: quotes.slice(0, 8) };
