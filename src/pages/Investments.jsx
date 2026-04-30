@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, TrendingUp, Sparkles, ChevronLeft } from "lucide-react";
+import { Plus, TrendingUp, Sparkles, ChevronLeft, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,6 +10,7 @@ import InvestmentCard from "@/components/investments/InvestmentCard";
 import InvestmentForm from "@/components/investments/InvestmentForm";
 import InvestmentRecommendations from "@/components/investments/InvestmentRecommendations";
 import PortfolioProjection from "@/components/investments/PortfolioProjection";
+import MarketsTab from "@/components/markets/MarketsTab";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
 import { convertCurrency, formatCurrency } from "@/components/utils/CurrencyConverter";
@@ -294,6 +295,10 @@ export default function Investments() {
                             <TabsTrigger value="projection">
                                 {t('investments_projection')}
                             </TabsTrigger>
+                            <TabsTrigger value="markets">
+                                <Globe className="h-4 w-4 mr-1" />
+                                Markets
+                            </TabsTrigger>
                         </TabsList>
                     </Tabs>
                     {activeTab === "portfolio" && (
@@ -376,6 +381,8 @@ export default function Investments() {
                         baseCurrency={baseCurrency}
                     />
                 )}
+
+                {activeTab === "markets" && <MarketsTab />}
             </div>
         </div>
     );
