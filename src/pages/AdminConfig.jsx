@@ -7,6 +7,7 @@ import InvestmentProductManager from "@/components/settings/InvestmentProductMan
 import PageAccessManager from "@/components/settings/PageAccessManager";
 import UserExportButton from "@/components/admin/UserExportButton";
 import ArticleManager from "@/components/admin/ArticleManager";
+import FinancialProductManager from "@/components/admin/FinancialProductManager";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function AdminConfig() {
@@ -83,6 +84,15 @@ export default function AdminConfig() {
                     className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
                 >
                     <InvestmentProductManager />
+                </motion.div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.17 }}
+                    className="bg-white rounded-2xl p-6 border border-slate-100 mb-6"
+                >
+                    <FinancialProductManager />
                 </motion.div>
 
                 <motion.div

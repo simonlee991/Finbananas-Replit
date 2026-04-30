@@ -1,0 +1,78 @@
+{
+  "name": "FinancialProduct",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Product name"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "personal_loan",
+        "credit_card",
+        "insurance",
+        "home_loan",
+        "trading_platform"
+      ],
+      "description": "Product category"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Financial institution or provider name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short product description"
+    },
+    "key_features": {
+      "type": "string",
+      "description": "Key features or highlights (one per line)"
+    },
+    "interest_rate": {
+      "type": "string",
+      "description": "Interest rate or fee info (e.g. 'From 3.5% p.a.')"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Provider logo URL"
+    },
+    "apply_url": {
+      "type": "string",
+      "description": "Link to apply or learn more"
+    },
+    "is_featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether to feature this product"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this product is visible"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "provider"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

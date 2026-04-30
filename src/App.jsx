@@ -11,6 +11,7 @@ import Home from './pages/Home';
 import Articles from './pages/Articles';
 import ArticleView from './pages/ArticleView';
 import Investments from './pages/Investments';
+import Products from './pages/Products';
 import { Navigate } from 'react-router-dom';
 
 const { Pages, Layout } = pagesConfig;
@@ -76,6 +77,11 @@ const AuthenticatedApp = () => {
       <Route path="/Articles" element={
         <LayoutWrapper currentPageName="Articles">
           <Articles />
+        </LayoutWrapper>
+      } />
+      <Route path="/products" element={
+        <LayoutWrapper currentPageName="Products">
+          <Products />
         </LayoutWrapper>
       } />
       <Route path="/Article/:slug" element={
