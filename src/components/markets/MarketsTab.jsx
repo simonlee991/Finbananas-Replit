@@ -5,23 +5,47 @@ import StockSearch from "./StockSearch";
 import FavoritesList from "./FavoritesList";
 import StockDetailPanel from "./StockDetailPanel";
 import { Star } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 const BOOKMARKS_KEY = "finbananas_market_bookmarks";
-
-function loadBookmarks() {
-    try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || "[]"); } catch { return []; }
-}
-
-function saveBookmarks(bm) {
-    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bm));
-}
 
 export default function MarketsTab() {
     const [indices, setIndices] = useState([]);
     const [loadingIndices, setLoadingIndices] = useState(true);
-    const [bookmarks, setBookmarks] = useState(loadBookmarks);
     const [selectedSymbol, setSelectedSymbol] = useState(null);
     const [selectedName, setSelectedName] = useState("");
+    const queryClient = useQueryClient();
+
+    // Check if user is logged in
+    const { data: user } = useQuery({
+        queryKey: ['currentUser'],
+        queryFn: () => base44.auth.me(),
+        retry: false
+    });
+
+    // Load favourites from DB if logged in, else localStorage
+    const { data: dbFavorites = [] } = useQuery({
+        queryKey: ['stockFavorites'],
+        queryFn: () => base44.entities.StockFavorite.list(),
+        enabled: !!user,
+    });
+
+    const localBookmarks = !user
+        ? (() => { try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || "[]"); } catch { return []; } })()
+        : [];
+
+    const bookmarks = user ? dbFavorites : localBookmarks;
+
+    // Mutations for DB
+    const addFavMutation = useMutation({
+        mutationFn: (stock) => base44.entities.StockFavorite.create({ symbol: stock.symbol, name: stock.name }),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['stockFavorites'] }),
+    });
+
+    const removeFavMutation = useMutation({
+        mutationFn: (id) => base44.entities.StockFavorite.delete(id),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['stockFavorites'] }),
+    });
 
     useEffect(() => {
         base44.functions.invoke("getMarketData", { action: "indices" }).then(res => {
@@ -31,12 +55,20 @@ export default function MarketsTab() {
     }, []);
 
     const handleToggleBookmark = (stock) => {
-        setBookmarks(prev => {
-            const exists = prev.some(b => b.symbol === stock.symbol);
-            const next = exists ? prev.filter(b => b.symbol !== stock.symbol) : [...prev, stock];
-            saveBookmarks(next);
-            return next;
-        });
+        if (user) {
+            const existing = dbFavorites.find(b => b.symbol === stock.symbol);
+            if (existing) {
+                removeFavMutation.mutate(existing.id);
+            } else {
+                addFavMutation.mutate(stock);
+            }
+        } else {
+            // Fallback: localStorage for guests
+            const current = (() => { try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || "[]"); } catch { return []; } })();
+            const exists = current.some(b => b.symbol === stock.symbol);
+            const next = exists ? current.filter(b => b.symbol !== stock.symbol) : [...current, stock];
+            localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(next));
+        }
     };
 
     const handleSelectSymbol = (symbol, name) => {
