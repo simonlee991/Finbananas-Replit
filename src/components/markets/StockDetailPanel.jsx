@@ -28,6 +28,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const [chartData, setChartData] = useState(null);
     const [loadingChart, setLoadingChart] = useState(false);
     const [aiDescription, setAiDescription] = useState(null);
+    const [aiLinks, setAiLinks] = useState([]);
     const [loadingAi, setLoadingAi] = useState(false);
     const panelRef = useRef(null);
 
@@ -40,17 +41,40 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const dragStartY = useRef(null);
     const isDragging = useRef(false);
 
-    // Scroll panel to top when symbol changes; fetch AI description
+    // Scroll panel to top when symbol changes; fetch AI description + links
     useEffect(() => {
         if (panelRef.current) panelRef.current.scrollTop = 0;
         y.set(0);
         setAiDescription(null);
         setLoadingAi(true);
         base44.integrations.Core.InvokeLLM({
-            prompt: `In exactly 40 words or fewer, write a concise one-paragraph description of the company or asset with ticker symbol "${symbol}" (${name}). Cover what it does, its industry, and why investors watch it. No fluff.`
+            prompt: `For ticker symbol "${symbol}" (${name}), return a JSON object with:
+1. "description": A 40-word or fewer one-paragraph description (what it does, industry, why investors watch it)
+2. "links": An array of relevant reference links. For ETFs include the prospectus link. For stocks include investor relations or SEC filing links (10-K or annual report). Each link object should have "label" (display text) and "url" (full URL). Return empty array if no links found.
+Return only valid JSON, no other text.`,
+            response_json_schema: {
+                type: "object",
+                properties: {
+                    description: { type: "string" },
+                    links: {
+                        type: "array",
+                        items: {
+                            type: "object",
+                            properties: {
+                                label: { type: "string" },
+                                url: { type: "string" }
+                            }
+                        }
+                    }
+                }
+            }
         }).then(res => {
-            setAiDescription(typeof res === "string" ? res : res?.text || null);
-        }).catch(() => setAiDescription(null))
+            setAiDescription(res?.description || null);
+            setAiLinks(res?.links || []);
+        }).catch(() => {
+            setAiDescription(null);
+            setAiLinks([]);
+        })
           .finally(() => setLoadingAi(false));
     }, [symbol]);
 
@@ -248,16 +272,36 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                         )}
                     </div>
 
-                    {/* AI Description */}
+                    {/* AI Description + Links */}
                     {loadingAi ? (
-                        <div className="space-y-1.5">
-                            <Skeleton className="h-3 w-full rounded" />
-                            <Skeleton className="h-3 w-5/6 rounded" />
+                        <div className="space-y-2">
+                            <div className="space-y-1.5">
+                                <Skeleton className="h-3 w-full rounded" />
+                                <Skeleton className="h-3 w-5/6 rounded" />
+                            </div>
+                            <Skeleton className="h-8 w-32 rounded" />
                         </div>
                     ) : aiDescription ? (
-                        <div className="flex items-start gap-2">
-                            <span className="text-xs font-semibold text-emerald-600 shrink-0 mt-0.5">AI</span>
-                            <p className="text-sm text-slate-500 leading-relaxed">{aiDescription}</p>
+                        <div className="space-y-3">
+                            <div className="flex items-start gap-2">
+                                <span className="text-xs font-semibold text-emerald-600 shrink-0 mt-0.5">AI</span>
+                                <p className="text-sm text-slate-500 leading-relaxed">{aiDescription}</p>
+                            </div>
+                            {aiLinks.length > 0 && (
+                                <div className="flex flex-wrap gap-2">
+                                    {aiLinks.map((link, idx) => (
+                                        <a
+                                            key={idx}
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-xs font-medium text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-md transition-colors"
+                                        >
+                                            {link.label} ↗
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     ) : null}
                 </div>
