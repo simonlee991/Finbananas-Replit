@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { X, ExternalLink, TrendingUp, TrendingDown, Star, Loader2 } from "lucide-react";
+import { X, TrendingUp, TrendingDown, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -23,9 +23,7 @@ function CustomTooltip({ active, payload, label }) {
 export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleBookmark, onClose }) {
     const [range, setRange] = useState("1mo");
     const [chartData, setChartData] = useState(null);
-    const [analysis, setAnalysis] = useState(null);
     const [loadingChart, setLoadingChart] = useState(false);
-    const [loadingAnalysis, setLoadingAnalysis] = useState(false);
 
     useEffect(() => {
         setLoadingChart(true);
@@ -35,15 +33,6 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
             setLoadingChart(false);
         }).catch(() => setLoadingChart(false));
     }, [symbol, range]);
-
-    useEffect(() => {
-        setLoadingAnalysis(true);
-        setAnalysis(null);
-        base44.functions.invoke("getMarketData", { action: "analysis", symbol }).then(res => {
-            setAnalysis(res.data);
-            setLoadingAnalysis(false);
-        }).catch(() => setLoadingAnalysis(false));
-    }, [symbol]);
 
     const points = (chartData?.points || []).map(p => ({
         ...p,
@@ -62,7 +51,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const last = points[points.length - 1]?.close;
     const isUp = last != null && first != null ? last >= first : true;
     const meta = chartData?.meta || {};
-    const quote = analysis?.quote || {};
+    const quote = chartData?.quote || meta;
 
     return (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onClose}>
@@ -161,40 +150,12 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                         </div>
                     )}
 
-                    {/* AI Analysis */}
-                    <div>
-                        <h3 className="font-semibold text-slate-800 mb-2">AI Analysis</h3>
-                        {loadingAnalysis ? (
-                            <div className="space-y-2">
-                                <Skeleton className="h-4 w-full" />
-                                <Skeleton className="h-4 w-5/6" />
-                                <Skeleton className="h-4 w-4/6" />
-                            </div>
-                        ) : (
-                            <p className="text-sm text-slate-600 leading-relaxed">{analysis?.analysis || "Analysis unavailable."}</p>
-                        )}
-                    </div>
-
-                    {/* Financial report links */}
-                    {analysis?.links && (
-                        <div>
-                            <h3 className="font-semibold text-slate-800 mb-2">Financial Reports & Research</h3>
-                            <div className="flex flex-wrap gap-2">
-                                {analysis.links.map(link => (
-                                    <a
-                                        key={link.label}
-                                        href={link.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm text-slate-700 font-medium transition-colors"
-                                    >
-                                        <ExternalLink className="h-3.5 w-3.5" />
-                                        {link.label}
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-                    )}
+                    {/* Description */}
+                    {meta.longName || meta.shortName ? (
+                        <p className="text-sm text-slate-500 leading-relaxed">
+                            {meta.longName || meta.shortName} — traded on {meta.exchangeName || meta.fullExchangeName || "exchange"}{meta.currency ? ` in ${meta.currency}` : ""}.
+                        </p>
+                    ) : null}
                 </div>
             </div>
         </div>

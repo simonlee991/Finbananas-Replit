@@ -134,16 +134,24 @@ Deno.serve(async (req) => {
                 volume: volumes[i],
             })).filter(p => p.close != null);
 
+            // Also fetch quote for key stats
+            const quotes = await fetchYahooQuote([symbol]);
+            const q = quotes[0] || {};
+
             return Response.json({
                 symbol,
                 meta: {
                     currency: meta.currency,
                     exchangeName: meta.exchangeName,
+                    fullExchangeName: meta.fullExchangeName,
+                    longName: meta.longName,
+                    shortName: meta.shortName || q.shortName,
                     regularMarketPrice: meta.regularMarketPrice,
                     previousClose: meta.chartPreviousClose,
                     fiftyTwoWeekHigh: meta.fiftyTwoWeekHigh,
                     fiftyTwoWeekLow: meta.fiftyTwoWeekLow,
                 },
+                quote: q,
                 points,
             });
         }
