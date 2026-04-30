@@ -1,15 +1,17 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { X, TrendingUp, TrendingDown, Star } from "lucide-react";
+import { X, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { Skeleton } from "@/components/ui/skeleton";
+import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "framer-motion";
 import {
     LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
 } from "recharts";
 import { format } from "date-fns";
 
 const RANGES = ["1d", "1w", "1mo", "3mo", "1y", "5y"];
+const DISMISS_THRESHOLD = 120; // px dragged down to dismiss
 
 function CustomTooltip({ active, payload, label }) {
     if (!active || !payload?.length) return null;
@@ -26,28 +28,55 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const [chartData, setChartData] = useState(null);
     const [loadingChart, setLoadingChart] = useState(false);
     const panelRef = useRef(null);
+
+    // Motion value for drag offset (y)
+    const y = useMotionValue(0);
+    // Fade backdrop as panel is dragged down
+    const backdropOpacity = useTransform(y, [0, DISMISS_THRESHOLD * 2], [1, 0]);
+
+    // Touch drag state
     const dragStartY = useRef(null);
+    const isDragging = useRef(false);
 
     // Scroll panel to top when symbol changes
     useEffect(() => {
-        if (panelRef.current) {
-            panelRef.current.scrollTop = 0;
-        }
+        if (panelRef.current) panelRef.current.scrollTop = 0;
+        // Reset drag position on new symbol
+        y.set(0);
     }, [symbol]);
 
-    // Swipe-down-to-close: only trigger if panel is scrolled to top
     const handleTouchStart = (e) => {
+        // Only initiate drag when panel is scrolled to the top
         if (panelRef.current?.scrollTop === 0) {
             dragStartY.current = e.touches[0].clientY;
+            isDragging.current = false;
         } else {
             dragStartY.current = null;
         }
     };
-    const handleTouchEnd = (e) => {
+
+    const handleTouchMove = (e) => {
         if (dragStartY.current == null) return;
-        const delta = e.changedTouches[0].clientY - dragStartY.current;
-        if (delta > 60) onClose();
+        const delta = e.touches[0].clientY - dragStartY.current;
+        if (delta > 5) isDragging.current = true;
+        if (isDragging.current) {
+            // Allow dragging down freely, resist dragging up
+            const clamped = delta < 0 ? delta * 0.2 : delta;
+            y.set(clamped);
+        }
+    };
+
+    const handleTouchEnd = () => {
+        if (dragStartY.current == null) return;
         dragStartY.current = null;
+        if (y.get() >= DISMISS_THRESHOLD) {
+            // Animate out then close
+            animate(y, window.innerHeight, { duration: 0.25, ease: "easeIn" }).then(onClose);
+        } else {
+            // Snap back
+            animate(y, 0, { type: "spring", stiffness: 400, damping: 30 });
+        }
+        isDragging.current = false;
     };
 
     useEffect(() => {
@@ -75,8 +104,6 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const meta = chartData?.meta || {};
     const quote = chartData?.quote || meta;
 
-    // For 1d range, use the official regularMarketChangePercent from the quote (same as index cards)
-    // For other ranges, compute from chart points
     const first = points[0]?.close;
     const last = points[points.length - 1]?.close;
     const use1dQuote = range === "1d" && quote.regularMarketChangePercent != null;
@@ -87,20 +114,33 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
 
     return createPortal(
         <div className="fixed inset-0 z-50 flex items-end justify-center pointer-events-none">
-            {/* dim the entire viewport including header */}
-            <div className="absolute inset-0 bg-black/40 pointer-events-auto" onClick={onClose} />
-            <div
+            {/* Dimmed backdrop — fades as panel is dragged down */}
+            <motion.div
+                className="absolute inset-0 bg-black/40 pointer-events-auto"
+                style={{ opacity: backdropOpacity }}
+                onClick={onClose}
+            />
+
+            {/* Panel — slides up on enter, follows finger on drag */}
+            <motion.div
                 ref={panelRef}
                 className="relative bg-white w-full sm:max-w-2xl rounded-t-2xl h-[92vh] overflow-y-auto flex flex-col pointer-events-auto"
+                style={{ y }}
+                initial={{ y: "100%" }}
+                animate={{ y: 0 }}
+                exit={{ y: "100%" }}
+                transition={{ type: "spring", stiffness: 350, damping: 35 }}
                 onClick={e => e.stopPropagation()}
                 onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
             >
-                {/* drag handle */}
+                {/* Drag handle */}
                 <div className="flex justify-center pt-3 pb-1 shrink-0">
                     <div className="w-10 h-1 rounded-full bg-slate-300" />
                 </div>
-                {/* Header — always same height */}
+
+                {/* Header */}
                 <div className="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-start justify-between z-10 shrink-0">
                     <div>
                         <div className="flex items-center gap-2">
@@ -112,7 +152,6 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                         <p className="text-sm text-slate-500">{name}</p>
                     </div>
                     <div className="flex items-center gap-3">
-                        {/* Price block — always reserve space */}
                         <div className="text-right">
                             {loadingChart || meta.regularMarketPrice == null ? (
                                 <>
@@ -153,7 +192,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                         ))}
                     </div>
 
-                    {/* Chart — fixed height always */}
+                    {/* Chart */}
                     <div className="h-48">
                         {loadingChart ? (
                             <Skeleton className="h-48 w-full rounded-xl" />
@@ -172,7 +211,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                         )}
                     </div>
 
-                    {/* Key stats — always reserve space for 8 cells */}
+                    {/* Key stats */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         {loadingChart ? (
                             Array.from({ length: 8 }).map((_, i) => (
@@ -209,7 +248,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                         </p>
                     ) : null}
                 </div>
-            </div>
+            </motion.div>
         </div>,
         document.body
     );
