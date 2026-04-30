@@ -72,10 +72,6 @@ export default function MarketsTab() {
     };
 
     const handleSelectSymbol = (symbol, name) => {
-        // Scroll to top immediately so the fixed overlay is fully visible on mobile
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        const mainContainer = document.querySelector('main');
-        if (mainContainer) mainContainer.scrollTop = 0;
         setSelectedSymbol(symbol);
         setSelectedName(name);
     };

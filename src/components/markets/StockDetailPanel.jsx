@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X, TrendingUp, TrendingDown, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
@@ -26,13 +27,8 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const [loadingChart, setLoadingChart] = useState(false);
     const panelRef = useRef(null);
 
-    // On mobile, scroll the main content container to top so the panel is fully visible
+    // Scroll panel to top when symbol changes
     useEffect(() => {
-        const mainContainer = document.querySelector('main');
-        if (mainContainer) {
-            mainContainer.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-        // Also scroll the panel itself to top when symbol changes
         if (panelRef.current) {
             panelRef.current.scrollTop = 0;
         }
@@ -73,7 +69,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
         : (first != null && last != null ? ((last - first) / first) * 100 : null);
     const isUp = use1dQuote ? quote.regularMarketChangePercent >= 0 : (last != null && first != null ? last >= first : true);
 
-    return (
+    return createPortal(
         <div className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onClose}>
             <div
                 ref={panelRef}
@@ -179,6 +175,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
                     ) : null}
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 }
