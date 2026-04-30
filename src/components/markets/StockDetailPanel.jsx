@@ -26,6 +26,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const [chartData, setChartData] = useState(null);
     const [loadingChart, setLoadingChart] = useState(false);
     const panelRef = useRef(null);
+    const dragStartY = useRef(null);
 
     // Scroll panel to top when symbol changes
     useEffect(() => {
@@ -33,6 +34,21 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
             panelRef.current.scrollTop = 0;
         }
     }, [symbol]);
+
+    // Swipe-down-to-close: only trigger if panel is scrolled to top
+    const handleTouchStart = (e) => {
+        if (panelRef.current?.scrollTop === 0) {
+            dragStartY.current = e.touches[0].clientY;
+        } else {
+            dragStartY.current = null;
+        }
+    };
+    const handleTouchEnd = (e) => {
+        if (dragStartY.current == null) return;
+        const delta = e.changedTouches[0].clientY - dragStartY.current;
+        if (delta > 60) onClose();
+        dragStartY.current = null;
+    };
 
     useEffect(() => {
         setLoadingChart(true);
@@ -70,12 +86,20 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const isUp = use1dQuote ? quote.regularMarketChangePercent >= 0 : (last != null && first != null ? last >= first : true);
 
     return createPortal(
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4" onClick={onClose}>
+        <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center pointer-events-none" style={{ top: 'calc(env(safe-area-inset-top) + 56px)' }}>
+            {/* dim only the area behind the panel, not the header */}
+            <div className="absolute inset-0 bg-black/30 pointer-events-auto" onClick={onClose} />
             <div
                 ref={panelRef}
-                className="bg-white w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl h-[92vh] sm:h-auto sm:max-h-[92vh] overflow-y-auto flex flex-col"
+                className="relative bg-white w-full sm:max-w-2xl rounded-t-2xl h-full overflow-y-auto flex flex-col pointer-events-auto"
                 onClick={e => e.stopPropagation()}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
             >
+                {/* drag handle */}
+                <div className="flex justify-center pt-3 pb-1 shrink-0">
+                    <div className="w-10 h-1 rounded-full bg-slate-300" />
+                </div>
                 {/* Header — always same height */}
                 <div className="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-start justify-between z-10 shrink-0">
                     <div>
