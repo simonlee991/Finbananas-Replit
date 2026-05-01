@@ -95,12 +95,22 @@ export default function Products() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     {product.logo_url ? (
-                      <img src={product.logo_url} alt={product.provider} className="h-10 w-10 rounded-lg object-contain border border-slate-100" />
-                    ) : (
-                      <div className="h-10 w-10 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 font-bold text-sm">
-                        {product.provider?.[0]}
-                      </div>
-                    )}
+                      <img
+                        src={product.logo_url}
+                        alt={product.provider}
+                        className="h-10 w-10 rounded-lg object-contain border border-slate-100"
+                        onError={e => {
+                          e.target.style.display = 'none';
+                          e.target.nextSibling.style.display = 'flex';
+                        }}
+                      />
+                    ) : null}
+                    <div
+                      className="h-10 w-10 rounded-lg bg-slate-100 items-center justify-center text-slate-500 font-bold text-sm flex-shrink-0"
+                      style={{ display: product.logo_url ? 'none' : 'flex' }}
+                    >
+                      {product.provider?.[0]}
+                    </div>
                     <div>
                       <p className="font-semibold text-slate-900 text-sm leading-tight">{product.name}</p>
                       <p className="text-xs text-slate-400">{product.provider}</p>
