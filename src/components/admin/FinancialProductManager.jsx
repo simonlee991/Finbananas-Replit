@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { Plus, Pencil, Trash2, X, Check, Star } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Check, Star, Upload, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -28,7 +28,18 @@ const EMPTY_FORM = {
 
 function ProductForm({ initial, onSave, onCancel }) {
   const [form, setForm] = useState(initial || EMPTY_FORM);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef(null);
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+
+  const handleLogoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    set("logo_url", file_url);
+    setUploading(false);
+  };
 
   return (
     <div className="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
@@ -70,8 +81,22 @@ function ProductForm({ initial, onSave, onCancel }) {
           />
         </div>
         <div>
-          <label className="text-xs font-medium text-slate-600 mb-1 block">Logo URL</label>
-          <Input value={form.logo_url} onChange={e => set("logo_url", e.target.value)} placeholder="https://..." />
+          <label className="text-xs font-medium text-slate-600 mb-1 block">Logo</label>
+          <div className="flex items-center gap-2">
+            {form.logo_url && (
+              <img src={form.logo_url} alt="logo" className="h-9 w-9 rounded object-contain border border-slate-200 flex-shrink-0" />
+            )}
+            <Input
+              value={form.logo_url}
+              onChange={e => set("logo_url", e.target.value)}
+              placeholder="https://... or upload →"
+              className="flex-1"
+            />
+            <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleLogoUpload} />
+            <Button type="button" variant="outline" size="sm" className="flex-shrink-0" onClick={() => fileInputRef.current?.click()} disabled={uploading}>
+              {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+            </Button>
+          </div>
         </div>
         <div>
           <label className="text-xs font-medium text-slate-600 mb-1 block">Apply / Learn More URL</label>
