@@ -6,7 +6,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import MortgageCalculator from "@/components/calculator/MortgageCalculator";
 import MortgageRepaymentCalculator from "@/components/calculator/MortgageRepaymentCalculator";
 import CompoundInterestCalculator from "@/components/calculator/CompoundInterestCalculator";
-import DebtPayoffCalculator from "@/components/calculator/DebtPayoffCalculator";
+import PersonalLoanCalculator from "@/components/calculator/PersonalLoanCalculator";
 import RentalYieldCalculator from "@/components/calculator/RentalYieldCalculator";
 import FIRECalculator from "@/components/calculator/FIRECalculator";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -134,7 +134,7 @@ export default function Calculator() {
                     {activeCalc === "mortgage" && <MortgageCalculator />}
                     {activeCalc === "repayment" && <MortgageRepaymentCalculator />}
                     {activeCalc === "compound" && <CompoundInterestCalculator />}
-                    {activeCalc === "debt" && <DebtPayoffCalculator />}
+                    {activeCalc === "debt" && <PersonalLoanCalculator />}
                     {activeCalc === "rental" && <RentalYieldCalculator />}
                     {activeCalc === "fire" && <FIRECalculator />}
                 </motion.div>
