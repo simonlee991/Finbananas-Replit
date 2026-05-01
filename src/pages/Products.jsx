@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const CATEGORIES = [
-  { key: "all", label: "All Products", icon: Star },
   { key: "personal_loan", label: "Personal Loan", icon: Banknote },
   { key: "credit_card", label: "Credit Card", icon: CreditCard },
   { key: "insurance", label: "Insurance", icon: Shield },
@@ -24,16 +23,14 @@ const CATEGORY_COLORS = {
 };
 
 export default function Products() {
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("personal_loan");
 
   const { data: products = [], isLoading } = useQuery({
     queryKey: ["financialProducts"],
     queryFn: () => base44.entities.FinancialProduct.filter({ is_active: true }),
   });
 
-  const filtered = activeCategory === "all"
-    ? products
-    : products.filter(p => p.category === activeCategory);
+  const filtered = products.filter(p => p.category === activeCategory);
 
   const featured = filtered.filter(p => p.is_featured);
   const regular = filtered.filter(p => !p.is_featured);
