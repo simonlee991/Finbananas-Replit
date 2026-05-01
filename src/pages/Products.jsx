@@ -1,9 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
 import { CreditCard, Shield, Home, TrendingUp, Banknote, ExternalLink, Star } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const CATEGORIES = [
@@ -24,19 +23,13 @@ const CATEGORY_COLORS = {
 };
 
 export default function Products() {
-  const [activeCategory, setActiveCategory] = useState("all");
-
   const { data: products = [], isLoading } = useQuery({
     queryKey: ["financialProducts"],
     queryFn: () => base44.entities.FinancialProduct.filter({ is_active: true }),
   });
 
-  const filtered = activeCategory === "all"
-    ? products
-    : products.filter(p => p.category === activeCategory);
-
-  const featured = filtered.filter(p => p.is_featured);
-  const regular = filtered.filter(p => !p.is_featured);
+  const featured = products.filter(p => p.is_featured);
+  const regular = products.filter(p => !p.is_featured);
   const display = [...featured, ...regular];
 
   return (
@@ -47,28 +40,6 @@ export default function Products() {
           <h1 className="text-3xl font-bold text-slate-900 mb-1">Financial Products</h1>
           <p className="text-slate-500">Compare and explore financial products tailored for you</p>
         </motion.div>
-
-        {/* Category Tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-2 mb-8 scrollbar-hide">
-          {CATEGORIES.map((cat) => {
-            const Icon = cat.icon;
-            const isActive = activeCategory === cat.key;
-            return (
-              <button
-                key={cat.key}
-                onClick={() => setActiveCategory(cat.key)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm whitespace-nowrap transition-all border ${
-                  isActive
-                    ? "bg-slate-900 text-white border-slate-900"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
 
         {/* Product Grid */}
         {isLoading ? (
