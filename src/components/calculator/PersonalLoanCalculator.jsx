@@ -4,8 +4,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AlertCircle } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from "recharts";
+import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
+import { formatCurrency } from "@/components/utils/CurrencyConverter";
 
 export default function PersonalLoanCalculator() {
+    const { baseCurrency } = useBaseCurrency();
     const [loanAmount, setLoanAmount] = useState(10000);
     const [interestRate, setInterestRate] = useState(5);
     const [tenureYears, setTenureYears] = useState(3);
@@ -32,7 +35,7 @@ export default function PersonalLoanCalculator() {
         };
     }, [loanAmount, interestRate, tenureYears]);
 
-    const fmt = (n) => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmt = (n) => formatCurrency(n, baseCurrency);
 
     const pieData = results ? [
         { name: "Principal", value: results.principal },
@@ -45,12 +48,15 @@ export default function PersonalLoanCalculator() {
         <Card className="bg-white shadow-sm">
             <CardHeader>
                 <CardTitle className="text-xl text-slate-900">Personal Loan Calculator</CardTitle>
-                <p className="text-sm text-slate-500">Calculate your monthly repayment based on loan amount, interest rate, and tenure.</p>
+                <p className="text-sm text-slate-500 mt-1">
+                    Calculate your monthly repayment based on loan amount, interest rate, and tenure.
+                    <span className="block mt-1 text-slate-600">💡 You borrow {formatCurrency(loanAmount || 10000, baseCurrency)} at {interestRate || 5}% interest over {tenureYears || 3} years.</span>
+                </p>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
-                        <Label>Loan Amount</Label>
+                        <Label>Loan Amount ({baseCurrency})</Label>
                         <Input
                             type="number"
                             value={loanAmount}
