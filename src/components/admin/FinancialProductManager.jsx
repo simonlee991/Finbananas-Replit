@@ -22,6 +22,7 @@ const EMPTY_FORM = {
   interest_rate: "",
   logo_url: "",
   apply_url: "",
+  whatsapp_number: "",
   is_featured: false,
   is_active: true,
 };
@@ -101,6 +102,10 @@ function ProductForm({ initial, onSave, onCancel }) {
         <div>
           <label className="text-xs font-medium text-slate-600 mb-1 block">Apply / Learn More URL</label>
           <Input value={form.apply_url} onChange={e => set("apply_url", e.target.value)} placeholder="https://..." />
+        </div>
+        <div>
+          <label className="text-xs font-medium text-slate-600 mb-1 block">WhatsApp Number</label>
+          <Input value={form.whatsapp_number || ""} onChange={e => set("whatsapp_number", e.target.value)} placeholder="e.g. 60123456789" />
         </div>
       </div>
 

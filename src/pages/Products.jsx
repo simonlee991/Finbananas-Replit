@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { motion } from "framer-motion";
-import { CreditCard, Shield, Home, TrendingUp, Banknote, ExternalLink, Star } from "lucide-react";
+import { CreditCard, Shield, Home, TrendingUp, Banknote, ExternalLink, Star, MessageCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -142,18 +142,26 @@ export default function Products() {
                   </ul>
                 )}
 
-                {product.apply_url && (
-                  <a
-                    href={product.apply_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto"
-                  >
-                    <Button size="sm" className="w-full gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs">
-                      Learn More <ExternalLink className="h-3 w-3" />
-                    </Button>
-                  </a>
-                )}
+                <div className="mt-auto flex flex-col gap-2">
+                  {product.apply_url && (
+                    <a href={product.apply_url} target="_blank" rel="noopener noreferrer">
+                      <Button size="sm" className="w-full gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs">
+                        Learn More <ExternalLink className="h-3 w-3" />
+                      </Button>
+                    </a>
+                  )}
+                  {product.whatsapp_number && (
+                    <a
+                      href={`https://wa.me/${product.whatsapp_number.replace(/\D/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button size="sm" variant="outline" className="w-full gap-1.5 border-green-500 text-green-600 hover:bg-green-50 text-xs">
+                        <MessageCircle className="h-3 w-3" /> WhatsApp Us
+                      </Button>
+                    </a>
+                  )}
+                </div>
               </motion.div>
             ))}
           </div>

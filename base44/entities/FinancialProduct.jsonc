@@ -41,6 +41,10 @@
       "type": "string",
       "description": "Link to apply or learn more"
     },
+    "whatsapp_number": {
+      "type": "string",
+      "description": "WhatsApp number for enquiries (e.g. 60123456789)"
+    },
     "is_featured": {
       "type": "boolean",
       "default": false,
