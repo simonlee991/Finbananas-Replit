@@ -104,7 +104,7 @@ export default function FinancialProductManager() {
   const queryClient = useQueryClient();
   const [adding, setAdding] = useState(false);
   const [editingId, setEditingId] = useState(null);
-  const [filterCat, setFilterCat] = useState("all");
+  const [filterCat, setFilterCat] = useState("personal_loan");
 
   const { data: products = [], isLoading } = useQuery({
     queryKey: ["financialProductsAdmin"],
@@ -126,7 +126,7 @@ export default function FinancialProductManager() {
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["financialProductsAdmin"] }); queryClient.invalidateQueries({ queryKey: ["financialProducts"] }); },
   });
 
-  const filtered = filterCat === "all" ? products : products.filter(p => p.category === filterCat);
+  const filtered = products.filter(p => p.category === filterCat);
 
   return (
     <div>
@@ -148,7 +148,7 @@ export default function FinancialProductManager() {
 
       {/* Filter tabs */}
       <div className="flex gap-2 overflow-x-auto mb-4 pb-1">
-        {[{ key: "all", label: "All" }, ...CATEGORIES].map(c => (
+        {CATEGORIES.map(c => (
           <button
             key={c.key}
             onClick={() => setFilterCat(c.key)}
