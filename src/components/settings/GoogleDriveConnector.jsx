@@ -55,7 +55,19 @@ export default function GoogleDriveConnector() {
       const timer = setInterval(() => {
         if (!popup || popup.closed) {
           clearInterval(timer);
-          setTimeout(checkConnection, 500);
+          setTimeout(async () => {
+            // Create folder structure after successful connection
+            try {
+              const response = await base44.functions.invoke('createGoogleDriveFolderStructure', {});
+              if (response.data.success) {
+                setFolderId(response.data.finBananasFolderId);
+                setIsConnected(true);
+              }
+            } catch (error) {
+              console.error('Failed to create folder structure:', error);
+              checkConnection();
+            }
+          }, 500);
         }
       }, 500);
     } catch (error) {
@@ -103,7 +115,7 @@ export default function GoogleDriveConnector() {
           <Check className="h-4 w-4 text-green-600" />
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="outline" size="sm" disabled={isDisconnecting}>
+              <Button variant="outline" size="sm" disabled={isDisconnecting} className="text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200">
                 {isDisconnecting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                 Disable
               </Button>
@@ -132,7 +144,7 @@ export default function GoogleDriveConnector() {
           </AlertDialog>
         </div>
       ) : (
-        <Button size="sm" onClick={handleConnect}>
+        <Button size="sm" onClick={handleConnect} className="bg-green-600 hover:bg-green-700">
           Connect
         </Button>
       )}
