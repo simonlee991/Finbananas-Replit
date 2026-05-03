@@ -66,6 +66,44 @@ export default function Dashboard() {
         staleTime: 2 * 60 * 1000
     });
 
+    // My Stocks: fetch holdings + live quotes
+    const { data: holdings = [] } = useQuery({
+        queryKey: ["stockHoldings"],
+        queryFn: () => base44.entities.StockHolding.list(),
+        enabled: !!currentUser?.email,
+        staleTime: 60 * 1000,
+    });
+
+    const [stockQuotes, setStockQuotes] = useState({});
+    const [fxRates, setFxRates] = useState(null);
+
+    useEffect(() => {
+        getExchangeRates().then(setFxRates).catch(() => {});
+    }, []);
+
+    useEffect(() => {
+        if (!holdings.length) return;
+        base44.functions.invoke("getMarketData", {
+            action: "quote",
+            symbols: holdings.map(h => h.symbol),
+        }).then(res => {
+            const map = {};
+            (res.data?.quotes || []).forEach(q => { map[q.symbol] = q; });
+            setStockQuotes(map);
+        }).catch(() => {});
+    }, [holdings.map(h => h.symbol).join(",")]);
+
+    const totalStocksValue = useMemo(() => {
+        if (!fxRates || !baseCurrency) return 0;
+        return holdings.reduce((sum, h) => {
+            const q = stockQuotes[h.symbol];
+            if (!q) return sum;
+            const fromCurrency = q.currency || h.currency || "USD";
+            if (fromCurrency === baseCurrency) return sum + q.regularMarketPrice * h.quantity;
+            return sum + (q.regularMarketPrice * h.quantity / (fxRates[fromCurrency] || 1)) * (fxRates[baseCurrency] || 1);
+        }, 0);
+    }, [holdings, stockQuotes, fxRates, baseCurrency]);
+
     const isLoading = loadingTx || loadingAssets || loadingLiab || currencyLoading;
 
     // Calculate metrics - memoized
@@ -137,13 +175,17 @@ export default function Dashboard() {
                     .filter(tx => tx.type === "expense")
                     .reduce((sum, tx) => sum + tx.amountBase, 0);
 
-                const totalAssets = assetsConverted.reduce((sum, a) => sum + (a.valueBase || 0), 0);
+                const assetsBaseTotal = assetsConverted.reduce((sum, a) => sum + (a.valueBase || 0), 0);
+                const totalAssets = assetsBaseTotal + totalStocksValue;
                 const totalLiabilities = liabilitiesConverted.reduce((sum, l) => sum + (l.balanceBase || 0), 0);
 
                 // Build per-item base equivalents for AssetLiabilityChart
                 const baseEquivalents = {};
                 assetsConverted.forEach(a => { baseEquivalents[`asset_${a.id}`] = a.valueBase || 0; });
                 liabilitiesConverted.forEach(l => { baseEquivalents[`liability_${l.id}`] = l.balanceBase || 0; });
+                if (totalStocksValue > 0) {
+                    baseEquivalents[`asset___my_stocks__`] = totalStocksValue;
+                }
 
                 // Expense breakdown in base currency
                 const expenseByCategory = allTxConverted
@@ -171,7 +213,7 @@ export default function Dashboard() {
         }
 
         convertAllToBaseCurrency();
-    }, [transactions, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, assets, liabilities, isLoading, baseCurrency]);
+    }, [transactions, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, assets, liabilities, isLoading, baseCurrency, totalStocksValue]);
 
     const { monthlyIncome, monthlyExpenses, lastMonthExpenses, totalAssets, totalLiabilities, expenseByCategory, baseEquivalents } = convertedData;
 
@@ -287,20 +329,20 @@ export default function Dashboard() {
                                     {formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}
                                 </p>
                                 <div className="space-y-2">
-                                    {assets.slice(0, 3).map(asset => (
+                                    {[...assets, ...(totalStocksValue > 0 ? [{ id: "__my_stocks__", name: "My Stocks", currency: baseCurrency }] : [])].slice(0, 3).map(asset => (
                                         <div key={asset.id} className="flex justify-between text-sm">
                                             <span className="text-slate-600">{asset.name}</span>
                                             <span className="font-medium text-slate-500">{asset.currency || "SGD"}</span>
                                         </div>
                                     ))}
-                                    {assets.length > 3 && (
+                                    {(assets.length + (totalStocksValue > 0 ? 1 : 0)) > 3 && (
                                         <Button
                                             variant="ghost"
                                             size="sm"
                                             onClick={() => setShowAssetsDialog(true)}
                                             className="w-full mt-2 text-xs text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                                         >
-                                            {t('dashboard_show_all_assets')} {assets.length} {t('dashboard_assets_label')}
+                                            {t('dashboard_show_all_assets')} {assets.length + (totalStocksValue > 0 ? 1 : 0)} {t('dashboard_assets_label')}
                                         </Button>
                                     )}
                                 </div>
@@ -357,7 +399,7 @@ export default function Dashboard() {
                             totalAssets={totalAssets}
                             totalLiabilities={totalLiabilities}
                             formatCurrency={(value) => formatCurrency(value, baseCurrency)}
-                            assets={assets}
+                            assets={[...assets, ...(totalStocksValue > 0 ? [{ id: "__my_stocks__", name: "My Stocks", type: "investments", currency: baseCurrency }] : [])]}
                             liabilities={liabilities}
                             baseEquivalents={baseEquivalents}
                         />
@@ -373,7 +415,7 @@ export default function Dashboard() {
                         <DialogTitle>{t('dashboard_all_assets')}</DialogTitle>
                     </DialogHeader>
                     <div className="space-y-3 mt-4">
-                        {assets.map(asset => (
+                        {[...assets, ...(totalStocksValue > 0 ? [{ id: "__my_stocks__", name: "My Stocks", type: "investments", value: totalStocksValue, currency: baseCurrency }] : [])].map(asset => (
                             <div key={asset.id} className="flex justify-between items-start p-3 bg-slate-50 rounded-lg">
                                 <div>
                                     <p className="font-medium text-slate-900">{asset.name}</p>
@@ -381,7 +423,7 @@ export default function Dashboard() {
                                 </div>
                                 <div className="text-right">
                                     <p className="font-semibold text-emerald-600">
-                                        {formatCurrency(asset.value, asset.currency || "SGD")}
+                                        {formatCurrency(asset.id === "__my_stocks__" ? totalStocksValue : asset.value, asset.currency || "SGD")}
                                     </p>
                                     <p className="text-xs text-slate-500">{asset.currency || "SGD"}</p>
                                 </div>
