@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { X, Star } from "lucide-react";
+import { X, Star, PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
+import AddToMyStocksModal from "./AddToMyStocksModal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "framer-motion";
 import {
@@ -23,13 +24,14 @@ function CustomTooltip({ active, payload, label }) {
     );
 }
 
-export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleBookmark, onClose }) {
+export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleBookmark, onClose, user }) {
     const [range, setRange] = useState("1d");
     const [chartData, setChartData] = useState(null);
     const [loadingChart, setLoadingChart] = useState(false);
     const [aiDescription, setAiDescription] = useState(null);
     const [aiLinks, setAiLinks] = useState([]);
     const [loadingAi, setLoadingAi] = useState(false);
+    const [showAddModal, setShowAddModal] = useState(false);
     const panelRef = useRef(null);
 
     // Motion value for drag offset (y)
@@ -185,6 +187,11 @@ Return only valid JSON, no other text.`,
                         <p className="text-sm text-slate-500">{name}</p>
                     </div>
                     <div className="flex items-center gap-3">
+                        {user && (
+                            <Button variant="outline" size="sm" onClick={() => setShowAddModal(true)} className="gap-1.5 text-xs h-8 border-blue-200 text-blue-600 hover:bg-blue-50">
+                                <PlusCircle className="h-3.5 w-3.5" /> Add to My Stocks
+                            </Button>
+                        )}
                         <div className="text-right">
                             {loadingChart || meta.regularMarketPrice == null ? (
                                 <>
@@ -306,6 +313,13 @@ Return only valid JSON, no other text.`,
                     ) : null}
                 </div>
             </motion.div>
+            {showAddModal && (
+                <AddToMyStocksModal
+                    symbol={symbol}
+                    name={name}
+                    onClose={() => setShowAddModal(false)}
+                />
+            )}
         </div>,
         document.body
     );

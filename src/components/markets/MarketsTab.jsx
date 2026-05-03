@@ -83,6 +83,7 @@ export default function MarketsTab() {
                 bookmarks={bookmarks}
                 onToggleBookmark={handleToggleBookmark}
                 onSelectSymbol={handleSelectSymbol}
+                user={user}
             />
 
             <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-3">Global Indices</h3>
@@ -114,6 +115,7 @@ export default function MarketsTab() {
                     isBookmarked={bookmarks.some(b => b.symbol === selectedSymbol)}
                     onToggleBookmark={() => handleToggleBookmark({ symbol: selectedSymbol, name: selectedName })}
                     onClose={() => setSelectedSymbol(null)}
+                    user={user}
                 />
             )}
         </div>

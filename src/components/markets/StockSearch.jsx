@@ -1,12 +1,14 @@
 import React, { useState, useRef } from "react";
-import { Search, Star, Loader2 } from "lucide-react";
+import { Search, Star, Loader2, PlusCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { base44 } from "@/api/base44Client";
+import AddToMyStocksModal from "./AddToMyStocksModal";
 
-export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbol }) {
+export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbol, user }) {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
     const [searching, setSearching] = useState(false);
+    const [addModal, setAddModal] = useState(null); // { symbol, name }
     const debounceRef = useRef(null);
 
     const handleChange = (e) => {
@@ -25,6 +27,7 @@ export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbo
     const isBookmarked = (symbol) => bookmarks.some(b => b.symbol === symbol);
 
     return (
+        <>
         <div className="relative mb-6">
             <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -52,16 +55,35 @@ export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbo
                                 <span className="text-sm text-slate-500 truncate">{r.shortname || r.longname}</span>
                                 <span className="ml-2 text-xs text-slate-400">{r.exchDisp}</span>
                             </div>
-                            <button
-                                onClick={(e) => { e.stopPropagation(); onToggleBookmark({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); }}
-                                className="ml-2 p-1 text-slate-400 hover:text-amber-500 transition-colors"
-                            >
-                                {isBookmarked(r.symbol) ? <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> : <Star className="h-4 w-4" />}
-                            </button>
+                            <div className="flex items-center gap-1 ml-2">
+                                {user && (
+                                    <button
+                                        onClick={(e) => { e.stopPropagation(); setAddModal({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); setQuery(""); setResults([]); }}
+                                        className="p-1 text-slate-400 hover:text-blue-500 transition-colors"
+                                        title="Add to My Stocks"
+                                    >
+                                        <PlusCircle className="h-4 w-4" />
+                                    </button>
+                                )}
+                                <button
+                                    onClick={(e) => { e.stopPropagation(); onToggleBookmark({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); }}
+                                    className="p-1 text-slate-400 hover:text-amber-500 transition-colors"
+                                >
+                                    {isBookmarked(r.symbol) ? <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> : <Star className="h-4 w-4" />}
+                                </button>
+                            </div>
                         </div>
                     ))}
                 </div>
             )}
         </div>
+        {addModal && (
+            <AddToMyStocksModal
+                symbol={addModal.symbol}
+                name={addModal.name}
+                onClose={() => setAddModal(null)}
+            />
+        )}
+        </>
     );
 }

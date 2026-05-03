@@ -4,21 +4,16 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { TrendingUp, TrendingDown, Plus, Trash2, Briefcase, Pencil, Check, X } from "lucide-react";
-import StockSearch from "./StockSearch";
+import { TrendingUp, TrendingDown, Trash2, Briefcase, Pencil, Check, X, Plus } from "lucide-react";
+import AddToMyStocksModal from "./AddToMyStocksModal";
 
 export default function MyStocksList({ onSelectSymbol }) {
     const [quotes, setQuotes] = useState({});
     const [loadingQuotes, setLoadingQuotes] = useState(false);
-    const [showAddForm, setShowAddForm] = useState(false);
-    const [addSymbol, setAddSymbol] = useState("");
-    const [addName, setAddName] = useState("");
-    const [addQty, setAddQty] = useState("");
-    const [addAvgCost, setAddAvgCost] = useState("");
+    const [showAddModal, setShowAddModal] = useState(false);
     const [editingId, setEditingId] = useState(null);
     const [editQty, setEditQty] = useState("");
     const [editAvgCost, setEditAvgCost] = useState("");
-    const [searchOpen, setSearchOpen] = useState(false);
     const queryClient = useQueryClient();
 
     const { data: holdings = [], isLoading } = useQuery({
@@ -41,15 +36,6 @@ export default function MyStocksList({ onSelectSymbol }) {
         }).catch(() => setLoadingQuotes(false));
     }, [holdings.map(h => h.symbol).join(",")]);
 
-    const addMutation = useMutation({
-        mutationFn: (data) => base44.entities.StockHolding.create(data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["stockHoldings"] });
-            setShowAddForm(false);
-            setAddSymbol(""); setAddName(""); setAddQty(""); setAddAvgCost("");
-        },
-    });
-
     const updateMutation = useMutation({
         mutationFn: ({ id, data }) => base44.entities.StockHolding.update(id, data),
         onSuccess: () => {
@@ -62,16 +48,6 @@ export default function MyStocksList({ onSelectSymbol }) {
         mutationFn: (id) => base44.entities.StockHolding.delete(id),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ["stockHoldings"] }),
     });
-
-    const handleAdd = () => {
-        if (!addSymbol || !addQty || isNaN(Number(addQty)) || Number(addQty) <= 0) return;
-        addMutation.mutate({
-            symbol: addSymbol.toUpperCase(),
-            name: addName || addSymbol.toUpperCase(),
-            quantity: Number(addQty),
-            avg_cost: addAvgCost ? Number(addAvgCost) : undefined,
-        });
-    };
 
     const handleEdit = (h) => {
         setEditingId(h.id);
@@ -108,65 +84,13 @@ export default function MyStocksList({ onSelectSymbol }) {
                     <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">My Stocks</h3>
                     <span className="text-xs text-slate-400">({holdings.length})</span>
                 </div>
-                <Button size="sm" variant="outline" onClick={() => setShowAddForm(v => !v)} className="h-8 text-xs gap-1">
+                <Button size="sm" variant="outline" onClick={() => setShowAddModal(true)} className="h-8 text-xs gap-1">
                     <Plus className="h-3 w-3" /> Add Stock
                 </Button>
             </div>
 
-            {/* Add form */}
-            {showAddForm && (
-                <div className="bg-white border border-slate-200 rounded-xl p-4 mb-4 space-y-3">
-                    <div className="flex gap-2">
-                        <div className="flex-1">
-                            <label className="text-xs text-slate-500 mb-1 block">Ticker Symbol *</label>
-                            <Input
-                                placeholder="e.g. AAPL"
-                                value={addSymbol}
-                                onChange={e => setAddSymbol(e.target.value.toUpperCase())}
-                                className="h-9 text-sm uppercase"
-                            />
-                        </div>
-                        <div className="flex-1">
-                            <label className="text-xs text-slate-500 mb-1 block">Name (optional)</label>
-                            <Input
-                                placeholder="e.g. Apple Inc."
-                                value={addName}
-                                onChange={e => setAddName(e.target.value)}
-                                className="h-9 text-sm"
-                            />
-                        </div>
-                    </div>
-                    <div className="flex gap-2">
-                        <div className="flex-1">
-                            <label className="text-xs text-slate-500 mb-1 block">Quantity (shares) *</label>
-                            <Input
-                                type="number"
-                                placeholder="e.g. 10"
-                                value={addQty}
-                                onChange={e => setAddQty(e.target.value)}
-                                className="h-9 text-sm"
-                                min="0"
-                            />
-                        </div>
-                        <div className="flex-1">
-                            <label className="text-xs text-slate-500 mb-1 block">Avg Cost / Share (optional)</label>
-                            <Input
-                                type="number"
-                                placeholder="e.g. 150.00"
-                                value={addAvgCost}
-                                onChange={e => setAddAvgCost(e.target.value)}
-                                className="h-9 text-sm"
-                                min="0"
-                            />
-                        </div>
-                    </div>
-                    <div className="flex gap-2 justify-end">
-                        <Button size="sm" variant="ghost" onClick={() => setShowAddForm(false)} className="h-8 text-xs">Cancel</Button>
-                        <Button size="sm" onClick={handleAdd} disabled={addMutation.isPending} className="h-8 text-xs">
-                            {addMutation.isPending ? "Adding…" : "Add"}
-                        </Button>
-                    </div>
-                </div>
+            {showAddModal && (
+                <AddToMyStocksModal onClose={() => setShowAddModal(false)} />
             )}
 
             {/* Portfolio summary */}
@@ -269,28 +193,32 @@ export default function MyStocksList({ onSelectSymbol }) {
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="mt-2 flex items-end justify-between">
-                                        <div>
-                                            <div className="text-xs text-slate-400">{h.quantity} shares{h.avg_cost != null ? ` @ ${h.avg_cost}` : ""}</div>
-                                            {q && (
-                                                <div className="text-sm font-bold text-slate-900">
-                                                    {q.regularMarketPrice?.toLocaleString(undefined, { maximumFractionDigits: 2 })} {q.currency}
-                                                </div>
-                                            )}
-                                        </div>
-                                        <div className="text-right">
+                                    <div className="mt-2 space-y-1.5">
+                                        <div className="flex items-end justify-between">
+                                            <div>
+                                                <div className="text-xs text-slate-400">{h.quantity} shares{h.avg_cost != null ? ` @ ${h.avg_cost}` : ""}</div>
+                                                {q && (
+                                                    <div className="text-sm font-bold text-slate-900">
+                                                        {q.regularMarketPrice?.toLocaleString(undefined, { maximumFractionDigits: 2 })} {q.currency}
+                                                    </div>
+                                                )}
+                                            </div>
                                             {marketVal != null && (
                                                 <div className="text-sm font-semibold text-slate-700">
                                                     {marketVal.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                                                 </div>
                                             )}
-                                            {pl != null && (
-                                                <div className={`text-xs font-medium ${pl >= 0 ? "text-emerald-600" : "text-rose-600"}`}>
-                                                    {pl >= 0 ? "+" : ""}{pl.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-                                                    {plPct != null && ` (${pl >= 0 ? "+" : ""}${plPct.toFixed(1)}%)`}
-                                                </div>
-                                            )}
                                         </div>
+                                        {pl != null && (
+                                            <div className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold ${pl >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>
+                                                {pl >= 0
+                                                    ? <TrendingUp className="h-3.5 w-3.5" />
+                                                    : <TrendingDown className="h-3.5 w-3.5" />
+                                                }
+                                                {pl >= 0 ? "+" : ""}{pl.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                                                {plPct != null && <span className="opacity-70 ml-0.5">({pl >= 0 ? "+" : ""}{plPct.toFixed(1)}%)</span>}
+                                            </div>
+                                        )}
                                     </div>
                                 )}
                             </div>
