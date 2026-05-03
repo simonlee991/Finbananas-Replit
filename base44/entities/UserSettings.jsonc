@@ -47,6 +47,11 @@
       ],
       "default": "monthly",
       "description": "How often the user wants to receive newsletters"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional description"
     }
   },
   "required": [

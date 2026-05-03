@@ -1,0 +1,41 @@
+{
+  "name": "ExchangeRateCache",
+  "type": "object",
+  "properties": {
+    "rates_json": {
+      "type": "string",
+      "description": "JSON string of all exchange rates with USD as base"
+    },
+    "fetched_at": {
+      "type": "string",
+      "description": "ISO timestamp of when the rates were fetched"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional description"
+    }
+  },
+  "required": [
+    "rates_json",
+    "fetched_at"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

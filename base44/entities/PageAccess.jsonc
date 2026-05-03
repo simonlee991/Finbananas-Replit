@@ -1,0 +1,41 @@
+{
+  "name": "PageAccess",
+  "type": "object",
+  "properties": {
+    "page_name": {
+      "type": "string",
+      "description": "Name of the page"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether public (non-admin) users can access this page"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional description"
+    }
+  },
+  "required": [
+    "page_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

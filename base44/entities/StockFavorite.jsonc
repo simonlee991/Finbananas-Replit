@@ -9,6 +9,11 @@
     "name": {
       "type": "string",
       "description": "Stock display name"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional description"
     }
   },
   "required": [
