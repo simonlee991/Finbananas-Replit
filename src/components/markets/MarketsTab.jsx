@@ -5,7 +5,7 @@ import StockSearch from "./StockSearch";
 import FavoritesList from "./FavoritesList";
 import MyStocksList from "./MyStocksList";
 import StockDetailPanel from "./StockDetailPanel";
-import { Star } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 const BOOKMARKS_KEY = "finbananas_market_bookmarks";
@@ -15,6 +15,7 @@ export default function MarketsTab() {
     const [loadingIndices, setLoadingIndices] = useState(true);
     const [selectedSymbol, setSelectedSymbol] = useState(null);
     const [selectedName, setSelectedName] = useState("");
+    const [activeTab, setActiveTab] = useState("favourites");
     const queryClient = useQueryClient();
 
     // Check if user is logged in
@@ -93,20 +94,29 @@ export default function MarketsTab() {
                 onSelectSymbol={handleSelectSymbol}
             />
 
-            <div className="flex items-center gap-2 mb-3">
-                <Star className="h-4 w-4 text-amber-400 fill-amber-400" />
-                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">Favourites</h3>
-                <span className="text-xs text-slate-400">({bookmarks.length})</span>
-            </div>
-            <FavoritesList
-                bookmarks={bookmarks}
-                onToggleBookmark={handleToggleBookmark}
-                onSelectSymbol={handleSelectSymbol}
-            />
+            {/* Favourites / My Stocks Tabs */}
+            <div className="mt-6">
+                <div className="flex items-center justify-between mb-4">
+                    <Tabs value={activeTab} onValueChange={setActiveTab}>
+                        <TabsList className="bg-white border border-slate-200">
+                            <TabsTrigger value="favourites">Favourites ({bookmarks.length})</TabsTrigger>
+                            {user && <TabsTrigger value="mystocks">My Stocks</TabsTrigger>}
+                        </TabsList>
+                    </Tabs>
+                </div>
 
-            {user && (
-                <MyStocksList onSelectSymbol={handleSelectSymbol} />
-            )}
+                {activeTab === "favourites" && (
+                    <FavoritesList
+                        bookmarks={bookmarks}
+                        onToggleBookmark={handleToggleBookmark}
+                        onSelectSymbol={handleSelectSymbol}
+                    />
+                )}
+
+                {activeTab === "mystocks" && user && (
+                    <MyStocksList onSelectSymbol={handleSelectSymbol} />
+                )}
+            </div>
 
             {selectedSymbol && (
                 <StockDetailPanel
