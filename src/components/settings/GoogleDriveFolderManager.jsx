@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { HardDrive, Loader2, AlertTriangle, Upload } from "lucide-react";
+import { HardDrive, Loader2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -44,19 +43,6 @@ export default function GoogleDriveFolderManager() {
         },
         onError: () => {
             setIsConnecting(false);
-        },
-    });
-
-    const uploadTestFileMutation = useMutation({
-        mutationFn: async () => {
-            const response = await base44.functions.invoke("uploadSampleFileToGoogleDrive", {});
-            return response.data;
-        },
-        onSuccess: (data) => {
-            toast.success(data.message);
-        },
-        onError: (error) => {
-            toast.error('Failed to upload: ' + error.message);
         },
     });
 
@@ -132,30 +118,6 @@ export default function GoogleDriveFolderManager() {
                             : "Connect your Google Drive to enable integration for managing your financial documents."}
                     </p>
                 </div>
-
-                {/* Test Upload Button */}
-                {isEnabled && (
-                    <div className="flex gap-2">
-                        <Button
-                            onClick={() => uploadTestFileMutation.mutate()}
-                            disabled={uploadTestFileMutation.isPending}
-                            variant="outline"
-                            className="gap-2"
-                        >
-                            {uploadTestFileMutation.isPending ? (
-                                <>
-                                    <Loader2 className="h-4 w-4 animate-spin" />
-                                    Uploading...
-                                </>
-                            ) : (
-                                <>
-                                    <Upload className="h-4 w-4" />
-                                    Upload Sample File
-                                </>
-                            )}
-                        </Button>
-                    </div>
-                )}
             </div>
         </div>
     );
