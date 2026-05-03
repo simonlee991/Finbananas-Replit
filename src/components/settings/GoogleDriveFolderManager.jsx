@@ -70,7 +70,7 @@ export default function GoogleDriveFolderManager() {
                     <div className="min-w-0">
                         <p className="font-medium text-slate-900">FinBananas Folder</p>
                         <p className="text-sm text-slate-500">
-                            {isEnabled ? "Folder is created on your Google Drive" : "Create a folder on your Google Drive"}
+                            {isEnabled ? "Integration enabled (folder creation coming soon)" : "Enable to activate Google Drive integration"}
                         </p>
                     </div>
                     <div className="flex items-center gap-3">
@@ -114,8 +114,8 @@ export default function GoogleDriveFolderManager() {
                 <div className="p-4 bg-blue-50 rounded-xl border border-blue-100">
                     <p className="text-sm text-blue-800">
                         {isEnabled
-                            ? "Your FinBananas folder is active on Google Drive. You can use it to store financial documents and files."
-                            : "Connect your Google Drive to create a dedicated FinBananas folder for organizing your financial documents."}
+                            ? "Google Drive integration is enabled. Automatic folder creation and file sync features will be available in the next update."
+                            : "Connect your Google Drive to enable integration for managing your financial documents."}
                     </p>
                 </div>
             </div>
@@ -142,7 +142,7 @@ function DisableFolderDialog({ onConfirm, isDeleting }) {
                         Delete FinBananas Folder?
                     </AlertDialogTitle>
                     <AlertDialogDescription className="text-slate-600">
-                        Disabling this setting will <span className="font-semibold text-slate-900">permanently delete the FinBananas folder and all its contents</span> from your Google Drive. This action <span className="font-semibold text-slate-900">cannot be undone</span>.
+                        Disabling this setting will remove the Google Drive integration from your account.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
