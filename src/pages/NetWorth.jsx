@@ -11,6 +11,7 @@ import AssetLiabilityCard from "@/components/assets/AssetLiabilityCard";
 import NetWorthChart from "@/components/dashboard/NetWorthChart";
 import { format } from "date-fns";
 import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyConverter";
+import AnimatedNumber from "@/components/utils/AnimatedNumber";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -370,15 +371,15 @@ export default function NetWorth() {
                 >
                     <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 md:p-4">
                         <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">{t('networth_assets')} ({baseCurrency})</p>
-                        {totalsReady ? <p className="text-base md:text-2xl font-bold text-emerald-700 truncate">{formatCurrency(Math.round(totalAssets), baseCurrency).replace(/\.\d+/, '')}</p> : <Skeleton className="h-7 w-32 mt-1" />}
+                        {totalsReady ? <p className="text-base md:text-2xl font-bold text-emerald-700 truncate"><AnimatedNumber value={Math.round(totalAssets)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p> : <Skeleton className="h-7 w-32 mt-1" />}
                     </div>
                     <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 md:p-4">
                         <p className="text-xs md:text-sm text-rose-600 font-medium truncate">{t('networth_liabilities')} ({baseCurrency})</p>
-                        {totalsReady ? <p className="text-base md:text-2xl font-bold text-rose-700 truncate">{formatCurrency(Math.round(totalLiabilities), baseCurrency).replace(/\.\d+/, '')}</p> : <Skeleton className="h-7 w-32 mt-1" />}
+                        {totalsReady ? <p className="text-base md:text-2xl font-bold text-rose-700 truncate"><AnimatedNumber value={Math.round(totalLiabilities)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p> : <Skeleton className="h-7 w-32 mt-1" />}
                     </div>
                     <div className={`border rounded-xl p-3 md:p-4 ${!totalsReady || netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
                         <p className={`text-xs md:text-sm font-medium truncate ${!totalsReady || netWorth >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('networth_net_worth')} ({baseCurrency})</p>
-                        {totalsReady ? <p className={`text-base md:text-2xl font-bold truncate ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(Math.round(netWorth), baseCurrency).replace(/\.\d+/, '')}</p> : <Skeleton className="h-7 w-32 mt-1" />}
+                        {totalsReady ? <p className={`text-base md:text-2xl font-bold truncate ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}><AnimatedNumber value={Math.round(netWorth)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p> : <Skeleton className="h-7 w-32 mt-1" />}
                     </div>
                 </motion.div>
 
