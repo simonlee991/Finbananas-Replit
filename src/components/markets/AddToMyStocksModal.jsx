@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
-import { X, PlusCircle } from "lucide-react";
+import { X, PlusCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { base44 } from "@/api/base44Client";
@@ -10,6 +10,7 @@ export default function AddToMyStocksModal({ symbol: initialSymbol, name: initia
     const [ticker, setTicker] = useState(initialSymbol || "");
     const [qty, setQty] = useState("");
     const [avgCost, setAvgCost] = useState("");
+    const [success, setSuccess] = useState(false);
     const queryClient = useQueryClient();
 
     const resolvedSymbol = (initialSymbol || ticker).toUpperCase();
@@ -27,7 +28,8 @@ export default function AddToMyStocksModal({ symbol: initialSymbol, name: initia
             : base44.entities.StockHolding.create(data),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["stockHoldings"] });
-            onClose();
+            setSuccess(true);
+            setTimeout(onClose, 1800);
         },
     });
 
@@ -56,7 +58,13 @@ export default function AddToMyStocksModal({ symbol: initialSymbol, name: initia
                     </button>
                 </div>
 
-                {initialSymbol ? (
+                {success ? (
+                    <div className="flex flex-col items-center justify-center py-8 gap-3">
+                        <CheckCircle2 className="h-12 w-12 text-emerald-500" />
+                        <p className="text-base font-semibold text-slate-800">Added to My Stocks!</p>
+                        <p className="text-sm text-slate-500">{resolvedSymbol} has been saved to your portfolio.</p>
+                    </div>
+                ) : initialSymbol ? (
                     <div className="mb-4 px-3 py-2 bg-slate-50 rounded-xl">
                         <span className="font-bold text-slate-800">{initialSymbol}</span>
                         {initialName && initialName !== initialSymbol && (
@@ -76,13 +84,13 @@ export default function AddToMyStocksModal({ symbol: initialSymbol, name: initia
                     </div>
                 )}
 
-                {existing && (
+                {existing && !success && (
                     <div className="mb-3 text-xs text-amber-600 bg-amber-50 rounded-lg px-3 py-2">
                         You already hold {existing.quantity} share(s). Saving will update your position.
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-4">
+                {!success && <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                         <label className="text-sm font-medium text-slate-700 mb-1 block">Quantity (shares) *</label>
                         <Input
@@ -117,7 +125,7 @@ export default function AddToMyStocksModal({ symbol: initialSymbol, name: initia
                             {addMutation.isPending ? "Saving…" : existing ? "Update" : "Add"}
                         </Button>
                     </div>
-                </form>
+                </form>}
             </div>
         </div>,
         document.body
