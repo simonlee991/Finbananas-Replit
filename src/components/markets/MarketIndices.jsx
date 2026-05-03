@@ -50,7 +50,7 @@ export default function MarketIndices({ indices, isLoading, onSelectSymbol }) {
                                 className="absolute inset-0 bg-no-repeat bg-bottom bg-cover"
                                 style={{
                                     backgroundImage: `url(${SYMBOL_LANDMARKS[idx.symbol] || LANDMARKS[idx.region]})`,
-                                    opacity: 0.25,
+                                    opacity: 0.35,
                                 }}
                             />
                         )}
