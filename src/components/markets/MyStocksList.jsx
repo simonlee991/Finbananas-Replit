@@ -84,14 +84,7 @@ export default function MyStocksList({ onSelectSymbol }) {
                     <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">My Stocks</h3>
                     <span className="text-xs text-slate-400">({holdings.length})</span>
                 </div>
-                <Button size="sm" variant="outline" onClick={() => setShowAddModal(true)} className="h-8 text-xs gap-1">
-                    <Plus className="h-3 w-3" /> Add Stock
-                </Button>
             </div>
-
-            {showAddModal && (
-                <AddToMyStocksModal onClose={() => setShowAddModal(false)} />
-            )}
 
             {/* Portfolio summary */}
             {holdings.length > 0 && (
