@@ -15,7 +15,7 @@ export default function MarketsTab() {
     const [loadingIndices, setLoadingIndices] = useState(true);
     const [selectedSymbol, setSelectedSymbol] = useState(null);
     const [selectedName, setSelectedName] = useState("");
-    const [activeTab, setActiveTab] = useState("favourites");
+    const [activeTab, setActiveTab] = useState("mystocks");
     const queryClient = useQueryClient();
 
     // Check if user is logged in
