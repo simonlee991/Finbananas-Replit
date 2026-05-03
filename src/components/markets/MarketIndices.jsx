@@ -2,9 +2,14 @@ import React from "react";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
-// Signature landmark per region (Unsplash)
+// Signature landmark per region (Unsplash). Symbol-level overrides take priority.
+const SYMBOL_LANDMARKS = {
+    "^GSPC":  "https://images.unsplash.com/photo-1490644658840-3f2e3f8c5625?w=300&q=60", // Empire State / NYC skyline — S&P 500
+    "^DJI":   "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=300&q=60", // Wall Street / NYSE — Dow Jones
+    "^IXIC":  "https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=300&q=60", // Golden Gate / Silicon Valley — NASDAQ
+};
+
 const LANDMARKS = {
-    "US":        "https://images.unsplash.com/photo-1490644658840-3f2e3f8c5625?w=300&q=60",
     "UK":        "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=300&q=60",
     "Japan":     "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=300&q=60",
     "HK":        "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=300&q=60",
@@ -40,11 +45,11 @@ export default function MarketIndices({ indices, isLoading, onSelectSymbol }) {
                         }`}
                     >
                         {/* Landmark background */}
-                        {LANDMARKS[idx.region] && (
+                        {(SYMBOL_LANDMARKS[idx.symbol] || LANDMARKS[idx.region]) && (
                             <div
                                 className="absolute inset-0 bg-no-repeat bg-bottom bg-cover"
                                 style={{
-                                    backgroundImage: `url(${LANDMARKS[idx.region]})`,
+                                    backgroundImage: `url(${SYMBOL_LANDMARKS[idx.symbol] || LANDMARKS[idx.region]})`,
                                     opacity: 0.15,
                                 }}
                             />
