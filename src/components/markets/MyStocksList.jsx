@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { TrendingUp, TrendingDown, Trash2, Briefcase, Pencil, Check, X, Plus } from "lucide-react";
 import AddToMyStocksModal from "./AddToMyStocksModal";
+import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
+import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyConverter";
 
 export default function MyStocksList({ onSelectSymbol }) {
     const [quotes, setQuotes] = useState({});
@@ -14,12 +16,27 @@ export default function MyStocksList({ onSelectSymbol }) {
     const [editingId, setEditingId] = useState(null);
     const [editQty, setEditQty] = useState("");
     const [editAvgCost, setEditAvgCost] = useState("");
+    const [fxRates, setFxRates] = useState(null);
+    const { baseCurrency } = useBaseCurrency();
     const queryClient = useQueryClient();
 
     const { data: holdings = [], isLoading } = useQuery({
         queryKey: ["stockHoldings"],
         queryFn: () => base44.entities.StockHolding.list(),
     });
+
+    // Fetch exchange rates
+    useEffect(() => {
+        getExchangeRates().then(setFxRates).catch(() => {});
+    }, []);
+
+    // Helper: convert amount from stockCurrency to baseCurrency
+    const convert = (amount, fromCurrency) => {
+        if (!fxRates || !fromCurrency || !baseCurrency) return amount;
+        if (fromCurrency === baseCurrency) return amount;
+        const amountInUSD = amount / (fxRates[fromCurrency] || 1);
+        return amountInUSD * (fxRates[baseCurrency] || 1);
+    };
 
     // Fetch live quotes for all holdings
     useEffect(() => {
@@ -62,14 +79,19 @@ export default function MyStocksList({ onSelectSymbol }) {
         }});
     };
 
-    // Compute portfolio totals
+    // Compute portfolio totals (converted to base currency)
     const totalValue = holdings.reduce((sum, h) => {
         const q = quotes[h.symbol];
-        return sum + (q ? q.regularMarketPrice * h.quantity : 0);
+        if (!q) return sum;
+        const val = q.regularMarketPrice * h.quantity;
+        return sum + convert(val, q.currency || h.currency || "USD");
     }, 0);
 
     const totalCost = holdings.reduce((sum, h) => {
-        return sum + (h.avg_cost != null ? h.avg_cost * h.quantity : 0);
+        if (h.avg_cost == null) return sum;
+        const q = quotes[h.symbol];
+        const stockCurrency = q?.currency || h.currency || "USD";
+        return sum + convert(h.avg_cost * h.quantity, stockCurrency);
     }, 0);
 
     const hasAnyCost = holdings.some(h => h.avg_cost != null);
@@ -92,19 +114,19 @@ export default function MyStocksList({ onSelectSymbol }) {
                     <div className="bg-white border border-slate-100 rounded-xl p-3">
                         <div className="text-xs text-slate-500 mb-1">Total Market Value</div>
                         <div className="text-lg font-bold text-slate-900">
-                            {loadingQuotes ? <Skeleton className="h-6 w-24" /> : totalValue > 0 ? totalValue.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "—"}
+                            {loadingQuotes ? <Skeleton className="h-6 w-24" /> : totalValue > 0 ? formatCurrency(totalValue, baseCurrency) : "—"}
                         </div>
                     </div>
                     {hasAnyCost && (
                         <>
                             <div className="bg-white border border-slate-100 rounded-xl p-3">
                                 <div className="text-xs text-slate-500 mb-1">Total Cost Basis</div>
-                                <div className="text-lg font-bold text-slate-900">{totalCost.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                                <div className="text-lg font-bold text-slate-900">{formatCurrency(totalCost, baseCurrency)}</div>
                             </div>
                             <div className={`border rounded-xl p-3 ${gainLoss >= 0 ? "bg-emerald-50 border-emerald-100" : "bg-rose-50 border-rose-100"}`}>
                                 <div className="text-xs text-slate-500 mb-1">Unrealised P&L</div>
                                 <div className={`text-lg font-bold ${gainLoss >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
-                                    {gainLoss >= 0 ? "+" : ""}{gainLoss.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                                    {gainLoss >= 0 ? "+" : ""}{formatCurrency(gainLoss, baseCurrency)}
                                     {gainLossPct != null && <span className="text-xs ml-1">({gainLoss >= 0 ? "+" : ""}{gainLossPct.toFixed(2)}%)</span>}
                                 </div>
                             </div>
@@ -125,9 +147,10 @@ export default function MyStocksList({ onSelectSymbol }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     {holdings.map(h => {
                         const q = quotes[h.symbol];
+                        const stockCurrency = q?.currency || h.currency || "USD";
                         const up = q ? q.regularMarketChangePercent >= 0 : null;
-                        const marketVal = q ? q.regularMarketPrice * h.quantity : null;
-                        const costBasis = h.avg_cost != null ? h.avg_cost * h.quantity : null;
+                        const marketVal = q ? convert(q.regularMarketPrice * h.quantity, stockCurrency) : null;
+                        const costBasis = h.avg_cost != null ? convert(h.avg_cost * h.quantity, stockCurrency) : null;
                         const pl = marketVal != null && costBasis != null ? marketVal - costBasis : null;
                         const plPct = pl != null && costBasis > 0 ? (pl / costBasis) * 100 : null;
                         const isEditing = editingId === h.id;
@@ -198,7 +221,7 @@ export default function MyStocksList({ onSelectSymbol }) {
                                             </div>
                                             {marketVal != null && (
                                                 <div className="text-sm font-semibold text-slate-700">
-                                                    {marketVal.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                                                    {formatCurrency(marketVal, baseCurrency)}
                                                 </div>
                                             )}
                                         </div>
@@ -208,7 +231,7 @@ export default function MyStocksList({ onSelectSymbol }) {
                                                     ? <TrendingUp className="h-3.5 w-3.5" />
                                                     : <TrendingDown className="h-3.5 w-3.5" />
                                                 }
-                                                {pl >= 0 ? "+" : ""}{pl.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                                                {pl >= 0 ? "+" : ""}{formatCurrency(pl, baseCurrency)}
                                                 {plPct != null && <span className="opacity-70 ml-0.5">({pl >= 0 ? "+" : ""}{plPct.toFixed(1)}%)</span>}
                                             </div>
                                         )}
