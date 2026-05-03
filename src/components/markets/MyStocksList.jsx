@@ -79,24 +79,29 @@ export default function MyStocksList({ onSelectSymbol }) {
         }});
     };
 
+    // Only compute totals when both quotes AND fx rates are ready
+    const ratesReady = !!fxRates;
+    const quotesReady = !loadingQuotes && Object.keys(quotes).length > 0;
+    const dataReady = ratesReady && quotesReady;
+
     // Compute portfolio totals (converted to base currency)
-    const totalValue = holdings.reduce((sum, h) => {
+    const totalValue = dataReady ? holdings.reduce((sum, h) => {
         const q = quotes[h.symbol];
         if (!q) return sum;
         const val = q.regularMarketPrice * h.quantity;
         return sum + convert(val, q.currency || h.currency || "USD");
-    }, 0);
+    }, 0) : null;
 
-    const totalCost = holdings.reduce((sum, h) => {
+    const totalCost = dataReady ? holdings.reduce((sum, h) => {
         if (h.avg_cost == null) return sum;
         const q = quotes[h.symbol];
         const stockCurrency = q?.currency || h.currency || "USD";
         return sum + convert(h.avg_cost * h.quantity, stockCurrency);
-    }, 0);
+    }, 0) : null;
 
     const hasAnyCost = holdings.some(h => h.avg_cost != null);
-    const gainLoss = totalValue - totalCost;
-    const gainLossPct = totalCost > 0 ? (gainLoss / totalCost) * 100 : null;
+    const gainLoss = totalValue != null && totalCost != null ? totalValue - totalCost : null;
+    const gainLossPct = gainLoss != null && totalCost > 0 ? (gainLoss / totalCost) * 100 : null;
 
     return (
         <div className="mt-8">
@@ -114,20 +119,26 @@ export default function MyStocksList({ onSelectSymbol }) {
                     <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 md:p-4">
                         <p className="text-xs md:text-sm text-blue-600 font-medium truncate">Total Market Value ({baseCurrency})</p>
                         <p className="text-base md:text-2xl font-bold text-blue-700 truncate">
-                            {loadingQuotes ? <Skeleton className="h-6 w-24" /> : totalValue > 0 ? formatCurrency(totalValue, baseCurrency) : "—"}
+                            {!dataReady ? <Skeleton className="h-7 w-32 mt-1" /> : totalValue > 0 ? formatCurrency(totalValue, baseCurrency) : "—"}
                         </p>
                     </div>
                     {hasAnyCost && (
                         <>
                             <div className="bg-white border border-slate-100 rounded-xl p-3 md:p-4">
                                 <p className="text-xs md:text-sm text-slate-600 font-medium truncate">Total Cost Basis ({baseCurrency})</p>
-                                <p className="text-base md:text-2xl font-bold text-slate-700 truncate">{formatCurrency(totalCost, baseCurrency)}</p>
+                                <p className="text-base md:text-2xl font-bold text-slate-700 truncate">
+                                    {!dataReady ? <Skeleton className="h-7 w-32 mt-1" /> : formatCurrency(totalCost, baseCurrency)}
+                                </p>
                             </div>
-                            <div className={`border rounded-xl p-3 md:p-4 ${gainLoss >= 0 ? "bg-emerald-50 border-emerald-100" : "bg-rose-50 border-rose-100"}`}>
-                                <p className={`text-xs md:text-sm font-medium truncate ${gainLoss >= 0 ? "text-emerald-600" : "text-rose-600"}`}>Unrealised P&L ({baseCurrency})</p>
-                                <p className={`text-base md:text-2xl font-bold truncate ${gainLoss >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
-                                    {gainLoss >= 0 ? "+" : ""}{formatCurrency(gainLoss, baseCurrency)}
-                                    {gainLossPct != null && <span className="text-xs md:text-sm font-medium ml-1">({gainLoss >= 0 ? "+" : ""}{gainLossPct.toFixed(2)}%)</span>}
+                            <div className={`border rounded-xl p-3 md:p-4 ${!dataReady || gainLoss >= 0 ? "bg-emerald-50 border-emerald-100" : "bg-rose-50 border-rose-100"}`}>
+                                <p className={`text-xs md:text-sm font-medium truncate ${!dataReady || gainLoss >= 0 ? "text-emerald-600" : "text-rose-600"}`}>Unrealised P&L ({baseCurrency})</p>
+                                <p className={`text-base md:text-2xl font-bold truncate ${!dataReady || gainLoss >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
+                                    {!dataReady ? <Skeleton className="h-7 w-32 mt-1" /> : (
+                                        <>
+                                            {gainLoss >= 0 ? "+" : ""}{formatCurrency(gainLoss, baseCurrency)}
+                                            {gainLossPct != null && <span className="text-xs md:text-sm font-medium ml-1">({gainLoss >= 0 ? "+" : ""}{gainLossPct.toFixed(2)}%)</span>}
+                                        </>
+                                    )}
                                 </p>
                             </div>
                         </>
@@ -149,8 +160,8 @@ export default function MyStocksList({ onSelectSymbol }) {
                         const q = quotes[h.symbol];
                         const stockCurrency = q?.currency || h.currency || "USD";
                         const up = q ? q.regularMarketChangePercent >= 0 : null;
-                        const marketVal = q ? convert(q.regularMarketPrice * h.quantity, stockCurrency) : null;
-                        const costBasis = h.avg_cost != null ? convert(h.avg_cost * h.quantity, stockCurrency) : null;
+                        const marketVal = (q && dataReady) ? convert(q.regularMarketPrice * h.quantity, stockCurrency) : null;
+                        const costBasis = (h.avg_cost != null && dataReady) ? convert(h.avg_cost * h.quantity, stockCurrency) : null;
                         const pl = marketVal != null && costBasis != null ? marketVal - costBasis : null;
                         const plPct = pl != null && costBasis > 0 ? (pl / costBasis) * 100 : null;
                         const isEditing = editingId === h.id;
