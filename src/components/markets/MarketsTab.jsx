@@ -79,6 +79,8 @@ export default function MarketsTab() {
         }
     };
 
+    const indexSymbols = new Set(indices.map(i => i.symbol));
+
     const handleSelectSymbol = (symbol, name) => {
         setSelectedSymbol(symbol);
         setSelectedName(name);
@@ -132,6 +134,7 @@ export default function MarketsTab() {
                     onToggleBookmark={() => handleToggleBookmark({ symbol: selectedSymbol, name: selectedName })}
                     onClose={() => setSelectedSymbol(null)}
                     user={user}
+                    isIndex={indexSymbols.has(selectedSymbol)}
                 />
             )}
         </div>

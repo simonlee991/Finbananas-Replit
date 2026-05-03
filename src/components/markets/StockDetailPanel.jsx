@@ -24,7 +24,7 @@ function CustomTooltip({ active, payload, label }) {
     );
 }
 
-export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleBookmark, onClose, user }) {
+export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleBookmark, onClose, user, isIndex = false }) {
     const [range, setRange] = useState("1d");
     const [chartData, setChartData] = useState(null);
     const [loadingChart, setLoadingChart] = useState(false);
@@ -180,7 +180,7 @@ Return only valid JSON, no other text.`,
                     <div>
                         <div className="flex items-center gap-2">
                             <h2 className="text-xl font-bold text-slate-900">{symbol}</h2>
-                            {user && (
+                            {user && !isIndex && (
                                 <button onClick={() => setShowAddModal(true)} className="p-1" title="Add to My Stocks">
                                     <PlusCircle className="h-5 w-5 text-blue-400 hover:text-blue-600" />
                                 </button>
