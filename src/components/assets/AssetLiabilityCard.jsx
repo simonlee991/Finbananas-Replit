@@ -53,30 +53,32 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
                     </div>
                 </div>
                 
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <Button 
-                            variant="ghost" 
-                            size="icon" 
-                            className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:transition-opacity h-11 w-11"
-                        >
-                            <MoreHorizontal className="h-5 w-5" />
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => onEdit(item)}>
-                            <Pencil className="h-4 w-4 mr-2" />
-                            Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem 
-                            onClick={() => onDelete(item.id)}
-                            className="text-rose-600"
-                        >
-                            <Trash2 className="h-4 w-4 mr-2" />
-                            Delete
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                {onEdit && onDelete && (
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button 
+                                variant="ghost" 
+                                size="icon" 
+                                className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:transition-opacity h-11 w-11"
+                            >
+                                <MoreHorizontal className="h-5 w-5" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            <DropdownMenuItem onClick={() => onEdit(item)}>
+                                <Pencil className="h-4 w-4 mr-2" />
+                                Edit
+                            </DropdownMenuItem>
+                            <DropdownMenuItem 
+                                onClick={() => onDelete(item.id)}
+                                className="text-rose-600"
+                            >
+                                <Trash2 className="h-4 w-4 mr-2" />
+                                Delete
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                )}
             </div>
 
             <div className="mt-4 flex items-end justify-between">

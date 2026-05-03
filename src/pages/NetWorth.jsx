@@ -14,6 +14,9 @@ import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyCon
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
 
+// Virtual asset ID for My Stocks
+const MY_STOCKS_VIRTUAL_ID = "__my_stocks__";
+
 export default function NetWorth() {
     const { baseCurrency } = useBaseCurrency();
     const { t } = useLanguage();
@@ -68,6 +71,55 @@ export default function NetWorth() {
         enabled: !!currentUser?.email,
         staleTime: 2 * 60 * 1000
     });
+
+    // My Stocks: fetch holdings + live quotes
+    const { data: holdings = [] } = useQuery({
+        queryKey: ["stockHoldings"],
+        queryFn: () => base44.entities.StockHolding.list(),
+        enabled: !!currentUser?.email,
+        staleTime: 60 * 1000,
+    });
+
+    const [stockQuotes, setStockQuotes] = useState({});
+    const [fxRates, setFxRates] = useState(null);
+
+    useEffect(() => {
+        getExchangeRates().then(setFxRates).catch(() => {});
+    }, []);
+
+    useEffect(() => {
+        if (!holdings.length) return;
+        base44.functions.invoke("getMarketData", {
+            action: "quote",
+            symbols: holdings.map(h => h.symbol),
+        }).then(res => {
+            const map = {};
+            (res.data?.quotes || []).forEach(q => { map[q.symbol] = q; });
+            setStockQuotes(map);
+        }).catch(() => {});
+    }, [holdings.map(h => h.symbol).join(",")]);
+
+    const convertToBase = (amount, fromCurrency) => {
+        if (!fxRates || !fromCurrency || !baseCurrency || fromCurrency === baseCurrency) return amount || 0;
+        return (amount / (fxRates[fromCurrency] || 1)) * (fxRates[baseCurrency] || 1);
+    };
+
+    const totalStocksValue = holdings.reduce((sum, h) => {
+        const q = stockQuotes[h.symbol];
+        if (!q) return sum;
+        return sum + convertToBase(q.regularMarketPrice * h.quantity, q.currency || h.currency || "USD");
+    }, 0);
+
+    // Virtual "My Stocks" asset card (only if there's a positive value)
+    const myStocksAsset = totalStocksValue > 0 ? {
+        id: MY_STOCKS_VIRTUAL_ID,
+        name: "My Stocks",
+        type: "investments",
+        value: totalStocksValue,
+        currency: baseCurrency,
+        notes: `${holdings.length} holding${holdings.length !== 1 ? "s" : ""} — live market value`,
+        _isVirtual: true,
+    } : null;
 
     const isLoading = loadingAssets || loadingLiab;
 
@@ -203,11 +255,13 @@ export default function NetWorth() {
     };
 
     const handleEdit = (item) => {
+        if (item._isVirtual) return;
         setEditingItem({ ...item, _mode: getItemMode(item) });
         setShowForm(true);
     };
 
     const handleDelete = (id) => {
+        if (id === MY_STOCKS_VIRTUAL_ID) return;
         if (activeTab === "assets" || (activeTab === "all" && assets.some(a => a.id === id))) {
             deleteAsset.mutate(id);
         } else {
@@ -215,8 +269,8 @@ export default function NetWorth() {
         }
     };
 
-    // Calculations in base currency
-    const totalAssets = totalsBase.assets;
+    // Calculations in base currency (include virtual My Stocks)
+    const totalAssets = totalsBase.assets + (myStocksAsset ? totalStocksValue : 0);
     const totalLiabilities = totalsBase.liabilities;
     const netWorth = totalAssets - totalLiabilities;
 
@@ -249,7 +303,9 @@ export default function NetWorth() {
         projectedNetWorth = projectedNetWorth * (1 + avgGrowthRate) + (monthlySavings * 12);
     }
 
-    const items = activeTab === "assets" ? assets : activeTab === "liabilities" ? liabilities : [...assets, ...liabilities];
+    // Merge virtual My Stocks into assets list for display
+    const assetsWithStocks = myStocksAsset ? [...assets, myStocksAsset] : assets;
+    const items = activeTab === "assets" ? assetsWithStocks : activeTab === "liabilities" ? liabilities : [...assetsWithStocks, ...liabilities];
 
     return (
         <>
@@ -328,8 +384,8 @@ export default function NetWorth() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); setShowForm(false); setEditingItem(null); }}>
                         <TabsList className="bg-white border border-slate-200">
-                            <TabsTrigger value="all">{t('networth_all')} ({assets.length + liabilities.length})</TabsTrigger>
-                            <TabsTrigger value="assets">{t('networth_assets')} ({assets.length})</TabsTrigger>
+                            <TabsTrigger value="all">{t('networth_all')} ({assetsWithStocks.length + liabilities.length})</TabsTrigger>
+                            <TabsTrigger value="assets">{t('networth_assets')} ({assetsWithStocks.length})</TabsTrigger>
                             <TabsTrigger value="liabilities">{t('networth_liabilities')} ({liabilities.length})</TabsTrigger>
                         </TabsList>
                     </Tabs>
@@ -371,16 +427,19 @@ export default function NetWorth() {
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {items.map((item, index) => {
-                            const isAsset = activeTab === "all" ? assets.some(a => a.id === item.id) : activeTab === "assets";
+                            const isAsset = activeTab === "all" ? assetsWithStocks.some(a => a.id === item.id) : activeTab === "assets";
+                            const sgdEq = item._isVirtual
+                                ? totalStocksValue
+                                : baseEquivalents[`${isAsset ? "asset" : "liability"}_${item.id}`];
                             return (
                                 <AssetLiabilityCard
                                     key={item.id}
                                     item={item}
                                     isAsset={isAsset}
-                                    onEdit={handleEdit}
-                                    onDelete={handleDelete}
+                                    onEdit={item._isVirtual ? undefined : handleEdit}
+                                    onDelete={item._isVirtual ? undefined : handleDelete}
                                     index={index}
-                                    sgdEquivalent={baseEquivalents[`${isAsset ? "asset" : "liability"}_${item.id}`]}
+                                    sgdEquivalent={sgdEq}
                                     baseCurrency={baseCurrency}
                                 />
                             );
