@@ -25,6 +25,12 @@ export default function MarketsTab() {
         retry: false
     });
 
+    const { data: holdings = [] } = useQuery({
+        queryKey: ["stockHoldings"],
+        queryFn: () => base44.entities.StockHolding.list(),
+        enabled: !!user,
+    });
+
     // Load favourites from DB if logged in, else localStorage
     const { data: dbFavorites = [] } = useQuery({
         queryKey: ['stockFavorites'],
@@ -100,7 +106,7 @@ export default function MarketsTab() {
                     <Tabs value={activeTab} onValueChange={setActiveTab}>
                         <TabsList className="bg-white border border-slate-200">
                             <TabsTrigger value="favourites">Favourites ({bookmarks.length})</TabsTrigger>
-                            {user && <TabsTrigger value="mystocks">My Stocks</TabsTrigger>}
+                            {user && <TabsTrigger value="mystocks">My Stocks ({holdings.length})</TabsTrigger>}
                         </TabsList>
                     </Tabs>
                 </div>
