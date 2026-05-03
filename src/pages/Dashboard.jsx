@@ -106,6 +106,7 @@ export default function Dashboard() {
     }, [holdings, stockQuotes, fxRates, baseCurrency]);
 
     const isLoading = loadingTx || loadingAssets || loadingLiab || currencyLoading;
+    const showSkeletons = isLoading || (isConverting && convertedData.totalAssets === 0 && convertedData.monthlyIncome === 0);
 
     // Calculate metrics - memoized
     const { now, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, currentMonthTx, lastMonthTx } = useMemo(() => {
@@ -271,7 +272,7 @@ export default function Dashboard() {
                     </div>
                 </motion.div>
 
-                {(isLoading || isConverting) ? (
+                {showSkeletons ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                         {[1, 2, 3, 4].map(i => (
                             <Skeleton key={i} className="h-36 rounded-2xl" />
