@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { HardDrive, Loader2, AlertTriangle } from 'lucide-react';
+import { Cloud, Loader2, AlertTriangle } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -107,7 +107,7 @@ export default function GoogleDriveConnector() {
     <>
       <div className="flex items-center justify-between p-4 rounded-xl border border-slate-100 bg-slate-50">
         <div className="flex items-center gap-3">
-          <HardDrive className="h-4 w-4 text-blue-600" />
+          <Cloud className="h-4 w-4 text-blue-600" />
           <div>
             <p className="font-medium text-slate-900">Google Drive Cloud Storage</p>
             <p className="text-xs text-slate-500">
