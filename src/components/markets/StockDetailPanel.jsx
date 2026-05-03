@@ -180,6 +180,11 @@ Return only valid JSON, no other text.`,
                     <div>
                         <div className="flex items-center gap-2">
                             <h2 className="text-xl font-bold text-slate-900">{symbol}</h2>
+                            {user && (
+                                <button onClick={() => setShowAddModal(true)} className="p-1" title="Add to My Stocks">
+                                    <PlusCircle className="h-5 w-5 text-blue-400 hover:text-blue-600" />
+                                </button>
+                            )}
                             <button onClick={onToggleBookmark} className="p-1">
                                 <Star className={`h-5 w-5 ${isBookmarked ? "fill-amber-400 text-amber-400" : "text-slate-300 hover:text-amber-400"}`} />
                             </button>
@@ -187,11 +192,6 @@ Return only valid JSON, no other text.`,
                         <p className="text-sm text-slate-500">{name}</p>
                     </div>
                     <div className="flex items-center gap-3">
-                        {user && (
-                            <Button variant="outline" size="sm" onClick={() => setShowAddModal(true)} className="gap-1.5 text-xs h-8 border-blue-200 text-blue-600 hover:bg-blue-50">
-                                <PlusCircle className="h-3.5 w-3.5" /> Add to My Stocks
-                            </Button>
-                        )}
                         <div className="text-right">
                             {loadingChart || meta.regularMarketPrice == null ? (
                                 <>
