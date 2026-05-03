@@ -16,8 +16,16 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Missing fileName or fileContent' }, { status: 400 });
     }
 
-    // Get Google Drive access token
-    const { accessToken } = await base44.asServiceRole.connectors.getConnection('googledrive');
+    // Get Google Drive access token from app user connector
+    const connectorId = '69f7630d34455d6bce6e7b2f'; // "Google ID for Web application"
+    let { accessToken } = await base44.asServiceRole.connectors.getCurrentAppUserConnection(connectorId);
+
+    if (!accessToken) {
+      return Response.json({ 
+        error: 'Google Drive not connected',
+        needsConnection: true
+      }, { status: 403 });
+    }
 
     // Create file metadata
     const fileMetadata = {

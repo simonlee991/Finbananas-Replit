@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import FeedbackForm from "@/components/settings/FeedbackForm";
+import GoogleDriveConnector from "@/components/settings/GoogleDriveConnector";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -442,6 +443,22 @@ export default function Settings() {
                                 )}
                             </Button>
                         </div>
+                    </motion.div>
+                )}
+
+                {/* Google Drive Section */}
+                {!isLoading && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.15 }}
+                        className="bg-white rounded-2xl p-6 border border-slate-100 mt-6"
+                    >
+                        <div className="flex items-center gap-3 mb-4">
+                            <h2 className="text-lg font-semibold text-slate-900">Cloud Storage</h2>
+                            <p className="text-sm text-slate-500 ml-auto">Manage integrations</p>
+                        </div>
+                        <GoogleDriveConnector />
                     </motion.div>
                 )}
 
