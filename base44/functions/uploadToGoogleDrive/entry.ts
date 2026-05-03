@@ -26,33 +26,36 @@ Deno.serve(async (req) => {
       parents: [folderId]
     };
 
-    // Convert base64 or string content to blob
-    const fileData = typeof fileContent === 'string' 
-      ? new TextEncoder().encode(fileContent)
-      : new Uint8Array(Buffer.from(fileContent, 'base64'));
+    // Convert string content to bytes
+    const fileBytes = new TextEncoder().encode(fileContent);
 
-    // Create multipart form data
-    const boundary = '===============7330845974216740156==';
-    const multipartBody = [
-      `--${boundary}`,
-      'Content-Type: application/json; charset=UTF-8',
-      '',
-      JSON.stringify(fileMetadata),
-      `--${boundary}`,
-      `Content-Type: ${mimeType}`,
-      '',
-      fileData,
-      `--${boundary}--`
-    ].join('\r\n');
-
-    // Upload to Google Drive
-    const uploadResponse = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+    // Step 1: Initialize resumable upload session
+    const initResponse = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${accessToken}`,
-        'Content-Type': `multipart/related; boundary=${boundary}`
+        'Content-Type': 'application/json'
       },
-      body: multipartBody
+      body: JSON.stringify(fileMetadata)
+    });
+
+    if (!initResponse.ok) {
+      const error = await initResponse.text();
+      return Response.json({ error: `Failed to initialize upload: ${error}` }, { status: 500 });
+    }
+
+    const sessionUri = initResponse.headers.get('location');
+    if (!sessionUri) {
+      return Response.json({ error: 'No session URI returned from Google Drive' }, { status: 500 });
+    }
+
+    // Step 2: Upload file content to the session
+    const uploadResponse = await fetch(sessionUri, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': mimeType
+      },
+      body: fileBytes
     });
 
     if (!uploadResponse.ok) {
