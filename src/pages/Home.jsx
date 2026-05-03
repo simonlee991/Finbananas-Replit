@@ -280,10 +280,6 @@ export default function Home() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.8 }}
                     >
-                        {/* Gold banner */}
-                        <div className="inline-block mb-6 px-5 py-2 rounded-full font-bold text-sm" style={{ background: '#ffd700', color: '#010066' }}>
-                            🇲🇾 Malaysia Boleh — We Can Do It!
-                        </div>
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
                             Ready to Take Control of Your Finances?
                         </h2>
