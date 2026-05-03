@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import MarketIndices from "./MarketIndices";
 import StockSearch from "./StockSearch";
 import FavoritesList from "./FavoritesList";
+import MyStocksList from "./MyStocksList";
 import StockDetailPanel from "./StockDetailPanel";
 import { Star } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -101,6 +102,10 @@ export default function MarketsTab() {
                 onToggleBookmark={handleToggleBookmark}
                 onSelectSymbol={handleSelectSymbol}
             />
+
+            {user && (
+                <MyStocksList onSelectSymbol={handleSelectSymbol} />
+            )}
 
             {selectedSymbol && (
                 <StockDetailPanel

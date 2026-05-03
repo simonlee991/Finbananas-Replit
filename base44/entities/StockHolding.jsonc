@@ -1,0 +1,44 @@
+{
+  "name": "StockHolding",
+  "type": "object",
+  "properties": {
+    "symbol": {
+      "type": "string",
+      "description": "Stock ticker symbol"
+    },
+    "name": {
+      "type": "string",
+      "description": "Stock display name"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Number of shares held"
+    },
+    "avg_cost": {
+      "type": "number",
+      "description": "Average cost per share (optional)"
+    },
+    "currency": {
+      "type": "string",
+      "description": "Currency of the stock"
+    }
+  },
+  "required": [
+    "symbol",
+    "quantity"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
