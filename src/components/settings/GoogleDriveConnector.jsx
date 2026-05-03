@@ -109,7 +109,7 @@ export default function GoogleDriveConnector() {
         <div className="flex items-center gap-3">
           <Cloud className="h-4 w-4 text-blue-600" />
           <div>
-            <p className="font-medium text-slate-900">Google Drive Cloud Storage</p>
+            <p className="font-medium text-slate-900">Google Drive</p>
             <p className="text-xs text-slate-500">
               {isConnected ? 'Auto-sync reports & documents' : 'Disabled'}
             </p>
