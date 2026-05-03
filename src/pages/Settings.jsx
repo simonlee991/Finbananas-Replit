@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import FeedbackForm from "@/components/settings/FeedbackForm";
-import GoogleDriveFolderManager from "@/components/settings/GoogleDriveFolderManager";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -444,11 +443,6 @@ export default function Settings() {
                             </Button>
                         </div>
                     </motion.div>
-                )}
-
-                {/* Google Drive Integration */}
-                {!isLoading && user && (
-                    <GoogleDriveFolderManager />
                 )}
 
                 {/* Feedback Section */}
