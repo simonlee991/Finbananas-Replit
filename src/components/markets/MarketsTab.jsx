@@ -105,8 +105,8 @@ export default function MarketsTab() {
                 <div className="flex items-center justify-between mb-4">
                     <Tabs value={activeTab} onValueChange={setActiveTab}>
                         <TabsList className="bg-white border border-slate-200">
-                            <TabsTrigger value="favourites">Favourites ({bookmarks.length})</TabsTrigger>
                             {user && <TabsTrigger value="mystocks">My Stocks ({holdings.length})</TabsTrigger>}
+                            <TabsTrigger value="favourites">Favourites ({bookmarks.length})</TabsTrigger>
                         </TabsList>
                     </Tabs>
                 </div>
