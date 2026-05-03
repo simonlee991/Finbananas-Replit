@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { HardDrive, Loader2, AlertTriangle } from "lucide-react";
@@ -39,29 +39,16 @@ export default function GoogleDriveFolderManager() {
             if (data.folder_link) {
                 setFolderLink(data.folder_link);
             }
+            setIsConnecting(false);
+        },
+        onError: () => {
+            setIsConnecting(false);
         },
     });
 
     const handleEnable = async () => {
-        try {
-            setIsConnecting(true);
-            // Get Google Drive connection URL and open it
-            const connectUrl = await base44.connectors.connectAppUser("google_drive_finbananas");
-            const popup = window.open(connectUrl, "_blank");
-
-            // Poll for popup close
-            const timer = setInterval(() => {
-                if (!popup || popup.closed) {
-                    clearInterval(timer);
-                    setIsConnecting(false);
-                    // After user connects, create the folder
-                    manageFolderMutation.mutate("create");
-                }
-            }, 500);
-        } catch (error) {
-            setIsConnecting(false);
-            console.error("Failed to connect Google Drive:", error);
-        }
+        setIsConnecting(true);
+        manageFolderMutation.mutate("create");
     };
 
     const isEnabled = syncRecord?.is_enabled ?? false;

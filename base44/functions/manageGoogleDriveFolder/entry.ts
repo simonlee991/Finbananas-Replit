@@ -13,7 +13,7 @@ Deno.serve(async (req) => {
 
         if (action === 'create') {
             // Get Google Drive connection
-            const { accessToken } = await base44.asServiceRole.connectors.getCurrentAppUserConnection('google_drive_finbananas');
+            const { accessToken } = await base44.asServiceRole.connectors.getConnection('googledrive');
 
             // Create folder on Google Drive
             const createFolderRes = await fetch(
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
             }
 
             // Get Google Drive connection
-            const { accessToken } = await base44.asServiceRole.connectors.getCurrentAppUserConnection('google_drive_finbananas');
+            const { accessToken } = await base44.asServiceRole.connectors.getConnection('googledrive');
 
             // Delete folder from Google Drive
             const deleteFolderRes = await fetch(
