@@ -190,9 +190,6 @@ export default function Home() {
                         transition={{ delay: 0.2 }}
                         className="text-center mb-12"
                     >
-                        <div className="inline-block mb-3 px-4 py-1 rounded-full text-sm font-semibold" style={{ background: '#ffd700', color: '#010066' }}>
-                            🇲🇾 Direka Untuk Malaysia
-                        </div>
                         <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#010066' }}>
                             Everything You Need to Master Your Finances
                         </h2>
