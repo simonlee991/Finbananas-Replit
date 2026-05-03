@@ -110,25 +110,25 @@ export default function MyStocksList({ onSelectSymbol }) {
 
             {/* Portfolio summary */}
             {holdings.length > 0 && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
-                    <div className="bg-white border border-slate-100 rounded-xl p-3">
-                        <div className="text-xs text-slate-500 mb-1">Total Market Value</div>
-                        <div className="text-lg font-bold text-slate-900">
+                <div className={`grid grid-cols-1 gap-4 mb-4 ${hasAnyCost ? "md:grid-cols-3" : "md:grid-cols-1 max-w-xs"}`}>
+                    <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 md:p-4">
+                        <p className="text-xs md:text-sm text-blue-600 font-medium truncate">Total Market Value ({baseCurrency})</p>
+                        <p className="text-base md:text-2xl font-bold text-blue-700 truncate">
                             {loadingQuotes ? <Skeleton className="h-6 w-24" /> : totalValue > 0 ? formatCurrency(totalValue, baseCurrency) : "—"}
-                        </div>
+                        </p>
                     </div>
                     {hasAnyCost && (
                         <>
-                            <div className="bg-white border border-slate-100 rounded-xl p-3">
-                                <div className="text-xs text-slate-500 mb-1">Total Cost Basis</div>
-                                <div className="text-lg font-bold text-slate-900">{formatCurrency(totalCost, baseCurrency)}</div>
+                            <div className="bg-white border border-slate-100 rounded-xl p-3 md:p-4">
+                                <p className="text-xs md:text-sm text-slate-600 font-medium truncate">Total Cost Basis ({baseCurrency})</p>
+                                <p className="text-base md:text-2xl font-bold text-slate-700 truncate">{formatCurrency(totalCost, baseCurrency)}</p>
                             </div>
-                            <div className={`border rounded-xl p-3 ${gainLoss >= 0 ? "bg-emerald-50 border-emerald-100" : "bg-rose-50 border-rose-100"}`}>
-                                <div className="text-xs text-slate-500 mb-1">Unrealised P&L</div>
-                                <div className={`text-lg font-bold ${gainLoss >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
+                            <div className={`border rounded-xl p-3 md:p-4 ${gainLoss >= 0 ? "bg-emerald-50 border-emerald-100" : "bg-rose-50 border-rose-100"}`}>
+                                <p className={`text-xs md:text-sm font-medium truncate ${gainLoss >= 0 ? "text-emerald-600" : "text-rose-600"}`}>Unrealised P&L ({baseCurrency})</p>
+                                <p className={`text-base md:text-2xl font-bold truncate ${gainLoss >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
                                     {gainLoss >= 0 ? "+" : ""}{formatCurrency(gainLoss, baseCurrency)}
-                                    {gainLossPct != null && <span className="text-xs ml-1">({gainLoss >= 0 ? "+" : ""}{gainLossPct.toFixed(2)}%)</span>}
-                                </div>
+                                    {gainLossPct != null && <span className="text-xs md:text-sm font-medium ml-1">({gainLoss >= 0 ? "+" : ""}{gainLossPct.toFixed(2)}%)</span>}
+                                </p>
                             </div>
                         </>
                     )}
