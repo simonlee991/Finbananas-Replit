@@ -8,6 +8,7 @@ import { TrendingUp, TrendingDown, Trash2, Briefcase, Pencil, Check, X, Plus } f
 import AddToMyStocksModal from "./AddToMyStocksModal";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyConverter";
+import AnimatedNumber from "@/components/utils/AnimatedNumber";
 
 export default function MyStocksList({ onSelectSymbol }) {
     const [quotes, setQuotes] = useState({});
@@ -119,7 +120,7 @@ export default function MyStocksList({ onSelectSymbol }) {
                     <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 md:p-4">
                         <p className="text-xs md:text-sm text-blue-600 font-medium truncate">Total Market Value ({baseCurrency})</p>
                         <p className="text-base md:text-2xl font-bold text-blue-700 truncate">
-                            {!dataReady ? <Skeleton className="h-7 w-32 mt-1" /> : totalValue > 0 ? formatCurrency(totalValue, baseCurrency) : "—"}
+                            {!dataReady ? <Skeleton className="h-7 w-32 mt-1" /> : totalValue > 0 ? <AnimatedNumber value={totalValue} formatter={(v) => formatCurrency(v, baseCurrency)} /> : "—"}
                         </p>
                     </div>
                     {hasAnyCost && (
@@ -127,7 +128,7 @@ export default function MyStocksList({ onSelectSymbol }) {
                             <div className="bg-white border border-slate-100 rounded-xl p-3 md:p-4">
                                 <p className="text-xs md:text-sm text-slate-600 font-medium truncate">Total Cost Basis ({baseCurrency})</p>
                                 <p className="text-base md:text-2xl font-bold text-slate-700 truncate">
-                                    {!dataReady ? <Skeleton className="h-7 w-32 mt-1" /> : formatCurrency(totalCost, baseCurrency)}
+                                    {!dataReady ? <Skeleton className="h-7 w-32 mt-1" /> : <AnimatedNumber value={totalCost} formatter={(v) => formatCurrency(v, baseCurrency)} />}
                                 </p>
                             </div>
                             <div className={`border rounded-xl p-3 md:p-4 ${!dataReady || gainLoss >= 0 ? "bg-emerald-50 border-emerald-100" : "bg-rose-50 border-rose-100"}`}>
@@ -135,7 +136,7 @@ export default function MyStocksList({ onSelectSymbol }) {
                                 <p className={`text-base md:text-2xl font-bold truncate ${!dataReady || gainLoss >= 0 ? "text-emerald-700" : "text-rose-700"}`}>
                                     {!dataReady ? <Skeleton className="h-7 w-32 mt-1" /> : (
                                         <>
-                                            {gainLoss >= 0 ? "+" : ""}{formatCurrency(gainLoss, baseCurrency)}
+                                            {gainLoss >= 0 ? "+" : ""}<AnimatedNumber value={gainLoss} formatter={(v) => formatCurrency(v, baseCurrency)} />
                                             {gainLossPct != null && <span className="text-xs md:text-sm font-medium ml-1">({gainLoss >= 0 ? "+" : ""}{gainLossPct.toFixed(2)}%)</span>}
                                         </>
                                     )}

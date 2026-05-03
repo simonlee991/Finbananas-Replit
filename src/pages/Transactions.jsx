@@ -12,6 +12,7 @@ import TransactionList from "@/components/transactions/TransactionList";
 import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyConverter";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
+import AnimatedNumber from "@/components/utils/AnimatedNumber";
 
 export default function Transactions() {
     const { baseCurrency } = useBaseCurrency();
@@ -214,15 +215,15 @@ export default function Transactions() {
                     >
                         <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 md:p-4">
                             <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">{t('transactions_income')} ({baseCurrency})</p>
-                            <p className="text-base md:text-2xl font-bold text-emerald-700 truncate">{formatCurrency(totalsBase.income, baseCurrency)}</p>
+                            <p className="text-base md:text-2xl font-bold text-emerald-700 truncate"><AnimatedNumber value={totalsBase.income} formatter={(v) => formatCurrency(v, baseCurrency)} /></p>
                         </div>
                         <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 md:p-4">
                             <p className="text-xs md:text-sm text-rose-600 font-medium truncate">{t('transactions_expenses')} ({baseCurrency})</p>
-                            <p className="text-base md:text-2xl font-bold text-rose-700 truncate">{formatCurrency(totalsBase.expense, baseCurrency)}</p>
+                            <p className="text-base md:text-2xl font-bold text-rose-700 truncate"><AnimatedNumber value={totalsBase.expense} formatter={(v) => formatCurrency(v, baseCurrency)} /></p>
                         </div>
                         <div className={`border rounded-xl p-3 md:p-4 ${totalsBase.income - totalsBase.expense >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
                             <p className={`text-xs md:text-sm font-medium truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('dashboard_disposable')} ({baseCurrency})</p>
-                            <p className={`text-base md:text-2xl font-bold truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-700" : "text-amber-700"}`}>{formatCurrency(totalsBase.income - totalsBase.expense, baseCurrency)}</p>
+                            <p className={`text-base md:text-2xl font-bold truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-700" : "text-amber-700"}`}><AnimatedNumber value={totalsBase.income - totalsBase.expense} formatter={(v) => formatCurrency(v, baseCurrency)} /></p>
                         </div>
                     </motion.div>
                 )}
