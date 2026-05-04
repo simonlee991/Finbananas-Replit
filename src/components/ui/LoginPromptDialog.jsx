@@ -8,8 +8,8 @@ import {
     AlertDialogDescription,
     AlertDialogFooter,
     AlertDialogCancel,
-    AlertDialogAction,
 } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import { LogIn } from "lucide-react";
 import { getLoginReturnUrl } from "@/lib/getLoginReturnUrl";
 
@@ -28,17 +28,18 @@ export default function LoginPromptDialog({ open, onOpenChange }) {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction
+                    <Button
                         className="bg-emerald-600 hover:bg-emerald-700 text-white"
                         onClick={() => {
                             onOpenChange(false);
                             setTimeout(() => {
                                 base44.auth.redirectToLogin(getLoginReturnUrl());
-                            }, 150);
+                            }, 200);
                         }}
                     >
+                        <LogIn className="h-4 w-4 mr-2" />
                         Sign In / Register
-                    </AlertDialogAction>
+                    </Button>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
