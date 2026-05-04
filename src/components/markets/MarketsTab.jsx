@@ -7,7 +7,7 @@ import MyStocksList from "./MyStocksList";
 import StockDetailPanel from "./StockDetailPanel";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-
+import LoginPromptDialog from "@/components/ui/LoginPromptDialog";
 
 const BOOKMARKS_KEY = "finbananas_market_bookmarks";
 
@@ -59,8 +59,13 @@ export default function MarketsTab() {
         }).catch(() => setLoadingIndices(false));
     }, []);
 
+    const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+
     const handleToggleBookmark = (stock) => {
-        if (!user) return;
+        if (!user) {
+            setShowLoginPrompt(true);
+            return;
+        }
         const existing = dbFavorites.find(b => b.symbol === stock.symbol);
         if (existing) {
             removeFavMutation.mutate(existing.id);
@@ -78,6 +83,7 @@ export default function MarketsTab() {
 
     return (
         <div>
+        <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
             <StockSearch
                 bookmarks={bookmarks}
                 onToggleBookmark={handleToggleBookmark}
@@ -104,14 +110,11 @@ export default function MarketsTab() {
                 </div>
 
                 {activeTab === "favourites" && (
-                    <>
-                        {!user && <p className="text-xs text-slate-400 mb-2">Sign in first</p>}
-                        <FavoritesList
-                            bookmarks={bookmarks}
-                            onToggleBookmark={handleToggleBookmark}
-                            onSelectSymbol={handleSelectSymbol}
-                        />
-                    </>
+                    <FavoritesList
+                        bookmarks={bookmarks}
+                        onToggleBookmark={handleToggleBookmark}
+                        onSelectSymbol={handleSelectSymbol}
+                    />
                 )}
 
                 {activeTab === "mystocks" && user && (

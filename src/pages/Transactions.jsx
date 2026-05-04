@@ -13,12 +13,13 @@ import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyCon
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
 import AnimatedNumber from "@/components/utils/AnimatedNumber";
-
+import LoginPromptDialog from "@/components/ui/LoginPromptDialog";
 
 export default function Transactions() {
     const { baseCurrency } = useBaseCurrency();
     const { t } = useLanguage();
     const [showForm, setShowForm] = useState(false);
+    const [showLoginPrompt, setShowLoginPrompt] = useState(false);
     const modalRef = useRef(null);
 
     useEffect(() => {
@@ -238,17 +239,13 @@ export default function Transactions() {
                         </TabsList>
                     </Tabs>
                     {filter !== "all" && (
-                        <div className="flex flex-col items-end gap-1">
-                            <Button
-                                onClick={() => { setEditingTx(null); setShowForm(true); }}
-                                disabled={!user}
-                                className={`h-11 ${filter === "income" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
-                            >
-                                <Plus className="h-4 w-4 mr-2" />
-                                {filter === "income" ? t('transactions_add_income') : t('transactions_add_expense')}
-                            </Button>
-                            {!user && <p className="text-xs text-slate-400">Sign in first</p>}
-                        </div>
+                        <Button
+                            onClick={() => { if (!user) { setShowLoginPrompt(true); return; } setEditingTx(null); setShowForm(true); }}
+                            className={`h-11 ${filter === "income" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
+                        >
+                            <Plus className="h-4 w-4 mr-2" />
+                            {filter === "income" ? t('transactions_add_income') : t('transactions_add_expense')}
+                        </Button>
                     )}
                 </div>
 
@@ -269,7 +266,7 @@ export default function Transactions() {
                 )}
             </div>
             </div>
-
+            <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
         </PullToRefresh>
     );
 }
