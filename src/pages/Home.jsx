@@ -158,7 +158,7 @@ export default function Home() {
                                 size="lg"
                                 className="text-lg px-8 text-white font-bold shadow-lg"
                                 style={{ background: '#cc0001' }}
-                                onClick={() => base44.auth.redirectToLogin()}
+                                onClick={() => base44.auth.redirectToLogin(window.location.pathname + window.location.search)}
                             >
                                 Start Now
                                 <ArrowRight className="ml-2 h-5 w-5" />
