@@ -64,7 +64,7 @@ export default function Layout({ children, currentPageName }) {
     const directionRef = useRef(1);
     const prevUserRef = useRef(null);
 
-    const { data: user } = useQuery({
+    const { data: user, isLoading: isLoadingUser } = useQuery({
         queryKey: ['currentUser'],
         queryFn: () => base44.auth.me(),
         retry: false
@@ -179,7 +179,7 @@ export default function Layout({ children, currentPageName }) {
                     </div>
                     
                     <nav className="flex-1 px-4 space-y-1">
-                        {navigation.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || !!user)).map((item) => {
+                        {navigation.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || (!isLoadingUser && !!user))).map((item) => {
                             const isActive = currentPageName === item.page;
                             return (
                                 <Link
@@ -290,7 +290,7 @@ export default function Layout({ children, currentPageName }) {
                 style={{ touchAction: 'none' }}
             >
                 <div className="flex">
-                    {bottomTabs.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || !!user)).map((item) => {
+                    {bottomTabs.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || (!isLoadingUser && !!user))).map((item) => {
                         const isActive = currentPageName === item.page;
                         return (
                             <Link
