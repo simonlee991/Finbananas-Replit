@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback } from "react";
+import React, { useEffect, useRef, useCallback, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -70,6 +70,27 @@ export default function Layout({ children, currentPageName }) {
         queryFn: () => base44.auth.me(),
         retry: false
     });
+
+    // Per-tab history: remember the last path visited for each tab's root page
+    const [tabHistory, setTabHistory] = useState({});
+    const tabRoots = {
+        Dashboard: "/Dashboard",
+        Transactions: "/Transactions",
+        NetWorth: "/NetWorth",
+        Investments: "/stocks",
+        Products: "/products",
+        Calculator: "/Calculator",
+        Advisor: "/Advisor",
+        Settings: "/Settings",
+        AdminConfig: "/AdminConfig",
+    };
+
+    useEffect(() => {
+        const tabItem = bottomTabKeys.find(t => t.page === currentPageName);
+        if (tabItem) {
+            setTabHistory(prev => ({ ...prev, [tabItem.page]: location.pathname + location.search }));
+        }
+    }, [location.pathname, currentPageName]);
 
     const { data: accessRecords = [] } = useQuery({
         queryKey: ['pageAccess'],
@@ -266,6 +287,7 @@ export default function Layout({ children, currentPageName }) {
                             variant="ghost"
                             size="sm"
                             onClick={() => navigate(-1)}
+                            aria-label="Go back"
                             className="flex items-center gap-1 text-slate-700 dark:text-slate-200 -ml-2 px-2"
                         >
                             <ChevronLeft className="h-5 w-5" />
@@ -293,10 +315,15 @@ export default function Layout({ children, currentPageName }) {
                 <div className="flex">
                     {bottomTabs.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || (!isLoadingUser && !!user))).map((item) => {
                         const isActive = currentPageName === item.page;
+                        const defaultPath = item.path || createPageUrl(item.page);
+                        const restoredPath = tabHistory[item.page] || defaultPath;
+                        const navTarget = isActive ? defaultPath : restoredPath;
                         return (
                             <Link
                                 key={item.name}
-                                to={item.path || createPageUrl(item.page)}
+                                to={navTarget}
+                                aria-label={item.name}
+                                aria-current={isActive ? "page" : undefined}
                                 className={`flex-1 flex flex-col items-center justify-center gap-1 select-none transition-colors ${
                                     isActive ? "text-emerald-600" : "text-slate-400"
                                 }`}

@@ -56,6 +56,15 @@ export default function MyStocksList({ onSelectSymbol }) {
 
     const updateMutation = useMutation({
         mutationFn: ({ id, data }) => base44.entities.StockHolding.update(id, data),
+        onMutate: async ({ id, data }) => {
+            await queryClient.cancelQueries({ queryKey: ["stockHoldings"] });
+            const previous = queryClient.getQueryData(["stockHoldings"]);
+            queryClient.setQueryData(["stockHoldings"], old =>
+                (old || []).map(h => h.id === id ? { ...h, ...data } : h)
+            );
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(["stockHoldings"], ctx.previous),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["stockHoldings"] });
             setEditingId(null);
@@ -64,6 +73,13 @@ export default function MyStocksList({ onSelectSymbol }) {
 
     const deleteMutation = useMutation({
         mutationFn: (id) => base44.entities.StockHolding.delete(id),
+        onMutate: async (id) => {
+            await queryClient.cancelQueries({ queryKey: ["stockHoldings"] });
+            const previous = queryClient.getQueryData(["stockHoldings"]);
+            queryClient.setQueryData(["stockHoldings"], old => (old || []).filter(h => h.id !== id));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(["stockHoldings"], ctx.previous),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ["stockHoldings"] }),
     });
 
@@ -188,20 +204,20 @@ export default function MyStocksList({ onSelectSymbol }) {
                                     <div className="flex items-center gap-1 ml-2">
                                         {!isEditing && (
                                             <>
-                                                <button onClick={() => handleEdit(h)} className="p-1 text-slate-400 hover:text-slate-700 transition-colors">
+                                                <button onClick={() => handleEdit(h)} aria-label={`Edit ${h.symbol}`} className="p-1 text-slate-400 hover:text-slate-700 transition-colors">
                                                     <Pencil className="h-3.5 w-3.5" />
                                                 </button>
-                                                <button onClick={() => deleteMutation.mutate(h.id)} className="p-1 text-slate-400 hover:text-rose-500 transition-colors">
+                                                <button onClick={() => deleteMutation.mutate(h.id)} aria-label={`Delete ${h.symbol}`} className="p-1 text-slate-400 hover:text-rose-500 transition-colors">
                                                     <Trash2 className="h-3.5 w-3.5" />
                                                 </button>
                                             </>
                                         )}
                                         {isEditing && (
                                             <>
-                                                <button onClick={() => handleSaveEdit(h.id)} className="p-1 text-emerald-600 hover:text-emerald-700">
+                                                <button onClick={() => handleSaveEdit(h.id)} aria-label="Save changes" className="p-1 text-emerald-600 hover:text-emerald-700">
                                                     <Check className="h-3.5 w-3.5" />
                                                 </button>
-                                                <button onClick={() => setEditingId(null)} className="p-1 text-slate-400 hover:text-slate-700">
+                                                <button onClick={() => setEditingId(null)} aria-label="Cancel edit" className="p-1 text-slate-400 hover:text-slate-700">
                                                     <X className="h-3.5 w-3.5" />
                                                 </button>
                                             </>

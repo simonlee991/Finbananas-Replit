@@ -90,6 +90,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                     <Button 
                                         variant="ghost" 
                                         size="icon" 
+                                        aria-label={`Options for ${categoryLabels[transaction.category] || transaction.category}`}
                                         className="opacity-0 group-hover:opacity-100 md:transition-opacity h-11 w-11 opacity-100 md:opacity-0"
                                     >
                                         <MoreHorizontal className="h-5 w-5" />

@@ -59,6 +59,7 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
                             <Button 
                                 variant="ghost" 
                                 size="icon" 
+                                aria-label={`Options for ${item.name}`}
                                 className="opacity-100 md:opacity-0 md:group-hover:opacity-100 md:transition-opacity h-11 w-11"
                             >
                                 <MoreHorizontal className="h-5 w-5" />
