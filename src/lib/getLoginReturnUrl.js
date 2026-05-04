@@ -11,19 +11,8 @@ import { appParams } from '@/lib/app-params';
 export function getLoginReturnUrl() {
     const currentPath = window.location.pathname + window.location.search;
 
-    // Try to get the public origin from fromUrl (the app's original entry URL)
-    try {
-        if (appParams.fromUrl) {
-            const fromOrigin = new URL(appParams.fromUrl).origin;
-            // Only use it if it differs from our current origin (i.e. we're in an iframe)
-            // OR always use it — it's always the right public base
-            return `${fromOrigin}${currentPath}`;
-        }
-    } catch (e) {
-        // fromUrl wasn't a valid URL, fall through
-    }
-
-    // Try appBaseUrl as fallback
+    // Highest priority: appBaseUrl — always the canonical public origin
+    // This is the reliable source in iOS/embedded/iframe contexts
     try {
         if (appParams.appBaseUrl) {
             const base = appParams.appBaseUrl.replace(/\/$/, '');
@@ -31,6 +20,16 @@ export function getLoginReturnUrl() {
         }
     } catch (e) {
         // ignore
+    }
+
+    // Second: fromUrl (the app's original entry URL)
+    try {
+        if (appParams.fromUrl) {
+            const fromOrigin = new URL(appParams.fromUrl).origin;
+            return `${fromOrigin}${currentPath}`;
+        }
+    } catch (e) {
+        // fromUrl wasn't a valid URL, fall through
     }
 
     // Last resort: just use the current full URL
