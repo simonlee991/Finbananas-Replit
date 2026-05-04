@@ -47,6 +47,10 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
         >
             <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-6">{t('dash_expense_breakdown')}</h3>
             
+            {data.length === 0 && (
+                <p className="text-sm text-slate-400 text-center py-6">No data found in Transactions</p>
+            )}
+
             {/* Desktop: side by side */}
             <div className="hidden sm:flex items-center gap-6">
                 <div className="w-56 h-56 flex-shrink-0">

@@ -101,6 +101,10 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
                 </Button>
             </div>
             
+            {data.length === 0 && (
+                <p className="text-sm text-slate-400 text-center py-6">No data found in Net Worth</p>
+            )}
+
             <div ref={chartRef} className="bg-card dark:bg-slate-900 p-2 sm:p-4">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:gap-6">
                     <div className="w-full sm:w-72 h-64 sm:h-72 flex-shrink-0">
