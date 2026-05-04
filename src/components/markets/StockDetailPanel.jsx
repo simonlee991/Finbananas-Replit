@@ -182,8 +182,8 @@ Return only valid JSON, no other text.`,
                     <div>
                         <div className="flex items-center gap-2">
                             <h2 className="text-xl font-bold text-slate-900">{symbol}</h2>
-                            {!isIndex && (
-                                <button onClick={() => { if (!user) { setShowLoginPrompt(true); return; } setShowAddModal(true); }} className="p-1" title="Add to My Stocks">
+                            {!isIndex && user && (
+                                <button onClick={() => setShowAddModal(true)} className="p-1" title="Add to My Stocks">
                                     <PlusCircle className="h-5 w-5 text-blue-400 hover:text-blue-600" />
                                 </button>
                             )}

@@ -425,19 +425,9 @@ export default function NetWorth() {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-center py-16 bg-card rounded-2xl border border-slate-100"
+                        className="text-center py-16 text-slate-400 text-sm"
                     >
-                        <p className="text-slate-400 mb-4">
-                            {t('networth_no_items')} {activeTab} {t('networth_no_items_added')}
-                        </p>
-                        <Button 
-                            variant="outline"
-                            disabled={!currentUser}
-                            onClick={() => { if (!currentUser) { setShowLoginPrompt(true); return; } setShowForm(true); }}
-                        >
-                            <Plus className="h-4 w-4 mr-2" />
-                            {activeTab === "assets" ? t('networth_add_first_asset') : t('networth_add_first_liability')}
-                        </Button>
+                        <p>{t('networth_no_items')} {activeTab} {t('networth_no_items_added')}</p>
                     </motion.div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

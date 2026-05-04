@@ -98,29 +98,31 @@ export default function MarketsTab() {
                 onSelectSymbol={handleSelectSymbol}
             />
 
-            {/* Favourites / My Stocks Tabs */}
-            <div className="mt-6">
-                <div className="flex items-center justify-between mb-4">
-                    <Tabs value={activeTab} onValueChange={setActiveTab}>
-                        <TabsList className="bg-white border border-slate-200">
-                            {user && <TabsTrigger value="mystocks">My Stocks ({holdings.length})</TabsTrigger>}
-                            <TabsTrigger value="favourites">Favourites ({bookmarks.length})</TabsTrigger>
-                        </TabsList>
-                    </Tabs>
+            {/* My Stocks / Favourites Tabs — only shown to logged-in users */}
+            {user && (
+                <div className="mt-6">
+                    <div className="flex items-center justify-between mb-4">
+                        <Tabs value={activeTab} onValueChange={setActiveTab}>
+                            <TabsList className="bg-white border border-slate-200">
+                                <TabsTrigger value="mystocks">My Stocks ({holdings.length})</TabsTrigger>
+                                <TabsTrigger value="favourites">Favourites ({bookmarks.length})</TabsTrigger>
+                            </TabsList>
+                        </Tabs>
+                    </div>
+
+                    {activeTab === "favourites" && (
+                        <FavoritesList
+                            bookmarks={bookmarks}
+                            onToggleBookmark={handleToggleBookmark}
+                            onSelectSymbol={handleSelectSymbol}
+                        />
+                    )}
+
+                    {activeTab === "mystocks" && (
+                        <MyStocksList onSelectSymbol={handleSelectSymbol} />
+                    )}
                 </div>
-
-                {activeTab === "favourites" && (
-                    <FavoritesList
-                        bookmarks={bookmarks}
-                        onToggleBookmark={handleToggleBookmark}
-                        onSelectSymbol={handleSelectSymbol}
-                    />
-                )}
-
-                {activeTab === "mystocks" && user && (
-                    <MyStocksList onSelectSymbol={handleSelectSymbol} />
-                )}
-            </div>
+            )}
 
             {selectedSymbol && (
                 <StockDetailPanel

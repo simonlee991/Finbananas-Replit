@@ -58,13 +58,15 @@ export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbo
                                 <span className="ml-2 text-xs text-slate-400">{r.exchDisp}</span>
                             </div>
                             <div className="flex items-center gap-1 ml-2">
-                                <button
-                                    onClick={(e) => { e.stopPropagation(); if (!user) { setShowLoginPrompt(true); return; } setAddModal({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); setQuery(""); setResults([]); }}
-                                    className="p-1 text-slate-400 hover:text-blue-500 transition-colors"
-                                    title="Add to My Stocks"
-                                >
-                                    <PlusCircle className="h-4 w-4" />
-                                </button>
+                                {user && (
+                                    <button
+                                        onClick={(e) => { e.stopPropagation(); setAddModal({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); setQuery(""); setResults([]); }}
+                                        className="p-1 text-slate-400 hover:text-blue-500 transition-colors"
+                                        title="Add to My Stocks"
+                                    >
+                                        <PlusCircle className="h-4 w-4" />
+                                    </button>
+                                )}
                                 {user && (
                                     <button
                                         onClick={(e) => { e.stopPropagation(); onToggleBookmark({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); }}
