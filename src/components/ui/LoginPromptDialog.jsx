@@ -31,7 +31,8 @@ export default function LoginPromptDialog({ open, onOpenChange }) {
                         className="bg-emerald-600 hover:bg-emerald-700 text-white"
                         onClick={() => {
                             onOpenChange(false);
-                            base44.auth.redirectToLogin(window.location.href);
+                            const nextUrl = window.location.pathname + window.location.search;
+                            base44.auth.redirectToLogin(nextUrl);
                         }}
                     >
                         Sign In / Register
