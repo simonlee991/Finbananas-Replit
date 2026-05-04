@@ -1,5 +1,4 @@
 import React from "react";
-import { base44 } from "@/api/base44Client";
 import {
     AlertDialog,
     AlertDialogContent,
@@ -7,11 +6,9 @@ import {
     AlertDialogTitle,
     AlertDialogDescription,
     AlertDialogFooter,
-    AlertDialogCancel,
+    AlertDialogAction,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { LogIn } from "lucide-react";
-import { getLoginReturnUrl } from "@/lib/getLoginReturnUrl";
 
 export default function LoginPromptDialog({ open, onOpenChange }) {
     return (
@@ -23,23 +20,16 @@ export default function LoginPromptDialog({ open, onOpenChange }) {
                         Sign in required
                     </AlertDialogTitle>
                     <AlertDialogDescription>
-                        You need to be registered and signed in to use this feature. Your data will be saved securely to your account.
+                        Please tap the <strong>Sign In</strong> button at the top right of the page to sign in or create an account. Your data will be saved securely to your account.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <Button
+                    <AlertDialogAction
                         className="bg-emerald-600 hover:bg-emerald-700 text-white"
-                        onClick={() => {
-                            onOpenChange(false);
-                            setTimeout(() => {
-                                base44.auth.redirectToLogin(getLoginReturnUrl());
-                            }, 200);
-                        }}
+                        onClick={() => onOpenChange(false)}
                     >
-                        <LogIn className="h-4 w-4 mr-2" />
-                        Sign In / Register
-                    </Button>
+                        OK
+                    </AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
