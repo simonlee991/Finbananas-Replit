@@ -266,7 +266,7 @@ export default function Transactions() {
                 )}
             </div>
             </div>
+            <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
         </PullToRefresh>
-        <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
     );
 }
