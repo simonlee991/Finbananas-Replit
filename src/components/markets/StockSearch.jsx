@@ -3,12 +3,14 @@ import { Search, Star, Loader2, PlusCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { base44 } from "@/api/base44Client";
 import AddToMyStocksModal from "./AddToMyStocksModal";
+import LoginPromptDialog from "@/components/ui/LoginPromptDialog";
 
 export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbol, user }) {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
     const [searching, setSearching] = useState(false);
     const [addModal, setAddModal] = useState(null); // { symbol, name }
+    const [showLoginPrompt, setShowLoginPrompt] = useState(false);
     const debounceRef = useRef(null);
 
     const handleChange = (e) => {
@@ -56,15 +58,13 @@ export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbo
                                 <span className="ml-2 text-xs text-slate-400">{r.exchDisp}</span>
                             </div>
                             <div className="flex items-center gap-1 ml-2">
-                                {user && (
-                                    <button
-                                        onClick={(e) => { e.stopPropagation(); setAddModal({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); setQuery(""); setResults([]); }}
-                                        className="p-1 text-slate-400 hover:text-blue-500 transition-colors"
-                                        title="Add to My Stocks"
-                                    >
-                                        <PlusCircle className="h-4 w-4" />
-                                    </button>
-                                )}
+                                <button
+                                    onClick={(e) => { e.stopPropagation(); if (!user) { setShowLoginPrompt(true); return; } setAddModal({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); setQuery(""); setResults([]); }}
+                                    className="p-1 text-slate-400 hover:text-blue-500 transition-colors"
+                                    title="Add to My Stocks"
+                                >
+                                    <PlusCircle className="h-4 w-4" />
+                                </button>
                                 <button
                                     onClick={(e) => { e.stopPropagation(); onToggleBookmark({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); }}
                                     className="p-1 text-slate-400 hover:text-amber-500 transition-colors"
@@ -84,6 +84,7 @@ export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbo
                 onClose={() => setAddModal(null)}
             />
         )}
+        <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
         </>
     );
 }

@@ -134,42 +134,34 @@ export default function Layout({ children, currentPageName }) {
         // Check page access control first
         const record = accessRecords.find(r => r.page_name === pageName);
         const isPublicPage = record?.is_public ?? false;
-        
-        // Unregistered users: can only access public pages that don't require auth
-        if (!user) {
-            return isPublicPage && !requiresAuth;
-        }
-        // Registered users: admin can access all, others use page access control
+
+        // Admin can access all pages
         if (isAdmin) return true;
+        // All other users (registered or not) follow page access control
         return isPublicPage;
     };
 
     // Redirect if current page is not allowed
     useEffect(() => {
-        if (isAdmin) return;
-        if (!user && accessRecords.length === 0) return;
-        
-        // Public pages that don't require access control
-        const publicPages = ["Articles", "ArticleView", "AboutUs", "PrivacyPolicy", "TermsOfService"];
-        if (publicPages.includes(currentPageName)) return;
-        
-        const currentNav = navigation.find(n => n.page === currentPageName);
-        const requiresAuth = currentNav?.requiresAuth ?? false;
-        
-        if (!isPageAllowed(currentPageName, requiresAuth)) {
-            // Unregistered users: redirect to Calculator
-            if (!user) {
-                navigate(createPageUrl("Calculator"));
-            } else {
-                // Registered users: redirect to Dashboard first, or find first allowed page
-                if (isPageAllowed("Dashboard", true)) {
-                    navigate(createPageUrl("Dashboard"));
-                } else {
-                    const firstAllowed = navigation.find(n => isPageAllowed(n.page, n.requiresAuth));
-                    if (firstAllowed) navigate(createPageUrl(firstAllowed.page));
-                }
-            }
+    if (isAdmin) return;
+    if (accessRecords.length === 0) return;
+
+    // Public pages that don't require access control
+    const publicPages = ["Articles", "ArticleView", "AboutUs", "PrivacyPolicy", "TermsOfService"];
+    if (publicPages.includes(currentPageName)) return;
+
+    const currentNav = navigation.find(n => n.page === currentPageName);
+    const requiresAuth = currentNav?.requiresAuth ?? false;
+
+    if (!isPageAllowed(currentPageName, requiresAuth)) {
+        // Find first allowed page or fall back to Calculator
+        const firstAllowed = navigation.find(n => isPageAllowed(n.page, n.requiresAuth));
+        if (firstAllowed) {
+            navigate(createPageUrl(firstAllowed.page));
+        } else {
+            navigate(createPageUrl("Calculator"));
         }
+    }
     }, [user, accessRecords, currentPageName, isAdmin]);
 
 

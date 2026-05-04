@@ -14,6 +14,7 @@ import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyCon
 import AnimatedNumber from "@/components/utils/AnimatedNumber";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
+import LoginPromptDialog from "@/components/ui/LoginPromptDialog";
 
 // Virtual asset ID for My Stocks
 const MY_STOCKS_VIRTUAL_ID = "__my_stocks__";
@@ -24,6 +25,7 @@ export default function NetWorth() {
     const [activeTab, setActiveTab] = useState("assets");
     const [showForm, setShowForm] = useState(false);
     const [editingItem, setEditingItem] = useState(null);
+    const [showLoginPrompt, setShowLoginPrompt] = useState(false);
     const modalRef = useRef(null);
 
     useEffect(() => {
@@ -312,6 +314,7 @@ export default function NetWorth() {
 
     return (
         <>
+        <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
         {/* Modal Overlay */}
         <AnimatePresence>
             {showForm && (
@@ -394,7 +397,7 @@ export default function NetWorth() {
                     </Tabs>
                     {!showForm && activeTab !== "all" && (
                         <Button 
-                            onClick={() => { setEditingItem(null); setShowForm(true); }}
+                            onClick={() => { if (!currentUser) { setShowLoginPrompt(true); return; } setEditingItem(null); setShowForm(true); }}
                             className={`h-11 ${activeTab === "assets" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
                         >
                             <Plus className="h-4 w-4 mr-2" />
@@ -421,7 +424,7 @@ export default function NetWorth() {
                         </p>
                         <Button 
                             variant="outline"
-                            onClick={() => setShowForm(true)}
+                            onClick={() => { if (!currentUser) { setShowLoginPrompt(true); return; } setShowForm(true); }}
                         >
                             <Plus className="h-4 w-4 mr-2" />
                             {activeTab === "assets" ? t('networth_add_first_asset') : t('networth_add_first_liability')}

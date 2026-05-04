@@ -13,11 +13,13 @@ import { getExchangeRates, formatCurrency } from "@/components/utils/CurrencyCon
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { useLanguage } from "@/lib/LanguageContext";
 import AnimatedNumber from "@/components/utils/AnimatedNumber";
+import LoginPromptDialog from "@/components/ui/LoginPromptDialog";
 
 export default function Transactions() {
     const { baseCurrency } = useBaseCurrency();
     const { t } = useLanguage();
     const [showForm, setShowForm] = useState(false);
+    const [showLoginPrompt, setShowLoginPrompt] = useState(false);
     const modalRef = useRef(null);
 
     useEffect(() => {
@@ -238,7 +240,7 @@ export default function Transactions() {
                     </Tabs>
                     {filter !== "all" && (
                         <Button
-                            onClick={() => { setEditingTx(null); setShowForm(true); }}
+                            onClick={() => { if (!user) { setShowLoginPrompt(true); return; } setEditingTx(null); setShowForm(true); }}
                             className={`h-11 ${filter === "income" ? "bg-emerald-500 hover:bg-emerald-600" : "bg-rose-500 hover:bg-rose-600"}`}
                         >
                             <Plus className="h-4 w-4 mr-2" />
@@ -265,5 +267,6 @@ export default function Transactions() {
             </div>
             </div>
         </PullToRefresh>
+        <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
     );
 }

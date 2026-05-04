@@ -4,6 +4,7 @@ import { X, Star, PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import AddToMyStocksModal from "./AddToMyStocksModal";
+import LoginPromptDialog from "@/components/ui/LoginPromptDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "framer-motion";
 import {
@@ -32,6 +33,7 @@ export default function StockDetailPanel({ symbol, name, isBookmarked, onToggleB
     const [aiLinks, setAiLinks] = useState([]);
     const [loadingAi, setLoadingAi] = useState(false);
     const [showAddModal, setShowAddModal] = useState(false);
+    const [showLoginPrompt, setShowLoginPrompt] = useState(false);
     const panelRef = useRef(null);
 
     // Motion value for drag offset (y)
@@ -180,12 +182,12 @@ Return only valid JSON, no other text.`,
                     <div>
                         <div className="flex items-center gap-2">
                             <h2 className="text-xl font-bold text-slate-900">{symbol}</h2>
-                            {user && !isIndex && (
-                                <button onClick={() => setShowAddModal(true)} className="p-1" title="Add to My Stocks">
+                            {!isIndex && (
+                                <button onClick={() => { if (!user) { setShowLoginPrompt(true); return; } setShowAddModal(true); }} className="p-1" title="Add to My Stocks">
                                     <PlusCircle className="h-5 w-5 text-blue-400 hover:text-blue-600" />
                                 </button>
                             )}
-                            <button onClick={onToggleBookmark} className="p-1">
+                            <button onClick={() => { if (!user) { setShowLoginPrompt(true); return; } onToggleBookmark(); }} className="p-1">
                                 <Star className={`h-5 w-5 ${isBookmarked ? "fill-amber-400 text-amber-400" : "text-slate-300 hover:text-amber-400"}`} />
                             </button>
                         </div>
@@ -320,6 +322,7 @@ Return only valid JSON, no other text.`,
                     onClose={() => setShowAddModal(false)}
                 />
             )}
+            <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
         </div>,
         document.body
     );

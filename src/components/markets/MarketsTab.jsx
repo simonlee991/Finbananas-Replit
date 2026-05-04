@@ -7,6 +7,7 @@ import MyStocksList from "./MyStocksList";
 import StockDetailPanel from "./StockDetailPanel";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import LoginPromptDialog from "@/components/ui/LoginPromptDialog";
 
 const BOOKMARKS_KEY = "finbananas_market_bookmarks";
 
@@ -15,7 +16,7 @@ export default function MarketsTab() {
     const [loadingIndices, setLoadingIndices] = useState(true);
     const [selectedSymbol, setSelectedSymbol] = useState(null);
     const [selectedName, setSelectedName] = useState("");
-    const [activeTab, setActiveTab] = useState("mystocks");
+    const [activeTab, setActiveTab] = useState("favourites");
     const queryClient = useQueryClient();
 
     // Check if user is logged in
@@ -38,11 +39,7 @@ export default function MarketsTab() {
         enabled: !!user,
     });
 
-    const localBookmarks = !user
-        ? (() => { try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || "[]"); } catch { return []; } })()
-        : [];
-
-    const bookmarks = user ? dbFavorites : localBookmarks;
+    const bookmarks = user ? dbFavorites : [];
 
     // Mutations for DB
     const addFavMutation = useMutation({
@@ -62,32 +59,31 @@ export default function MarketsTab() {
         }).catch(() => setLoadingIndices(false));
     }, []);
 
+    const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+
     const handleToggleBookmark = (stock) => {
-        if (user) {
-            const existing = dbFavorites.find(b => b.symbol === stock.symbol);
-            if (existing) {
-                removeFavMutation.mutate(existing.id);
-            } else {
-                addFavMutation.mutate(stock);
-            }
+        if (!user) {
+            setShowLoginPrompt(true);
+            return;
+        }
+        const existing = dbFavorites.find(b => b.symbol === stock.symbol);
+        if (existing) {
+            removeFavMutation.mutate(existing.id);
         } else {
-            // Fallback: localStorage for guests
-            const current = (() => { try { return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || "[]"); } catch { return []; } })();
-            const exists = current.some(b => b.symbol === stock.symbol);
-            const next = exists ? current.filter(b => b.symbol !== stock.symbol) : [...current, stock];
-            localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(next));
+            addFavMutation.mutate(stock);
         }
     };
-
-    const indexSymbols = new Set(indices.map(i => i.symbol));
 
     const handleSelectSymbol = (symbol, name) => {
         setSelectedSymbol(symbol);
         setSelectedName(name);
     };
 
+    const indexSymbols = new Set(indices.map(i => i.symbol));
+
     return (
         <div>
+        <LoginPromptDialog open={showLoginPrompt} onOpenChange={setShowLoginPrompt} />
             <StockSearch
                 bookmarks={bookmarks}
                 onToggleBookmark={handleToggleBookmark}
