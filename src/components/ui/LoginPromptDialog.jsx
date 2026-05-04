@@ -29,7 +29,7 @@ export default function LoginPromptDialog({ open, onOpenChange }) {
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
                     <AlertDialogAction
                         className="bg-emerald-600 hover:bg-emerald-700 text-white"
-                        onClick={() => base44.auth.redirectToLogin(window.location.origin + '/Dashboard')}
+                        onClick={() => base44.auth.redirectToLogin(window.location.href)}
                     >
                         Sign In / Register
                     </AlertDialogAction>
