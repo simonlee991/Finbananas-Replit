@@ -187,9 +187,11 @@ Return only valid JSON, no other text.`,
                                     <PlusCircle className="h-5 w-5 text-blue-400 hover:text-blue-600" />
                                 </button>
                             )}
-                            <button onClick={() => { if (!user) { setShowLoginPrompt(true); return; } onToggleBookmark(); }} className="p-1">
-                                <Star className={`h-5 w-5 ${isBookmarked ? "fill-amber-400 text-amber-400" : "text-slate-300 hover:text-amber-400"}`} />
-                            </button>
+                            {user && (
+                                <button onClick={onToggleBookmark} className="p-1">
+                                    <Star className={`h-5 w-5 ${isBookmarked ? "fill-amber-400 text-amber-400" : "text-slate-300 hover:text-amber-400"}`} />
+                                </button>
+                            )}
                         </div>
                         <p className="text-sm text-slate-500">{name}</p>
                     </div>

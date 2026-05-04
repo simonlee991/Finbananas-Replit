@@ -65,12 +65,14 @@ export default function StockSearch({ bookmarks, onToggleBookmark, onSelectSymbo
                                 >
                                     <PlusCircle className="h-4 w-4" />
                                 </button>
-                                <button
-                                    onClick={(e) => { e.stopPropagation(); onToggleBookmark({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); }}
-                                    className="p-1 text-slate-400 hover:text-amber-500 transition-colors"
-                                >
-                                    {isBookmarked(r.symbol) ? <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> : <Star className="h-4 w-4" />}
-                                </button>
+                                {user && (
+                                    <button
+                                        onClick={(e) => { e.stopPropagation(); onToggleBookmark({ symbol: r.symbol, name: r.shortname || r.longname || r.symbol }); }}
+                                        className="p-1 text-slate-400 hover:text-amber-500 transition-colors"
+                                    >
+                                        {isBookmarked(r.symbol) ? <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> : <Star className="h-4 w-4" />}
+                                    </button>
+                                )}
                             </div>
                         </div>
                     ))}
