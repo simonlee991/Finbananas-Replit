@@ -32,7 +32,9 @@ export default function LoginPromptDialog({ open, onOpenChange }) {
                         className="bg-emerald-600 hover:bg-emerald-700 text-white"
                         onClick={() => {
                             onOpenChange(false);
-                            base44.auth.redirectToLogin(getLoginReturnUrl());
+                            setTimeout(() => {
+                                base44.auth.redirectToLogin(getLoginReturnUrl());
+                            }, 150);
                         }}
                     >
                         Sign In / Register
