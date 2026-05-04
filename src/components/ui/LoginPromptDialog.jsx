@@ -11,6 +11,7 @@ import {
     AlertDialogAction,
 } from "@/components/ui/alert-dialog";
 import { LogIn } from "lucide-react";
+import { getLoginReturnUrl } from "@/lib/getLoginReturnUrl";
 
 export default function LoginPromptDialog({ open, onOpenChange }) {
     return (
@@ -31,8 +32,7 @@ export default function LoginPromptDialog({ open, onOpenChange }) {
                         className="bg-emerald-600 hover:bg-emerald-700 text-white"
                         onClick={() => {
                             onOpenChange(false);
-                            const nextUrl = window.location.pathname + window.location.search;
-                            base44.auth.redirectToLogin(nextUrl);
+                            base44.auth.redirectToLogin(getLoginReturnUrl());
                         }}
                     >
                         Sign In / Register

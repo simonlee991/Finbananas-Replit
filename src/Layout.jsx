@@ -17,6 +17,7 @@ import {
     Store
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { getLoginReturnUrl } from "@/lib/getLoginReturnUrl";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 
@@ -239,7 +240,7 @@ export default function Layout({ children, currentPageName }) {
                         ) : (
                             <Button
                                 variant="ghost"
-                                onClick={() => base44.auth.redirectToLogin(window.location.pathname + window.location.search)}
+                                onClick={() => base44.auth.redirectToLogin(getLoginReturnUrl())}
                                 className="w-full justify-start text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
                             >
                                 <LogOut className="h-4 w-4 mr-3" />
@@ -274,7 +275,7 @@ export default function Layout({ children, currentPageName }) {
                     {!user && (
                         <Button
                             size="sm"
-                            onClick={() => base44.auth.redirectToLogin(window.location.pathname + window.location.search)}
+                            onClick={() => base44.auth.redirectToLogin(getLoginReturnUrl())}
                             className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 h-10 text-xs font-semibold"
                         >
                             Sign In

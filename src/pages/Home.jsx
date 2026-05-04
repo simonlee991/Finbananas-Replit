@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calculator, PieChart, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { getLoginReturnUrl } from "@/lib/getLoginReturnUrl";
 
 export default function Home() {
     useEffect(() => {
@@ -158,7 +159,7 @@ export default function Home() {
                                 size="lg"
                                 className="text-lg px-8 text-white font-bold shadow-lg"
                                 style={{ background: '#cc0001' }}
-                                onClick={() => base44.auth.redirectToLogin(window.location.pathname + window.location.search)}
+                                onClick={() => base44.auth.redirectToLogin(getLoginReturnUrl())}
                             >
                                 Start Now
                                 <ArrowRight className="ml-2 h-5 w-5" />
