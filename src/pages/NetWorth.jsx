@@ -427,7 +427,7 @@ export default function NetWorth() {
                         animate={{ opacity: 1 }}
                         className="text-center py-16 text-slate-400 text-sm"
                     >
-                        <p>{t('networth_no_items')} {activeTab} {t('networth_no_items_added')}</p>
+                        <p>No data found.</p>
                     </motion.div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

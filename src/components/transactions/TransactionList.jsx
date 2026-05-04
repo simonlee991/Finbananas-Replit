@@ -116,7 +116,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
 
             {transactions.length === 0 && (
                 <div className="text-center py-12">
-                    <p className="text-slate-400">No transactions yet</p>
+                    <p className="text-slate-400">No data found.</p>
                 </div>
             )}
         </div>
