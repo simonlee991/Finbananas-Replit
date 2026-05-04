@@ -21,27 +21,27 @@ import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 
 const navKeys = [
-    { key: "nav_dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
-    { key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
-    { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
-    { key: "nav_investments", page: "Investments", path: "/stocks", icon: TrendingUp, requiresAuth: true },
-    { key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: true },
-    { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
-    { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
-    { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
-    { key: "nav_admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
+{ key: "nav_dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
+{ key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
+{ key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
+{ key: "nav_investments", page: "Investments", path: "/stocks", icon: TrendingUp, requiresAuth: true },
+{ key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: true },
+{ key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
+{ key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
+{ key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true, loginRequired: true },
+{ key: "nav_admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
 const bottomTabKeys = [
-    { key: "nav_dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
-    { key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
-    { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
-    { key: "nav_investments", page: "Investments", path: "/stocks", icon: TrendingUp, requiresAuth: true },
-    { key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: true },
-    { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
-    { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
-    { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true },
-    { key: "nav_admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
+{ key: "nav_dashboard", page: "Dashboard", icon: LayoutDashboard, requiresAuth: true },
+{ key: "nav_transactions", page: "Transactions", icon: ArrowLeftRight, requiresAuth: true },
+{ key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
+{ key: "nav_investments", page: "Investments", path: "/stocks", icon: TrendingUp, requiresAuth: true },
+{ key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: true },
+{ key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
+{ key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
+{ key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true, loginRequired: true },
+{ key: "nav_admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
 const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Calculator", "Advisor", "Settings"];
@@ -179,7 +179,7 @@ export default function Layout({ children, currentPageName }) {
                     </div>
                     
                     <nav className="flex-1 px-4 space-y-1">
-                        {navigation.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth)).map((item) => {
+                        {navigation.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || !!user)).map((item) => {
                             const isActive = currentPageName === item.page;
                             return (
                                 <Link
@@ -290,7 +290,7 @@ export default function Layout({ children, currentPageName }) {
                 style={{ touchAction: 'none' }}
             >
                 <div className="flex">
-                    {bottomTabs.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth)).map((item) => {
+                    {bottomTabs.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || !!user)).map((item) => {
                         const isActive = currentPageName === item.page;
                         return (
                             <Link
