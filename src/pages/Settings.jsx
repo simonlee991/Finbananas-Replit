@@ -57,20 +57,42 @@ export default function Settings() {
 
     const createSettings = useMutation({
         mutationFn: (data) => base44.entities.UserSettings.create(data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['userSettings'] });
-        }
+        onMutate: async (newData) => {
+            await queryClient.cancelQueries({ queryKey: ['userSettings'] });
+            const previous = queryClient.getQueryData(['userSettings', user?.email]);
+            queryClient.setQueryData(['userSettings', user?.email], old => [
+                ...(old || []),
+                { ...newData, id: `temp_${Date.now()}` }
+            ]);
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['userSettings', user?.email], ctx.previous),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['userSettings'] }),
     });
 
     const updateSettings = useMutation({
         mutationFn: ({ id, data }) => base44.entities.UserSettings.update(id, data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['userSettings'] });
-        }
+        onMutate: async ({ id, data }) => {
+            await queryClient.cancelQueries({ queryKey: ['userSettings'] });
+            const previous = queryClient.getQueryData(['userSettings', user?.email]);
+            queryClient.setQueryData(['userSettings', user?.email], old =>
+                (old || []).map(s => s.id === id ? { ...s, ...data } : s)
+            );
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['userSettings', user?.email], ctx.previous),
+        onSuccess: () => queryClient.invalidateQueries({ queryKey: ['userSettings'] }),
     });
 
     const updateProfile = useMutation({
         mutationFn: (data) => base44.auth.updateMe(data),
+        onMutate: async (newData) => {
+            await queryClient.cancelQueries({ queryKey: ['currentUser'] });
+            const previous = queryClient.getQueryData(['currentUser']);
+            queryClient.setQueryData(['currentUser'], old => ({ ...old, ...newData }));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['currentUser'], ctx.previous),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['currentUser'] });
             setProfileSaved(true);

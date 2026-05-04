@@ -44,11 +44,28 @@ export default function MarketsTab() {
     // Mutations for DB
     const addFavMutation = useMutation({
         mutationFn: (stock) => base44.entities.StockFavorite.create({ symbol: stock.symbol, name: stock.name }),
+        onMutate: async (stock) => {
+            await queryClient.cancelQueries({ queryKey: ['stockFavorites'] });
+            const previous = queryClient.getQueryData(['stockFavorites']);
+            queryClient.setQueryData(['stockFavorites'], old => [
+                ...(old || []),
+                { symbol: stock.symbol, name: stock.name, id: `temp_${Date.now()}` }
+            ]);
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['stockFavorites'], ctx.previous),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ['stockFavorites'] }),
     });
 
     const removeFavMutation = useMutation({
         mutationFn: (id) => base44.entities.StockFavorite.delete(id),
+        onMutate: async (id) => {
+            await queryClient.cancelQueries({ queryKey: ['stockFavorites'] });
+            const previous = queryClient.getQueryData(['stockFavorites']);
+            queryClient.setQueryData(['stockFavorites'], old => (old || []).filter(b => b.id !== id));
+            return { previous };
+        },
+        onError: (_, __, ctx) => queryClient.setQueryData(['stockFavorites'], ctx.previous),
         onSuccess: () => queryClient.invalidateQueries({ queryKey: ['stockFavorites'] }),
     });
 
