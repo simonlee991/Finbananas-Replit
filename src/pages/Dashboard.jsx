@@ -106,7 +106,8 @@ export default function Dashboard() {
     }, [holdings, stockQuotes, fxRates, baseCurrency]);
 
     const isLoading = loadingTx || loadingAssets || loadingLiab || currencyLoading;
-    const showSkeletons = isLoading || (isConverting && convertedData.totalAssets === 0 && convertedData.monthlyIncome === 0);
+    // Only show skeletons if user is logged in and data is still loading
+    const showSkeletons = !!currentUser && (isLoading || (isConverting && convertedData.totalAssets === 0 && convertedData.monthlyIncome === 0));
 
     // Calculate metrics - memoized
     const { now, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, currentMonthTx, lastMonthTx } = useMemo(() => {
