@@ -130,7 +130,14 @@ export default function NetWorth() {
     // Convert to base currency
     useEffect(() => {
         async function convertToBaseCurrencyAll() {
-            if (isLoading || !baseCurrency) return;
+            if (!baseCurrency) return;
+            if (!currentUser) {
+                setTotalsBase({ assets: 0, liabilities: 0 });
+                setBaseEquivalents({});
+                setTotalsReady(true);
+                return;
+            }
+            if (isLoading) return;
 
             // Fetch rates once, then convert synchronously
             const rates = await getExchangeRates();
@@ -161,7 +168,7 @@ export default function NetWorth() {
         }
 
         convertToBaseCurrencyAll();
-    }, [assets, liabilities, isLoading, baseCurrency]);
+    }, [assets, liabilities, isLoading, baseCurrency, currentUser]);
 
     // Asset mutations
     const createAsset = useMutation({
