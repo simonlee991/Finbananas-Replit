@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useCallback, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+
 import { createPageUrl } from "@/utils";
 import { 
     LayoutDashboard, 
@@ -45,12 +45,9 @@ const bottomTabKeys = [
 { key: "nav_admin", page: "AdminConfig", icon: ShieldCheck, adminOnly: true }
 ];
 
-const pageOrder = ["Dashboard", "Transactions", "NetWorth", "Investments", "Calculator", "Advisor", "Settings"];
 
-// Store scroll positions per page
-const scrollPositions = {};
 
-const isMobile = () => typeof window !== 'undefined' && window.innerWidth < 768;
+
 
 export default function Layout({ children, currentPageName }) {
     const { t } = useLanguage();
@@ -61,10 +58,7 @@ export default function Layout({ children, currentPageName }) {
     const scrollContainerRef = useRef(null);
     const bottomNavRef = useRef(null);
     const topBarRef = useRef(null);
-    const prevPageRef = useRef(currentPageName);
-    const directionRef = useRef(1);
     const prevUserRef = useRef(null);
-    const [isTransitioning, setIsTransitioning] = useState(false);
 
     const { data: user, isLoading: isLoadingUser } = useQuery({
         queryKey: ['currentUser'],
@@ -112,19 +106,7 @@ export default function Layout({ children, currentPageName }) {
         prevUserRef.current = user;
     }, [user, currentPageName, navigate]);
 
-    // Determine slide direction based on page order
-    useEffect(() => {
-        const prev = prevPageRef.current;
-        const prevIndex = pageOrder.indexOf(prev);
-        const currIndex = pageOrder.indexOf(currentPageName);
-        if (prevIndex !== -1 && currIndex !== -1) {
-            directionRef.current = currIndex >= prevIndex ? 1 : -1;
-        } else {
-            // Sub-view / unknown page — always slide in from right
-            directionRef.current = 1;
-        }
-        prevPageRef.current = currentPageName;
-    }, [currentPageName]);
+
 
     // Prevent bottom nav and top bar from being dragged/scrolled
     useEffect(() => {
@@ -270,7 +252,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Mobile Top Bar */}
             <div ref={topBarRef} className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)', touchAction: 'none' }}>
                 <div className="flex items-center justify-between px-4 py-3">
-                    {pageOrder.includes(currentPageName) || currentPageName === "Home" || currentPageName === "AdminConfig" ? (
+                    {["Dashboard", "Transactions", "NetWorth", "Investments", "Calculator", "Advisor", "Settings"].includes(currentPageName) || currentPageName === "Home" || currentPageName === "AdminConfig" ? (
                         // Root tab page, Home, or Admin — show logo
                         <Link to="/" className="flex items-center gap-3">
                             <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-9 h-9 rounded-xl" />
@@ -305,7 +287,7 @@ export default function Layout({ children, currentPageName }) {
             <nav
                 ref={bottomNavRef}
                 className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar"
-                style={{ touchAction: 'none', pointerEvents: isTransitioning ? 'none' : 'auto' }}
+                style={{ touchAction: 'none' }}
             >
                 <div className="flex">
                     {bottomTabs.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || (!isLoadingUser && !!user))).map((item) => {
@@ -340,26 +322,7 @@ export default function Layout({ children, currentPageName }) {
                 className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
                 style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)' }}
             >
-                <AnimatePresence mode="popLayout" initial={false} custom={directionRef.current}>
-                    <motion.div
-                        key={location.pathname}
-                        custom={directionRef.current}
-                        initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1 } : { opacity: 0 }}
-                        transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
-                        style={{ willChange: 'transform', minHeight: '100%', position: 'relative', backgroundColor: 'hsl(var(--background))' }}
-                        onAnimationStart={() => {
-                            if (scrollContainerRef.current) {
-                                scrollContainerRef.current.scrollTop = 0;
-                            }
-                            setIsTransitioning(true);
-                        }}
-                        onAnimationComplete={() => setIsTransitioning(false)}
-                    >
-                        {children}
-                    </motion.div>
-                </AnimatePresence>
+                {children}
                 <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
                     © {new Date().getFullYear()} FinBananas.com. {t('footer')}
                 </footer>
