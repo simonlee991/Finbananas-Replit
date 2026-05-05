@@ -344,11 +344,11 @@ export default function Layout({ children, currentPageName }) {
                     <motion.div
                         key={location.pathname}
                         custom={directionRef.current}
-                        initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
+                        initial={(dir) => isMobile() ? { x: `${dir * 100}%` } : { opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
-                        exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1 } : { opacity: 0 }}
-                        transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                        style={{ willChange: 'transform', minHeight: '100%' }}
+                        exit={(dir) => isMobile() ? { x: `${dir * -100}%` } : { opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
+                        style={{ willChange: 'transform', minHeight: '100%', backgroundColor: 'hsl(var(--background))' }}
                         onAnimationStart={() => {
                             if (scrollContainerRef.current) {
                                 scrollContainerRef.current.scrollTop = 0;
