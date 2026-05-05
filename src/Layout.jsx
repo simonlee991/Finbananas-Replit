@@ -340,15 +340,15 @@ export default function Layout({ children, currentPageName }) {
                 className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
                 style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)' }}
             >
-                <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
+                <AnimatePresence mode="popLayout" initial={false} custom={directionRef.current}>
                     <motion.div
                         key={location.pathname}
                         custom={directionRef.current}
-                        initial={(dir) => isMobile() ? { x: `${dir * 100}%` } : { opacity: 0 }}
+                        initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
-                        exit={(dir) => isMobile() ? { x: `${dir * -100}%` } : { opacity: 0 }}
-                        transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
-                        style={{ willChange: 'transform', minHeight: '100%', backgroundColor: 'hsl(var(--background))' }}
+                        exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1 } : { opacity: 0 }}
+                        transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
+                        style={{ willChange: 'transform', minHeight: '100%', position: 'relative', backgroundColor: 'hsl(var(--background))' }}
                         onAnimationStart={() => {
                             if (scrollContainerRef.current) {
                                 scrollContainerRef.current.scrollTop = 0;
