@@ -1,6 +1,7 @@
 import React from "react";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import AnimatedNumber from "@/components/utils/AnimatedNumber";
 
 // Signature landmark per region (Unsplash). Symbol-level overrides take priority.
 const SYMBOL_LANDMARKS = {
@@ -59,7 +60,9 @@ export default function MarketIndices({ indices, isLoading, onSelectSymbol }) {
                             <div className="text-xs font-medium text-slate-500 mb-1">{idx.region}</div>
                             <div className="font-semibold text-slate-800 text-sm leading-tight mb-1">{idx.name}</div>
                             <div className="font-bold text-slate-900 text-base">
-                                {idx.price != null ? idx.price.toLocaleString(undefined, { maximumFractionDigits: 2 }) : "—"}
+                                {idx.price != null
+                                    ? <AnimatedNumber value={idx.price} formatter={(v) => v.toLocaleString(undefined, { maximumFractionDigits: 2 })} />
+                                    : "—"}
                             </div>
                             <div className={`flex items-center gap-1 text-xs font-medium mt-0.5 ${up ? "text-emerald-600" : "text-rose-600"}`}>
                                 {up ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
