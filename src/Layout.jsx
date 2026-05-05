@@ -252,7 +252,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Mobile Top Bar */}
             <div ref={topBarRef} className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800" style={{ paddingTop: 'env(safe-area-inset-top)', touchAction: 'none' }}>
                 <div className="flex items-center justify-between px-4 py-3">
-                    {["Dashboard", "Transactions", "NetWorth", "Investments", "Calculator", "Advisor", "Settings"].includes(currentPageName) || currentPageName === "Home" || currentPageName === "AdminConfig" ? (
+                    {["Dashboard", "Transactions", "NetWorth", "Investments", "Calculator", "Advisor", "Settings", "Products"].includes(currentPageName) || currentPageName === "Home" || currentPageName === "AdminConfig" ? (
                         // Root tab page, Home, or Admin — show logo
                         <Link to="/" className="flex items-center gap-3">
                             <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-9 h-9 rounded-xl" />
