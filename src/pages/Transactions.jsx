@@ -125,10 +125,15 @@ export default function Transactions() {
 
     // Convert all transactions to base currency
     useEffect(() => {
-        async function convertTransactions() {
-            if (!transactions.length || !baseCurrency) return;
+        if (!baseCurrency) return;
 
-            // Fetch rates once, then convert synchronously
+        if (!transactions.length) {
+            setTotalsBase({ income: 0, expense: 0 });
+            setTotalsReady(true);
+            return;
+        }
+
+        async function convertTransactions() {
             const rates = await getExchangeRates();
             const toBase = (amount, fromCurrency) => {
                 if (!amount || fromCurrency === baseCurrency) return amount || 0;
