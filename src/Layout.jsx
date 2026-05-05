@@ -143,12 +143,6 @@ export default function Layout({ children, currentPageName }) {
         const container = scrollContainerRef.current;
         if (container) {
             container.scrollTop = 0;
-            // Small delay to ensure it fires after animation starts
-            setTimeout(() => {
-                if (scrollContainerRef.current) {
-                    scrollContainerRef.current.scrollTop = 0;
-                }
-            }, 50);
         }
     }, [currentPageName, location.pathname]);
 
@@ -347,13 +341,18 @@ export default function Layout({ children, currentPageName }) {
             >
                 <AnimatePresence mode="wait" initial={false} custom={directionRef.current}>
                     <motion.div
-                        key={currentPageName}
+                        key={location.pathname}
                         custom={directionRef.current}
                         initial={(dir) => isMobile() ? { x: `${dir * 100}%`, opacity: 1 } : { opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         exit={(dir) => isMobile() ? { x: `${dir * -100}%`, opacity: 1 } : { opacity: 0 }}
                         transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                        style={{ willChange: 'transform' }}
+                        style={{ willChange: 'transform', minHeight: '100%' }}
+                        onAnimationStart={() => {
+                            if (scrollContainerRef.current) {
+                                scrollContainerRef.current.scrollTop = 0;
+                            }
+                        }}
                     >
                         {children}
                     </motion.div>
