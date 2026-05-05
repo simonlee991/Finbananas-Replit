@@ -38,6 +38,7 @@ export default function Dashboard() {
         baseEquivalents: {}
     });
     const [isConverting, setIsConverting] = useState(false);
+    const [convertedReady, setConvertedReady] = useState(false);
     const [showFallbackWarning, setShowFallbackWarning] = useState(false);
 
     const { data: currentUser } = useQuery({
@@ -106,9 +107,6 @@ export default function Dashboard() {
     }, [holdings, stockQuotes, fxRates, baseCurrency]);
 
     const isLoading = loadingTx || loadingAssets || loadingLiab || currencyLoading;
-    // Show skeletons if user is logged in and data is still loading
-    // Also show skeletons while currency is loading (even before user loads) to avoid blank flash
-    const showSkeletons = currencyLoading || (!!currentUser && (isLoading || (isConverting && convertedData.totalAssets === 0 && convertedData.monthlyIncome === 0)));
 
     // Calculate metrics - memoized
     const { now, currentMonthStart, currentMonthEnd, lastMonthStart, lastMonthEnd, currentMonthTx, lastMonthTx } = useMemo(() => {
@@ -212,6 +210,7 @@ export default function Dashboard() {
                 console.error("Error converting currencies:", error);
             } finally {
                 setIsConverting(false);
+                setConvertedReady(true);
                 setShowFallbackWarning(usingFallbackRates);
             }
         }
@@ -270,122 +269,120 @@ export default function Dashboard() {
                     </div>
                 </div>
 
-                {showSkeletons ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                        {[1, 2, 3, 4].map(i => (
-                            <Skeleton key={i} className="h-36 rounded-2xl" />
-                        ))}
+                <>
+                    <h2 className="text-lg font-semibold text-slate-700 mb-3">{t('dashboard_cashflow')}</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
+                            <p className="text-sm text-emerald-600 font-medium">{t('dashboard_income')} ({baseCurrency})</p>
+                            {convertedReady ? <p className="text-2xl font-bold text-emerald-700"><AnimatedNumber value={Math.round(monthlyIncome)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p> : <Skeleton className="h-8 w-32 mt-1" />}
+                        </div>
+                        <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
+                            <p className="text-sm text-rose-600 font-medium">{t('dashboard_expenses')} ({baseCurrency})</p>
+                            {convertedReady ? <p className="text-2xl font-bold text-rose-700"><AnimatedNumber value={Math.round(monthlyExpenses)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p> : <Skeleton className="h-8 w-32 mt-1" />}
+                        </div>
+                        <div className={`border rounded-xl p-4 ${!convertedReady || savingsRate >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
+                            <p className={`text-sm font-medium ${!convertedReady || savingsRate >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('dashboard_disposable')} ({baseCurrency})</p>
+                            {convertedReady ? (
+                                <>
+                                    <p className={`text-2xl font-bold ${savingsRate >= 0 ? "text-blue-700" : "text-amber-700"}`}><AnimatedNumber value={Math.round(monthlyIncome - monthlyExpenses)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p>
+                                    <p className={`text-xs mt-1 ${savingsRate >= 0 ? "text-blue-500" : "text-amber-500"}`}>{savingsRate.toFixed(1)}% {t('dashboard_savings_rate')}</p>
+                                </>
+                            ) : <Skeleton className="h-8 w-32 mt-1" />}
+                        </div>
                     </div>
-                ) : (
-                    <>
-                        <h2 className="text-lg font-semibold text-slate-700 mb-3">{t('dashboard_cashflow')}</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                            <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
-                                <p className="text-sm text-emerald-600 font-medium">{t('dashboard_income')} ({baseCurrency})</p>
-                                <p className="text-2xl font-bold text-emerald-700"><AnimatedNumber value={Math.round(monthlyIncome)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p>
-                            </div>
-                            <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
-                                <p className="text-sm text-rose-600 font-medium">{t('dashboard_expenses')} ({baseCurrency})</p>
-                                <p className="text-2xl font-bold text-rose-700"><AnimatedNumber value={Math.round(monthlyExpenses)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p>
-                            </div>
-                            <div className={`border rounded-xl p-4 ${savingsRate >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
-                                <p className={`text-sm font-medium ${savingsRate >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('dashboard_disposable')} ({baseCurrency})</p>
-                                <p className={`text-2xl font-bold ${savingsRate >= 0 ? "text-blue-700" : "text-amber-700"}`}><AnimatedNumber value={Math.round(monthlyIncome - monthlyExpenses)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p>
-                                <p className={`text-xs mt-1 ${savingsRate >= 0 ? "text-blue-500" : "text-amber-500"}`}>{savingsRate.toFixed(1)}% {t('dashboard_savings_rate')}</p>
-                            </div>
+
+                    {showFallbackWarning && (
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            className="mb-6 p-4 bg-orange-50 border border-orange-200 rounded-xl flex items-start gap-3"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                            <p className="text-orange-800 text-sm">
+                                {t('dashboard_fallback_warning')}
+                            </p>
+                        </motion.div>
+                    )}
+
+                    <div className="mb-6">
+                        <ExpenseBreakdown data={expenseBreakdownData} baseCurrency={baseCurrency} />
+                    </div>
+
+                    <h2 className="text-lg font-semibold text-slate-700 mb-3">{t('dashboard_networth_summary')}</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-6">
+                            <h2 className="font-semibold text-emerald-700 mb-4">{t('dashboard_total_assets')} ({baseCurrency})</h2>
+                            {convertedReady ? (
+                                <>
+                                    <p className="text-3xl font-bold text-emerald-700 mb-4">
+                                        <AnimatedNumber value={Math.round(totalAssets)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
+                                    </p>
+                                    <div className="space-y-2">
+                                        {[...assets, ...(totalStocksValue > 0 ? [{ id: "__my_stocks__", name: "My Stocks", currency: baseCurrency }] : [])].slice(0, 3).map(asset => (
+                                            <div key={asset.id} className="flex justify-between text-sm">
+                                                <span className="text-slate-600">{asset.name}</span>
+                                                <span className="font-medium text-slate-500">{asset.currency || "SGD"}</span>
+                                            </div>
+                                        ))}
+                                        {(assets.length + (totalStocksValue > 0 ? 1 : 0)) > 3 && (
+                                            <Button variant="ghost" size="sm" onClick={() => setShowAssetsDialog(true)} className="w-full mt-2 text-xs text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50">
+                                                {t('dashboard_show_all_assets')} {assets.length + (totalStocksValue > 0 ? 1 : 0)} {t('dashboard_assets_label')}
+                                            </Button>
+                                        )}
+                                    </div>
+                                </>
+                            ) : <Skeleton className="h-8 w-32 mt-1" />}
                         </div>
 
-                        {showFallbackWarning && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        className="mb-6 p-4 bg-orange-50 border border-orange-200 rounded-xl flex items-start gap-3"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-                        <p className="text-orange-800 text-sm">
-                            {t('dashboard_fallback_warning')}
-                        </p>
-                    </motion.div>
-                )}
-
-                        <div className="mb-6">
-                            <ExpenseBreakdown data={expenseBreakdownData} baseCurrency={baseCurrency} />
+                        <div className="bg-rose-50 border border-rose-100 rounded-2xl p-6">
+                            <h2 className="font-semibold text-rose-700 mb-4">{t('dashboard_total_liabilities')} ({baseCurrency})</h2>
+                            {convertedReady ? (
+                                <>
+                                    <p className="text-3xl font-bold text-rose-700 mb-4">
+                                        <AnimatedNumber value={Math.round(totalLiabilities)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
+                                    </p>
+                                    <div className="space-y-2">
+                                        {liabilities.slice(0, 3).map(liability => (
+                                            <div key={liability.id} className="flex justify-between text-sm">
+                                                <span className="text-slate-600">{liability.name}</span>
+                                                <span className="font-medium text-slate-500">{liability.currency || "SGD"}</span>
+                                            </div>
+                                        ))}
+                                        {liabilities.length > 3 && (
+                                            <Button variant="ghost" size="sm" onClick={() => setShowLiabilitiesDialog(true)} className="w-full mt-2 text-xs text-amber-600 hover:text-amber-700 hover:bg-amber-50">
+                                                {t('dashboard_show_all_liabilities')} {liabilities.length} {t('dashboard_liabilities_label')}
+                                            </Button>
+                                        )}
+                                    </div>
+                                </>
+                            ) : <Skeleton className="h-8 w-32 mt-1" />}
                         </div>
 
-                        <h2 className="text-lg font-semibold text-slate-700 mb-3">{t('dashboard_networth_summary')}</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                            <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-6">
-                                <h2 className="font-semibold text-emerald-700 mb-4">{t('dashboard_total_assets')} ({baseCurrency})</h2>
-                                <p className="text-3xl font-bold text-emerald-700 mb-4">
-                                    <AnimatedNumber value={Math.round(totalAssets)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
-                                </p>
-                                <div className="space-y-2">
-                                    {[...assets, ...(totalStocksValue > 0 ? [{ id: "__my_stocks__", name: "My Stocks", currency: baseCurrency }] : [])].slice(0, 3).map(asset => (
-                                        <div key={asset.id} className="flex justify-between text-sm">
-                                            <span className="text-slate-600">{asset.name}</span>
-                                            <span className="font-medium text-slate-500">{asset.currency || "SGD"}</span>
-                                        </div>
-                                    ))}
-                                    {(assets.length + (totalStocksValue > 0 ? 1 : 0)) > 3 && (
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => setShowAssetsDialog(true)}
-                                            className="w-full mt-2 text-xs text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
-                                        >
-                                            {t('dashboard_show_all_assets')} {assets.length + (totalStocksValue > 0 ? 1 : 0)} {t('dashboard_assets_label')}
-                                        </Button>
-                                    )}
-                                </div>
-                            </div>
-
-                            <div className="bg-rose-50 border border-rose-100 rounded-2xl p-6">
-                                <h2 className="font-semibold text-rose-700 mb-4">{t('dashboard_total_liabilities')} ({baseCurrency})</h2>
-                                <p className="text-3xl font-bold text-rose-700 mb-4">
-                                    <AnimatedNumber value={Math.round(totalLiabilities)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
-                                </p>
-                                <div className="space-y-2">
-                                    {liabilities.slice(0, 3).map(liability => (
-                                        <div key={liability.id} className="flex justify-between text-sm">
-                                            <span className="text-slate-600">{liability.name}</span>
-                                            <span className="font-medium text-slate-500">{liability.currency || "SGD"}</span>
-                                        </div>
-                                    ))}
-                                    {liabilities.length > 3 && (
-                                        <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => setShowLiabilitiesDialog(true)}
-                                            className="w-full mt-2 text-xs text-amber-600 hover:text-amber-700 hover:bg-amber-50"
-                                        >
-                                            {t('dashboard_show_all_liabilities')} {liabilities.length} {t('dashboard_liabilities_label')}
-                                        </Button>
-                                    )}
-                                </div>
-                            </div>
-
-                            <div className={`rounded-2xl p-6 border ${netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
-                                <h2 className={`font-semibold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>{t('dashboard_net_worth')} ({baseCurrency})</h2>
-                                <p className={`text-3xl font-bold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>
-                                    <AnimatedNumber value={Math.round(netWorth)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
-                                </p>
-                                <p className={`text-sm ${netWorth >= 0 ? "text-blue-500" : "text-amber-500"}`}>
-                                    {netWorth >= 0 ? t('dashboard_assets_exceed') : t('dashboard_focus_liabilities')}
-                                </p>
-                            </div>
+                        <div className={`rounded-2xl p-6 border ${!convertedReady || netWorth >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
+                            <h2 className={`font-semibold mb-4 ${!convertedReady || netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>{t('dashboard_net_worth')} ({baseCurrency})</h2>
+                            {convertedReady ? (
+                                <>
+                                    <p className={`text-3xl font-bold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>
+                                        <AnimatedNumber value={Math.round(netWorth)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
+                                    </p>
+                                    <p className={`text-sm ${netWorth >= 0 ? "text-blue-500" : "text-amber-500"}`}>
+                                        {netWorth >= 0 ? t('dashboard_assets_exceed') : t('dashboard_focus_liabilities')}
+                                    </p>
+                                </>
+                            ) : <Skeleton className="h-8 w-32 mt-1" />}
                         </div>
+                    </div>
 
-                        {/* Net Worth Composition */}
-                        <AssetLiabilityChart
-                            totalAssets={totalAssets}
-                            totalLiabilities={totalLiabilities}
-                            formatCurrency={(value) => formatCurrency(value, baseCurrency)}
-                            assets={[...assets, ...(totalStocksValue > 0 ? [{ id: "__my_stocks__", name: "My Stocks", type: "investments", currency: baseCurrency }] : [])]}
-                            liabilities={liabilities}
-                            baseEquivalents={baseEquivalents}
-                        />
-                    </>
-                )}
+                    {/* Net Worth Composition */}
+                    <AssetLiabilityChart
+                        totalAssets={totalAssets}
+                        totalLiabilities={totalLiabilities}
+                        formatCurrency={(value) => formatCurrency(value, baseCurrency)}
+                        assets={[...assets, ...(totalStocksValue > 0 ? [{ id: "__my_stocks__", name: "My Stocks", type: "investments", currency: baseCurrency }] : [])]}
+                        liabilities={liabilities}
+                        baseEquivalents={baseEquivalents}
+                    />
+                </>
             </div>
             </div>
 

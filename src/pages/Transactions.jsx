@@ -41,6 +41,7 @@ export default function Transactions() {
     const [filter, setFilter] = useState("income");
     const [baseEquivalents, setBaseEquivalents] = useState({});
     const [totalsBase, setTotalsBase] = useState({ income: 0, expense: 0 });
+    const [totalsReady, setTotalsReady] = useState(false);
 
     const queryClient = useQueryClient();
 
@@ -147,6 +148,7 @@ export default function Transactions() {
 
             setBaseEquivalents(equivalents);
             setTotalsBase({ income: incomeBase, expense: expenseBase });
+            setTotalsReady(true);
         }
 
         convertTransactions();
@@ -209,26 +211,24 @@ export default function Transactions() {
 
                 </motion.div>
 
-                {!isLoading && transactions.length > 0 && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"
-                    >
-                        <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 md:p-4">
-                            <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">{t('transactions_income')} ({baseCurrency})</p>
-                            <p className="text-base md:text-2xl font-bold text-emerald-700 truncate"><AnimatedNumber value={totalsBase.income} formatter={(v) => formatCurrency(v, baseCurrency)} /></p>
-                        </div>
-                        <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 md:p-4">
-                            <p className="text-xs md:text-sm text-rose-600 font-medium truncate">{t('transactions_expenses')} ({baseCurrency})</p>
-                            <p className="text-base md:text-2xl font-bold text-rose-700 truncate"><AnimatedNumber value={totalsBase.expense} formatter={(v) => formatCurrency(v, baseCurrency)} /></p>
-                        </div>
-                        <div className={`border rounded-xl p-3 md:p-4 ${totalsBase.income - totalsBase.expense >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
-                            <p className={`text-xs md:text-sm font-medium truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('dashboard_disposable')} ({baseCurrency})</p>
-                            <p className={`text-base md:text-2xl font-bold truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-700" : "text-amber-700"}`}><AnimatedNumber value={totalsBase.income - totalsBase.expense} formatter={(v) => formatCurrency(v, baseCurrency)} /></p>
-                        </div>
-                    </motion.div>
-                )}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"
+                >
+                    <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-3 md:p-4">
+                        <p className="text-xs md:text-sm text-emerald-600 font-medium truncate">{t('transactions_income')} ({baseCurrency})</p>
+                        {totalsReady ? <p className="text-base md:text-2xl font-bold text-emerald-700 truncate"><AnimatedNumber value={totalsBase.income} formatter={(v) => formatCurrency(v, baseCurrency)} /></p> : <Skeleton className="h-7 w-32 mt-1" />}
+                    </div>
+                    <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 md:p-4">
+                        <p className="text-xs md:text-sm text-rose-600 font-medium truncate">{t('transactions_expenses')} ({baseCurrency})</p>
+                        {totalsReady ? <p className="text-base md:text-2xl font-bold text-rose-700 truncate"><AnimatedNumber value={totalsBase.expense} formatter={(v) => formatCurrency(v, baseCurrency)} /></p> : <Skeleton className="h-7 w-32 mt-1" />}
+                    </div>
+                    <div className={`border rounded-xl p-3 md:p-4 ${!totalsReady || totalsBase.income - totalsBase.expense >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
+                        <p className={`text-xs md:text-sm font-medium truncate ${!totalsReady || totalsBase.income - totalsBase.expense >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('dashboard_disposable')} ({baseCurrency})</p>
+                        {totalsReady ? <p className={`text-base md:text-2xl font-bold truncate ${totalsBase.income - totalsBase.expense >= 0 ? "text-blue-700" : "text-amber-700"}`}><AnimatedNumber value={totalsBase.income - totalsBase.expense} formatter={(v) => formatCurrency(v, baseCurrency)} /></p> : <Skeleton className="h-7 w-32 mt-1" />}
+                    </div>
+                </motion.div>
 
                 <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <Tabs value={filter} onValueChange={setFilter}>
