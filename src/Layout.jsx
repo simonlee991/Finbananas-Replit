@@ -307,7 +307,7 @@ export default function Layout({ children, currentPageName }) {
                                 style={{ minHeight: 72, paddingTop: 10, paddingBottom: 10 }}
                             >
                                 <item.icon className="h-7 w-7" />
-                                {isActive && <span className="text-[10px] font-medium">{item.name}</span>}
+                                {isActive && <span className="text-[10px] font-medium whitespace-nowrap">{item.name}</span>}
                             </Link>
                         );
                     })}
