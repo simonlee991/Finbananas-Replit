@@ -229,7 +229,7 @@ export default function Layout({ children, currentPageName }) {
                         {user ? (
                             <Button
                                 variant="ghost"
-                                onClick={() => base44.auth.logout()}
+                                onClick={() => base44.auth.logout("/")}
                                 className="w-full justify-start text-slate-500 hover:text-slate-900"
                             >
                                 <LogOut className="h-4 w-4 mr-3" />
@@ -271,15 +271,7 @@ export default function Layout({ children, currentPageName }) {
                             <span className="font-medium">{t('nav_back')}</span>
                         </Button>
                     )}
-                    {!user && (
-                        <Button
-                            size="sm"
-                            onClick={() => base44.auth.redirectToLogin(getLoginReturnUrl())}
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 h-10 text-xs font-semibold"
-                        >
-                            Sign In
-                        </Button>
-                    )}
+
                 </div>
             </div>
 
