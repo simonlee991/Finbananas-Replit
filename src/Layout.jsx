@@ -64,6 +64,7 @@ export default function Layout({ children, currentPageName }) {
     const prevPageRef = useRef(currentPageName);
     const directionRef = useRef(1);
     const prevUserRef = useRef(null);
+    const [isTransitioning, setIsTransitioning] = useState(false);
 
     const { data: user, isLoading: isLoadingUser } = useQuery({
         queryKey: ['currentUser'],
@@ -304,7 +305,7 @@ export default function Layout({ children, currentPageName }) {
             <nav
                 ref={bottomNavRef}
                 className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 bottom-tab-bar"
-                style={{ touchAction: 'none' }}
+                style={{ touchAction: 'none', pointerEvents: isTransitioning ? 'none' : 'auto' }}
             >
                 <div className="flex">
                     {bottomTabs.filter(item => (!item.adminOnly || isAdmin) && isPageAllowed(item.page, item.requiresAuth) && (!item.loginRequired || (!isLoadingUser && !!user))).map((item) => {
@@ -352,7 +353,9 @@ export default function Layout({ children, currentPageName }) {
                             if (scrollContainerRef.current) {
                                 scrollContainerRef.current.scrollTop = 0;
                             }
+                            setIsTransitioning(true);
                         }}
+                        onAnimationComplete={() => setIsTransitioning(false)}
                     >
                         {children}
                     </motion.div>
