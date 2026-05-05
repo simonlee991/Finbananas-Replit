@@ -10,11 +10,7 @@ const AssetLiabilityChart = React.memo(({ totalAssets, totalLiabilities, formatC
     const chartRef = useRef(null);
     const { t } = useLanguage();
 
-    const formatAmount = (value) => {
-        const formatted = formatCurrency(value);
-        // Remove decimal portion (e.g. .00 or .50)
-        return formatted.replace(/\.\d+/, '');
-    };
+    const formatAmount = (value) => formatCurrency(value);
 
     // Build detailed breakdown with individual items
     const assetData = assets.map(asset => ({

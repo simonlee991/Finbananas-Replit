@@ -274,17 +274,17 @@ export default function Dashboard() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                         <div className="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
                             <p className="text-sm text-emerald-600 font-medium">{t('dashboard_income')} ({baseCurrency})</p>
-                            {convertedReady ? <p className="text-2xl font-bold text-emerald-700"><AnimatedNumber value={Math.round(monthlyIncome)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p> : <Skeleton className="h-8 w-32 mt-1" />}
+                            {convertedReady ? <p className="text-2xl font-bold text-emerald-700"><AnimatedNumber value={monthlyIncome} formatter={(v) => formatCurrency(v, baseCurrency)} /></p> : <Skeleton className="h-8 w-32 mt-1" />}
                         </div>
                         <div className="bg-rose-50 border border-rose-100 rounded-xl p-4">
                             <p className="text-sm text-rose-600 font-medium">{t('dashboard_expenses')} ({baseCurrency})</p>
-                            {convertedReady ? <p className="text-2xl font-bold text-rose-700"><AnimatedNumber value={Math.round(monthlyExpenses)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p> : <Skeleton className="h-8 w-32 mt-1" />}
+                            {convertedReady ? <p className="text-2xl font-bold text-rose-700"><AnimatedNumber value={monthlyExpenses} formatter={(v) => formatCurrency(v, baseCurrency)} /></p> : <Skeleton className="h-8 w-32 mt-1" />}
                         </div>
                         <div className={`border rounded-xl p-4 ${!convertedReady || savingsRate >= 0 ? "bg-blue-50 border-blue-100" : "bg-amber-50 border-amber-100"}`}>
                             <p className={`text-sm font-medium ${!convertedReady || savingsRate >= 0 ? "text-blue-600" : "text-amber-600"}`}>{t('dashboard_disposable')} ({baseCurrency})</p>
                             {convertedReady ? (
                                 <>
-                                    <p className={`text-2xl font-bold ${savingsRate >= 0 ? "text-blue-700" : "text-amber-700"}`}><AnimatedNumber value={Math.round(monthlyIncome - monthlyExpenses)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} /></p>
+                                    <p className={`text-2xl font-bold ${savingsRate >= 0 ? "text-blue-700" : "text-amber-700"}`}><AnimatedNumber value={monthlyIncome - monthlyExpenses} formatter={(v) => formatCurrency(v, baseCurrency)} /></p>
                                     <p className={`text-xs mt-1 ${savingsRate >= 0 ? "text-blue-500" : "text-amber-500"}`}>{savingsRate.toFixed(1)}% {t('dashboard_savings_rate')}</p>
                                 </>
                             ) : <Skeleton className="h-8 w-32 mt-1" />}
@@ -315,7 +315,7 @@ export default function Dashboard() {
                             {convertedReady ? (
                                 <>
                                     <p className="text-3xl font-bold text-emerald-700 mb-4">
-                                        <AnimatedNumber value={Math.round(totalAssets)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
+                                        <AnimatedNumber value={totalAssets} formatter={(v) => formatCurrency(v, baseCurrency)} />
                                     </p>
                                     <div className="space-y-2">
                                         {[...assets, ...(totalStocksValue > 0 ? [{ id: "__my_stocks__", name: "My Stocks", currency: baseCurrency }] : [])].slice(0, 3).map(asset => (
@@ -339,7 +339,7 @@ export default function Dashboard() {
                             {convertedReady ? (
                                 <>
                                     <p className="text-3xl font-bold text-rose-700 mb-4">
-                                        <AnimatedNumber value={Math.round(totalLiabilities)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
+                                        <AnimatedNumber value={totalLiabilities} formatter={(v) => formatCurrency(v, baseCurrency)} />
                                     </p>
                                     <div className="space-y-2">
                                         {liabilities.slice(0, 3).map(liability => (
@@ -363,7 +363,7 @@ export default function Dashboard() {
                             {convertedReady ? (
                                 <>
                                     <p className={`text-3xl font-bold mb-4 ${netWorth >= 0 ? "text-blue-700" : "text-amber-700"}`}>
-                                        <AnimatedNumber value={Math.round(netWorth)} formatter={(v) => formatCurrency(Math.round(v), baseCurrency).replace(/\.\d+/, '')} />
+                                        <AnimatedNumber value={netWorth} formatter={(v) => formatCurrency(v, baseCurrency)} />
                                     </p>
                                     <p className={`text-sm ${netWorth >= 0 ? "text-blue-500" : "text-amber-500"}`}>
                                         {netWorth >= 0 ? t('dashboard_assets_exceed') : t('dashboard_focus_liabilities')}
