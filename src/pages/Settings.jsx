@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Settings as SettingsIcon, DollarSign, Check, Loader2, Trash2, AlertTriangle, ShieldAlert, User, MessageSquare, Languages, Bell, LogOut } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,6 +26,7 @@ import { SUPPORTED_CURRENCIES } from "@/components/utils/CurrencyConverter";
 
 export default function Settings() {
     const { language, setLanguage, t } = useLanguage();
+    const navigate = useNavigate();
     const [selectedCurrency, setSelectedCurrency] = useState("SGD");
     const [isDeleting, setIsDeleting] = useState(false);
     const [newsletterEnabled, setNewsletterEnabled] = useState(false);
@@ -43,8 +45,16 @@ export default function Settings() {
 
     const { data: user, isLoading: userLoading } = useQuery({
         queryKey: ['currentUser'],
-        queryFn: () => base44.auth.me()
+        queryFn: () => base44.auth.me(),
+        retry: false
     });
+
+    // Redirect unauthenticated users to home
+    useEffect(() => {
+        if (!userLoading && !user) {
+            navigate("/", { replace: true });
+        }
+    }, [user, userLoading, navigate]);
 
     const { data: settings = [], isLoading: settingsLoading } = useQuery({
         queryKey: ['userSettings', user?.email],
@@ -526,7 +536,7 @@ export default function Settings() {
                         </div>
                         <Button
                             variant="outline"
-                            onClick={() => base44.auth.logout()}
+                            onClick={() => base44.auth.logout("/")}
                             className="border-slate-300 text-slate-700 hover:bg-slate-50"
                         >
                             <LogOut className="h-4 w-4 mr-2" />
