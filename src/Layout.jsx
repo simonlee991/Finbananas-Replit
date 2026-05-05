@@ -169,7 +169,7 @@ export default function Layout({ children, currentPageName }) {
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 overflow-hidden">
             {/* Desktop Sidebar */}
             <aside className="hidden md:fixed md:inset-y-0 md:flex md:w-56 md:flex-col">
-                <div className="flex flex-col flex-grow bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 pt-6 pb-4">
+                <div className="flex flex-col flex-grow bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 pt-6 pb-4 overflow-y-auto">
                     <div className="flex items-center flex-shrink-0 px-6 mb-8">
                         <Link to="/" className="flex items-center gap-3">
                             <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69a002fd07319414f5436caf/f273d908f_06417a74a_logo.png" alt="FinBananas" className="w-10 h-10 rounded-xl" />
