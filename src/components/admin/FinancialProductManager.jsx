@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { compressImage } from "@/lib/compressImage";
 import { Plus, Pencil, Trash2, X, Check, Star, Upload, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,7 +38,8 @@ function ProductForm({ initial, onSave, onCancel }) {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const compressed = await compressImage(file, 400, 0.8);
+    const { file_url } = await base44.integrations.Core.UploadFile({ file: compressed });
     set("logo_url", file_url);
     setUploading(false);
   };

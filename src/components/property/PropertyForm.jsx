@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { X, MapPin, Upload, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { compressImage } from "@/lib/compressImage";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
@@ -82,7 +83,8 @@ export default function PropertyForm({ initialData, onSubmit, onCancel }) {
         const file = e.target.files?.[0];
         if (!file) return;
         setUploadingPhoto(true);
-        const { file_url } = await base44.integrations.Core.UploadFile({ file });
+        const compressed = await compressImage(file);
+        const { file_url } = await base44.integrations.Core.UploadFile({ file: compressed });
         set("photo_url", file_url);
         setUploadingPhoto(false);
     };
