@@ -240,10 +240,10 @@ export default function MyStocksList({ onSelectSymbol }) {
                                     <div className="mt-2 space-y-1.5">
                                         <div className="flex items-end justify-between">
                                             <div>
-                                                <div className="text-xs text-slate-400">{h.quantity} shares{h.avg_cost != null ? ` @ ${h.avg_cost}` : ""}</div>
+                                                <div className="text-xs text-slate-400">{h.quantity} shares{h.avg_cost != null ? ` @ ${Number(h.avg_cost).toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}` : ""}</div>
                                                 {q && (
                                                     <div className="text-sm font-bold text-slate-900">
-                                                        {q.regularMarketPrice?.toLocaleString(undefined, { maximumFractionDigits: 2 })} {q.currency}
+                                                        {q.regularMarketPrice?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 })} {q.currency}
                                                     </div>
                                                 )}
                                             </div>

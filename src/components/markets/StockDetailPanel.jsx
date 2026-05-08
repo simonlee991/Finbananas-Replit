@@ -19,8 +19,8 @@ function CustomTooltip({ active, payload, label }) {
     if (!active || !payload?.length) return null;
     return (
         <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm shadow-lg">
-            <div className="text-slate-500 text-xs mb-1">{label}</div>
-            <div className="font-semibold text-slate-800">{payload[0]?.value?.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+        <div className="text-slate-500 text-xs mb-1">{label}</div>
+        <div className="font-semibold text-slate-800">{payload[0]?.value?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</div>
         </div>
     );
 }
@@ -205,7 +205,7 @@ Return only valid JSON, no other text.`,
                             ) : (
                                 <>
                                     <div className="text-2xl font-bold text-slate-900">
-                                        {meta.regularMarketPrice?.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                                        {meta.regularMarketPrice?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
                                         <span className="text-sm font-normal text-slate-500 ml-1">{meta.currency}</span>
                                     </div>
                                     {periodChangePercent != null && (
@@ -266,12 +266,12 @@ Return only valid JSON, no other text.`,
                             ))
                         ) : (
                             [
-                                { label: "Open", value: quote.regularMarketOpen?.toLocaleString(undefined, { maximumFractionDigits: 2 }) },
-                                { label: "Prev Close", value: quote.regularMarketPreviousClose?.toLocaleString(undefined, { maximumFractionDigits: 2 }) },
-                                { label: "Day High", value: quote.regularMarketDayHigh?.toLocaleString(undefined, { maximumFractionDigits: 2 }) },
-                                { label: "Day Low", value: quote.regularMarketDayLow?.toLocaleString(undefined, { maximumFractionDigits: 2 }) },
-                                { label: "52W High", value: quote.fiftyTwoWeekHigh?.toLocaleString(undefined, { maximumFractionDigits: 2 }) },
-                                { label: "52W Low", value: quote.fiftyTwoWeekLow?.toLocaleString(undefined, { maximumFractionDigits: 2 }) },
+                                { label: "Open", value: quote.regularMarketOpen?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 }) },
+                                { label: "Prev Close", value: quote.regularMarketPreviousClose?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 }) },
+                                { label: "Day High", value: quote.regularMarketDayHigh?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 }) },
+                                { label: "Day Low", value: quote.regularMarketDayLow?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 }) },
+                                { label: "52W High", value: quote.fiftyTwoWeekHigh?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 }) },
+                                { label: "52W Low", value: quote.fiftyTwoWeekLow?.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 }) },
                                 { label: "Market Cap", value: quote.marketCap ? `${(quote.marketCap / 1e9).toFixed(1)}B` : null },
                                 { label: "Volume", value: quote.regularMarketVolume?.toLocaleString() },
                             ].filter(s => s.value).map(stat => (
