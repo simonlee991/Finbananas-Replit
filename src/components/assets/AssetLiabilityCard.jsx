@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MoreHorizontal, Pencil, Trash2, TrendingUp, TrendingDown, Percent } from "lucide-react";
+import { MoreHorizontal, Pencil, Trash2, TrendingUp, TrendingDown, Percent, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "../utils/CurrencyConverter";
 import {
@@ -29,11 +29,14 @@ const liabilityTypeIcons = {
     other: "📋"
 };
 
+const PROPERTY_LOCKED_NAMES = ["Consolidated Property", "Consolidated Housing Mortgage"];
+
 export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, index = 0, sgdEquivalent, baseCurrency = "SGD" }) {
     const icons = isAsset ? assetTypeIcons : liabilityTypeIcons;
     const value = isAsset ? item.value : item.balance;
     const rate = isAsset ? item.expected_growth_rate : item.interest_rate;
     const currency = item.currency || "SGD";
+    const isPropertyLocked = PROPERTY_LOCKED_NAMES.includes(item.name);
 
     return (
         <motion.div
@@ -46,14 +49,17 @@ export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, in
                 <div className="flex items-center gap-3">
                     <span className="text-2xl">{icons[item.type] || "📦"}</span>
                     <div>
-                        <h4 className="font-semibold text-slate-900 dark:text-white">{item.name}</h4>
+                        <h4 className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                            {item.name}
+                            {isPropertyLocked && <Lock className="h-3 w-3 text-slate-400" title="Auto-generated from Property page" />}
+                        </h4>
                         <p className="text-sm text-slate-500 dark:text-slate-400 capitalize">
                             {item.type.replace(/_/g, " ")}
                         </p>
                     </div>
                 </div>
                 
-                {onEdit && onDelete && (
+                {onEdit && onDelete && !isPropertyLocked && (
                     <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                             <Button 

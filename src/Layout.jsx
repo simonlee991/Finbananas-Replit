@@ -14,7 +14,8 @@ import {
     ShieldCheck,
     LogOut,
     ChevronLeft,
-    Store
+    Store,
+    Building2
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { getLoginReturnUrl } from "@/lib/getLoginReturnUrl";
@@ -27,6 +28,7 @@ const navKeys = [
 { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
 { key: "nav_investments", page: "Investments", path: "/stocks", icon: TrendingUp, requiresAuth: true },
 { key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: true },
+{ key: "nav_property", page: "Property", path: "/property", icon: Building2, requiresAuth: true },
 { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
 { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
 { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true, loginRequired: true },
@@ -39,6 +41,7 @@ const bottomTabKeys = [
 { key: "nav_networth", page: "NetWorth", icon: Scale, requiresAuth: true },
 { key: "nav_investments", page: "Investments", path: "/stocks", icon: TrendingUp, requiresAuth: true },
 { key: "nav_products", page: "Products", path: "/products", icon: Store, requiresAuth: true },
+{ key: "nav_property", page: "Property", path: "/property", icon: Building2, requiresAuth: true },
 { key: "nav_calculator", page: "Calculator", icon: Calculator, maintenanceMessage: true },
 { key: "nav_advisor", page: "Advisor", icon: Sparkles, requiresAuth: true },
 { key: "nav_settings", page: "Settings", icon: SettingsIcon, requiresAuth: true, loginRequired: true },

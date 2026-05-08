@@ -14,6 +14,7 @@ const Articles = lazy(() => import('./pages/Articles'));
 const ArticleView = lazy(() => import('./pages/ArticleView'));
 const Investments = lazy(() => import('./pages/Investments'));
 const Products = lazy(() => import('./pages/Products'));
+const Property = lazy(() => import('./pages/Property'));
 
 const { Pages, Layout } = pagesConfig;
 
@@ -90,6 +91,11 @@ const AuthenticatedApp = () => {
       <Route path="/products" element={
         <LayoutWrapper currentPageName="Products">
           <Products />
+        </LayoutWrapper>
+      } />
+      <Route path="/property" element={
+        <LayoutWrapper currentPageName="Property">
+          <Property />
         </LayoutWrapper>
       } />
       <Route path="/Article/:slug" element={

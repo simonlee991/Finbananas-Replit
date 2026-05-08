@@ -1,0 +1,119 @@
+{
+  "name": "PropertyListing",
+  "type": "object",
+  "properties": {
+    "photo_url": {
+      "type": "string",
+      "description": "Property profile photo URL"
+    },
+    "name": {
+      "type": "string",
+      "description": "Property name"
+    },
+    "location_address": {
+      "type": "string",
+      "description": "Human-readable address"
+    },
+    "location_lat": {
+      "type": "number",
+      "description": "Latitude"
+    },
+    "location_lng": {
+      "type": "number",
+      "description": "Longitude"
+    },
+    "property_type": {
+      "type": "string",
+      "enum": [
+        "leasehold",
+        "freehold"
+      ],
+      "description": "Leasehold or Freehold"
+    },
+    "layout_sqft": {
+      "type": "number",
+      "description": "Layout size in sqft"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "SGD",
+        "USD",
+        "EUR",
+        "GBP",
+        "JPY",
+        "AUD",
+        "CAD",
+        "CHF",
+        "CNY",
+        "HKD",
+        "MYR",
+        "THB",
+        "IDR",
+        "PHP",
+        "VND",
+        "KRW",
+        "INR"
+      ],
+      "default": "MYR",
+      "description": "Currency for all monetary fields"
+    },
+    "net_price": {
+      "type": "number",
+      "description": "Net purchase price"
+    },
+    "market_price": {
+      "type": "number",
+      "description": "Current market price"
+    },
+    "rental": {
+      "type": "number",
+      "description": "Monthly rental income"
+    },
+    "bank": {
+      "type": "string",
+      "description": "Financing bank name"
+    },
+    "loan_amount": {
+      "type": "number",
+      "description": "Loan amount"
+    },
+    "instalment": {
+      "type": "number",
+      "description": "Monthly instalment"
+    },
+    "misc_charges": {
+      "type": "number",
+      "description": "Monthly recurring misc charges"
+    },
+    "insurance_type": {
+      "type": "string",
+      "enum": [
+        "MRTA",
+        "MRTT",
+        "MLTA",
+        "none"
+      ],
+      "default": "none",
+      "description": "Insurance type"
+    }
+  },
+  "required": [
+    "name",
+    "currency"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

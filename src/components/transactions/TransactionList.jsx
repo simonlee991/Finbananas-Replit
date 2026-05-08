@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ArrowDownRight, MoreHorizontal, Pencil, Trash2, RefreshCw } from "lucide-react";
+import { ArrowUpRight, ArrowDownRight, MoreHorizontal, Pencil, Trash2, RefreshCw, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "../utils/CurrencyConverter";
 import {
@@ -29,12 +29,16 @@ const categoryLabels = {
     other_expense: "Other"
 };
 
+const PROPERTY_LOCKED_DESCRIPTIONS = ["My Total Rental", "My Total Housing Instalments"];
+
 export default function TransactionList({ transactions, onEdit, onDelete, sgdEquivalents = {}, baseCurrency = "SGD" }) {
 
     return (
         <div className="space-y-3">
             <AnimatePresence>
-                {transactions.map((transaction, index) => (
+                {transactions.map((transaction, index) => {
+                const isPropertyLocked = PROPERTY_LOCKED_DESCRIPTIONS.includes(transaction.description);
+                return (
                     <motion.div
                         key={transaction.id}
                         initial={{ opacity: 0, y: 20 }}
@@ -60,7 +64,9 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                     <p className="font-medium text-slate-900 dark:text-white">
                                         {categoryLabels[transaction.category] || transaction.category}
                                     </p>
-                                    <RefreshCw className="h-3.5 w-3.5 text-slate-400" />
+                                    {isPropertyLocked
+                                        ? <Lock className="h-3.5 w-3.5 text-slate-400" title="Auto-generated from Property page" />
+                                        : <RefreshCw className="h-3.5 w-3.5 text-slate-400" />}
                                 </div>
                                 <p className="text-sm text-slate-500 dark:text-slate-400">
                                     {transaction.description || (transaction.recurring_frequency ? transaction.recurring_frequency.charAt(0).toUpperCase() + transaction.recurring_frequency.slice(1) : "Monthly")}
@@ -85,6 +91,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                 )}
                             </div>
                             
+                            {!isPropertyLocked && (
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     <Button 
@@ -110,9 +117,11 @@ export default function TransactionList({ transactions, onEdit, onDelete, sgdEqu
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
+                            )}
                         </div>
                     </motion.div>
-                ))}
+                );
+                })}
             </AnimatePresence>
 
             {transactions.length === 0 && (
