@@ -70,9 +70,24 @@ export default function MarketsTab() {
     });
 
     useEffect(() => {
+        const CACHE_KEY = "finbananas_indices_cache";
+        const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+
+        // Try local cache first for instant load
+        try {
+            const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+            if (cached && Date.now() - cached.ts < CACHE_TTL) {
+                setIndices(cached.indices);
+                setLoadingIndices(false);
+                return; // skip network call
+            }
+        } catch {}
+
         base44.functions.invoke("getMarketData", { action: "indices" }).then(res => {
-            setIndices(res.data?.indices || []);
+            const indices = res.data?.indices || [];
+            setIndices(indices);
             setLoadingIndices(false);
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ indices, ts: Date.now() })); } catch {}
         }).catch(() => setLoadingIndices(false));
     }, []);
 
