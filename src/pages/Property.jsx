@@ -152,14 +152,15 @@ export default function Property() {
                         const totalInstalment = properties.reduce((s, p) => s + (p.instalment || 0), 0);
                         const rois = properties.filter(p => p.net_price && p.rental).map(p => (((p.rental || 0) * 12) / p.net_price) * 100);
                         const avgRoi = rois.length > 0 ? rois.reduce((a, b) => a + b, 0) / rois.length : null;
+                        const totalNetPrice = properties.reduce((s, p) => s + (p.net_price || 0), 0);
                         const summaryCards = [
                             { label: "Properties", value: properties.length, suffix: "", color: "text-slate-900" },
+                            { label: "Total Net Value", value: totalNetPrice.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-slate-900" },
                             { label: "Total Market Value", value: properties.reduce((s, p) => s + (p.market_price || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-slate-900" },
                             { label: "Total Loans", value: properties.reduce((s, p) => s + (p.loan_amount || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-rose-600" },
-                            { label: "Total Monthly Rent", value: properties.reduce((s, p) => s + (p.rental || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-emerald-600" },
-                            { label: "Total Net Value", value: totalNetValue.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: totalNetValue >= 0 ? "text-emerald-600" : "text-rose-600" },
                             { label: "Total Capital Gain", value: (totalCapGain >= 0 ? "+" : "") + totalCapGain.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: totalCapGain >= 0 ? "text-emerald-600" : "text-rose-600" },
-                            { label: "Total Instalment/mo", value: totalInstalment.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-slate-900" },
+                            { label: "Total Monthly Instalment", value: totalInstalment.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-slate-900" },
+                            { label: "Total Monthly Rental", value: properties.reduce((s, p) => s + (p.rental || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-emerald-600" },
                             { label: "Average ROI", value: avgRoi != null ? avgRoi.toFixed(2) + "%" : "—", suffix: "", color: "text-blue-600" },
                         ];
                         return (
