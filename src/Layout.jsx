@@ -314,8 +314,9 @@ export default function Layout({ children, currentPageName }) {
             {/* Main Content */}
             <main
                 ref={scrollContainerRef}
-                className="md:pl-56 md:pt-0 pb-16 md:pb-0 h-screen overflow-y-auto"
-                style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)' }}
+                className="md:pl-56 md:pt-0 md:pb-0 h-screen overflow-y-auto"
+                style={{ paddingTop: 'calc(env(safe-area-inset-top) + 56px)', paddingBottom: 'calc(env(safe-area-inset-bottom) + 80px)' }}
+
             >
                 {children}
                 <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
