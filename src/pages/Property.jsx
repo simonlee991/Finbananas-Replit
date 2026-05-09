@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { motion, AnimatePresence } from "framer-motion";
@@ -10,7 +10,7 @@ import PropertyCard from "@/components/property/PropertyCard";
 import { usePropertySync } from "@/components/property/usePropertySync";
 import { useBaseCurrency } from "@/components/utils/useBaseCurrency";
 import { getExchangeRates } from "@/components/utils/CurrencyConverter";
-import { useEffect } from "react";
+import AnimatedNumber from "@/components/utils/AnimatedNumber";
 
 export default function Property() {
     const { baseCurrency } = useBaseCurrency();
@@ -147,32 +147,51 @@ export default function Property() {
                     {/* Summary banner */}
                     {properties.length > 0 && (() => {
                         const cur = properties[0]?.currency || "";
-                        const totalNetValue = properties.reduce((s, p) => s + ((p.market_price || 0) - (p.loan_amount || 0)), 0);
+                        const totalNetPrice = properties.reduce((s, p) => s + (p.net_price || 0), 0);
+                        const totalMarketValue = properties.reduce((s, p) => s + (p.market_price || 0), 0);
+                        const totalLoans = properties.reduce((s, p) => s + (p.loan_amount || 0), 0);
                         const totalCapGain = properties.reduce((s, p) => s + ((p.market_price || 0) - (p.net_price || 0)), 0);
                         const totalInstalment = properties.reduce((s, p) => s + (p.instalment || 0), 0);
+                        const totalRental = properties.reduce((s, p) => s + (p.rental || 0), 0);
                         const rois = properties.filter(p => p.net_price && p.rental).map(p => (((p.rental || 0) * 12) / p.net_price) * 100);
-                        const avgRoi = rois.length > 0 ? rois.reduce((a, b) => a + b, 0) / rois.length : null;
-                        const totalNetPrice = properties.reduce((s, p) => s + (p.net_price || 0), 0);
+                        const avgRoi = rois.length > 0 ? rois.reduce((a, b) => a + b, 0) / rois.length : 0;
+
+                        const fmt = (v) => v.toLocaleString(undefined, { maximumFractionDigits: 0 });
+
                         const summaryCards = [
-                            { label: "Properties", value: properties.length, suffix: "", color: "text-slate-900" },
-                            { label: "Total Net Value", value: totalNetPrice.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-slate-900" },
-                            { label: "Total Market Value", value: properties.reduce((s, p) => s + (p.market_price || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-slate-900" },
-                            { label: "Total Loans", value: properties.reduce((s, p) => s + (p.loan_amount || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-rose-600" },
-                            { label: "Total Capital Gain", value: (totalCapGain >= 0 ? "+" : "") + totalCapGain.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: totalCapGain >= 0 ? "text-emerald-600" : "text-rose-600" },
-                            { label: "Total Monthly Instalment", value: totalInstalment.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-slate-900" },
-                            { label: "Total Monthly Rental", value: properties.reduce((s, p) => s + (p.rental || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-emerald-600" },
-                            { label: "Average ROI", value: avgRoi != null ? avgRoi.toFixed(2) + "%" : "—", suffix: "", color: "text-blue-600" },
+                            { label: "Properties", numValue: properties.length, display: null, suffix: "", valueClass: "text-slate-900", bgClass: "bg-white" },
+                            { label: "Total Net Value", numValue: totalNetPrice, suffix: cur, valueClass: "text-slate-900", bgClass: "bg-white" },
+                            { label: "Total Market Value", numValue: totalMarketValue, suffix: cur, valueClass: "text-slate-900", bgClass: "bg-white" },
+                            { label: "Total Capital Gain", numValue: totalCapGain, prefix: totalCapGain >= 0 ? "+" : "", suffix: cur, valueClass: totalCapGain >= 0 ? "text-emerald-600" : "text-rose-600", bgClass: totalCapGain >= 0 ? "bg-emerald-50" : "bg-rose-50" },
+                            { label: "Total Loans", numValue: totalLoans, suffix: cur, valueClass: "text-rose-600", bgClass: "bg-rose-50" },
+                            { label: "Monthly Instalment", numValue: totalInstalment, suffix: cur, valueClass: "text-slate-900", bgClass: "bg-white" },
+                            { label: "Monthly Rental", numValue: totalRental, suffix: cur, valueClass: "text-emerald-600", bgClass: "bg-emerald-50" },
+                            { label: "Average ROI", numValue: avgRoi, suffix: "%", isRoi: true, valueClass: "text-blue-600", bgClass: "bg-blue-50" },
                         ];
                         return (
-                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                                className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-                                {summaryCards.map(item => (
-                                    <div key={item.label} className="bg-white border border-slate-100 rounded-xl p-4">
-                                        <p className="text-xs text-slate-500 font-medium mb-1">{item.label}</p>
-                                        <p className={`text-xl font-bold ${item.color}`}>{item.value} <span className="text-sm font-normal text-slate-400">{item.suffix}</span></p>
-                                    </div>
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                                {summaryCards.map((item, i) => (
+                                    <motion.div
+                                        key={item.label}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ duration: 0.5, delay: i * 0.05 }}
+                                        className={`${item.bgClass} border border-slate-100 rounded-2xl p-5 shadow-sm`}
+                                    >
+                                        <p className="text-xs font-medium text-slate-500 tracking-wide uppercase mb-2">{item.label}</p>
+                                        <p className={`text-2xl font-bold tracking-tight ${item.valueClass}`}>
+                                            {item.prefix || ""}
+                                            {item.numValue === properties.length && item.label === "Properties"
+                                                ? <AnimatedNumber value={properties.length} formatter={v => Math.round(v)} />
+                                                : item.isRoi
+                                                    ? <AnimatedNumber value={item.numValue} formatter={v => v.toFixed(2)} />
+                                                    : <AnimatedNumber value={item.numValue} formatter={fmt} />
+                                            }
+                                            {" "}<span className="text-sm font-normal text-slate-400">{item.suffix}</span>
+                                        </p>
+                                    </motion.div>
                                 ))}
-                            </motion.div>
+                            </div>
                         );
                     })()}
 
