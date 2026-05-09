@@ -29,7 +29,7 @@ const liabilityTypeIcons = {
     other: "📋"
 };
 
-const PROPERTY_LOCKED_NAMES = ["Consolidated Property", "Consolidated Housing Mortgage"];
+const PROPERTY_LOCKED_NAMES = ["Property Asset Portfolio", "Property Mortgage Portfolio", "Stocks Asset Portfolio"];
 
 export default function AssetLiabilityCard({ item, isAsset, onEdit, onDelete, index = 0, sgdEquivalent, baseCurrency = "SGD" }) {
     const icons = isAsset ? assetTypeIcons : liabilityTypeIcons;

@@ -117,11 +117,11 @@ export default function NetWorth() {
     // Virtual "My Stocks" asset card (only if there's a positive value)
     const myStocksAsset = totalStocksValue > 0 ? {
         id: MY_STOCKS_VIRTUAL_ID,
-        name: "My Stocks",
+        name: "Stocks Asset Portfolio",
         type: "investments",
         value: totalStocksValue,
         currency: baseCurrency,
-        notes: `${holdings.length} holding${holdings.length !== 1 ? "s" : ""} — live market value`,
+        notes: `${holdings.length} holding${holdings.length !== 1 ? "s" : ""} — auto-synced from Stocks page`,
         _isVirtual: true,
     } : null;
 

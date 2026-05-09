@@ -13,8 +13,8 @@ import { base44 } from "@/api/base44Client";
 
 const RENTAL_DESC = "My Total Rental";
 const INSTALMENT_DESC = "My Total Housing Instalments";
-const PROPERTY_ASSET_NAME = "Consolidated Property";
-const MORTGAGE_LIABILITY_NAME = "Consolidated Housing Mortgage";
+const PROPERTY_ASSET_NAME = "Property Asset Portfolio";
+const MORTGAGE_LIABILITY_NAME = "Property Mortgage Portfolio";
 
 // We use a stable base currency of MYR as anchor for consolidation;
 // the sync just uses the raw sum in the "primary" currency concept.
@@ -78,7 +78,7 @@ export function usePropertySync(properties, userEmail, fxRates, baseCurrency) {
             const propAsset = allAssets.find(a => a.name === PROPERTY_ASSET_NAME && a.type === "real_estate");
 
             if (totalMarketPrice > 0) {
-                const assetData = { name: PROPERTY_ASSET_NAME, type: "real_estate", value: Math.round(totalMarketPrice * 100) / 100, currency, notes: `Consolidated from ${properties.length} propert${properties.length === 1 ? "y" : "ies"} — auto-synced from Property page` };
+                const assetData = { name: PROPERTY_ASSET_NAME, type: "real_estate", value: Math.round(totalMarketPrice * 100) / 100, currency, notes: `${properties.length} propert${properties.length === 1 ? "y" : "ies"} — auto-synced from Property page` };
                 if (propAsset) await base44.entities.Asset.update(propAsset.id, assetData);
                 else await base44.entities.Asset.create(assetData);
             } else if (propAsset) {
@@ -90,7 +90,7 @@ export function usePropertySync(properties, userEmail, fxRates, baseCurrency) {
             const mortgageLiab = allLiab.find(l => l.name === MORTGAGE_LIABILITY_NAME && l.type === "mortgage");
 
             if (totalLoanAmount > 0) {
-                const liabData = { name: MORTGAGE_LIABILITY_NAME, type: "mortgage", balance: Math.round(totalLoanAmount * 100) / 100, currency, notes: `Consolidated from ${properties.length} propert${properties.length === 1 ? "y" : "ies"} — auto-synced from Property page` };
+                const liabData = { name: MORTGAGE_LIABILITY_NAME, type: "mortgage", balance: Math.round(totalLoanAmount * 100) / 100, currency, notes: `${properties.length} propert${properties.length === 1 ? "y" : "ies"} — auto-synced from Property page` };
                 if (mortgageLiab) await base44.entities.Liability.update(mortgageLiab.id, liabData);
                 else await base44.entities.Liability.create(liabData);
             } else if (mortgageLiab) {
