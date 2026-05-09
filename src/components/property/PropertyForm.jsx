@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { X, MapPin, Upload, Loader2 } from "lucide-react";
+import { X, MapPin, Upload, Loader2, Search } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { compressImage } from "@/lib/compressImage";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
@@ -34,6 +34,45 @@ function MapPicker({ lat, lng, onPick }) {
             <ClickHandler />
             {lat && lng && <Marker position={[lat, lng]} />}
         </MapContainer>
+    );
+}
+
+function AddressSearch({ onResult }) {
+    const [query, setQuery] = useState("");
+    const [searching, setSearching] = useState(false);
+    const [error, setError] = useState("");
+
+    const handleSearch = async (e) => {
+        e.preventDefault();
+        if (!query.trim()) return;
+        setSearching(true);
+        setError("");
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`, {
+            headers: { "Accept-Language": "en" }
+        });
+        const data = await res.json();
+        if (data.length > 0) {
+            onResult(parseFloat(data[0].lat), parseFloat(data[0].lon), data[0].display_name);
+        } else {
+            setError("Address not found. Try a different search.");
+        }
+        setSearching(false);
+    };
+
+    return (
+        <form onSubmit={handleSearch} className="flex gap-2 mb-2">
+            <Input
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                placeholder="Search address to pinpoint on map…"
+                className="flex-1 text-sm"
+            />
+            <Button type="submit" size="sm" variant="outline" disabled={searching} className="shrink-0 gap-1">
+                {searching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
+                Find
+            </Button>
+            {error && <p className="text-xs text-rose-500 mt-1">{error}</p>}
+        </form>
     );
 }
 
@@ -141,8 +180,13 @@ export default function PropertyForm({ initialData, onSubmit, onCancel }) {
                         </Field>
 
                         {/* Map */}
-                        <Field label="Location" hint="Click on the map to pin location">
+                        <Field label="Location" hint="Search an address or click on the map to pin location">
                             <Input value={form.location_address} onChange={e => set("location_address", e.target.value)} placeholder="Address / area description" className="mb-2" />
+                            <AddressSearch onResult={(lat, lng, displayName) => {
+                                set("location_lat", lat);
+                                set("location_lng", lng);
+                                if (!form.location_address) set("location_address", displayName);
+                            }} />
                             <MapPicker lat={form.location_lat} lng={form.location_lng} onPick={(lat, lng) => { set("location_lat", lat); set("location_lng", lng); }} />
                             {form.location_lat && (
                                 <p className="text-xs text-slate-400 mt-1 flex items-center gap-1">

@@ -64,6 +64,8 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                 outerRadius={70}
                                 paddingAngle={2}
                                 dataKey="value"
+                                animationBegin={0}
+                                animationDuration={600}
                                 label={({ cx, cy, midAngle, outerRadius, percentage }) => {
                                     const RADIAN = Math.PI / 180;
                                     const radius = outerRadius + 18;
@@ -133,6 +135,8 @@ const ExpenseBreakdown = React.memo(({ data, baseCurrency = 'USD' }) => {
                                 outerRadius={80}
                                 paddingAngle={3}
                                 dataKey="value"
+                                animationBegin={0}
+                                animationDuration={600}
                                 label={({ cx, cy, midAngle, outerRadius, percentage }) => {
                                     const RADIAN = Math.PI / 180;
                                     const radius = outerRadius + 18;

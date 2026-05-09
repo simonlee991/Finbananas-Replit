@@ -26,6 +26,8 @@ const MORTGAGE_LIABILITY_NAME = "Consolidated Housing Mortgage";
 export function usePropertySync(properties, userEmail, fxRates, baseCurrency) {
     useEffect(() => {
         if (!userEmail || !properties) return;
+        // Don't sync until fx rates are loaded — avoids wiping consolidated records with zeros
+        if (!fxRates || !baseCurrency) return;
 
         async function sync() {
             const convertToBase = (amount, fromCurrency) => {

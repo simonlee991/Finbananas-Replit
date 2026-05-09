@@ -145,22 +145,31 @@ export default function Property() {
                     </motion.div>
 
                     {/* Summary banner */}
-                    {properties.length > 0 && (
-                        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                            className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-                            {[
-                                { label: "Properties", value: properties.length, suffix: "" },
-                                { label: "Total Market Value", value: properties.reduce((s, p) => s + (p.market_price || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: properties[0]?.currency || "" },
-                                { label: "Total Loans", value: properties.reduce((s, p) => s + (p.loan_amount || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: properties[0]?.currency || "" },
-                                { label: "Total Monthly Rent", value: properties.reduce((s, p) => s + (p.rental || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: properties[0]?.currency || "" },
-                            ].map(item => (
-                                <div key={item.label} className="bg-white border border-slate-100 rounded-xl p-4">
-                                    <p className="text-xs text-slate-500 font-medium mb-1">{item.label}</p>
-                                    <p className="text-xl font-bold text-slate-900">{item.value} <span className="text-sm font-normal text-slate-400">{item.suffix}</span></p>
-                                </div>
-                            ))}
-                        </motion.div>
-                    )}
+                    {properties.length > 0 && (() => {
+                        const cur = properties[0]?.currency || "";
+                        const totalNetValue = properties.reduce((s, p) => s + ((p.market_price || 0) - (p.loan_amount || 0)), 0);
+                        const totalCapGain = properties.reduce((s, p) => s + ((p.market_price || 0) - (p.net_price || 0)), 0);
+                        const totalInstalment = properties.reduce((s, p) => s + (p.instalment || 0), 0);
+                        const rois = properties.filter(p => p.net_price && p.rental).map(p => (((p.rental || 0) * 12) / p.net_price) * 100);
+                        const avgRoi = rois.length > 0 ? rois.reduce((a, b) => a + b, 0) / rois.length : null;
+                        const summaryCards = [
+                            { label: "Total Net Value", value: totalNetValue.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: totalNetValue >= 0 ? "text-emerald-600" : "text-rose-600" },
+                            { label: "Total Capital Gain", value: (totalCapGain >= 0 ? "+" : "") + totalCapGain.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: totalCapGain >= 0 ? "text-emerald-600" : "text-rose-600" },
+                            { label: "Total Instalment/mo", value: totalInstalment.toLocaleString(undefined, { maximumFractionDigits: 0 }), suffix: cur, color: "text-slate-900" },
+                            { label: "Average ROI", value: avgRoi != null ? avgRoi.toFixed(2) + "%" : "—", suffix: "", color: "text-blue-600" },
+                        ];
+                        return (
+                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                                className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                                {summaryCards.map(item => (
+                                    <div key={item.label} className="bg-white border border-slate-100 rounded-xl p-4">
+                                        <p className="text-xs text-slate-500 font-medium mb-1">{item.label}</p>
+                                        <p className={`text-xl font-bold ${item.color}`}>{item.value} <span className="text-sm font-normal text-slate-400">{item.suffix}</span></p>
+                                    </div>
+                                ))}
+                            </motion.div>
+                        );
+                    })()}
 
                     {/* Sync notice */}
                     {properties.length > 0 && (
